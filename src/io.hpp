@@ -1,0 +1,66 @@
+// io.hpp
+// -----------------------------------------------------------------------------
+// Entrada/saida simples e autossuficiente:
+//   * PGM (P5) para imagens 2D (visualizaveis em qualquer editor);
+//   * RAW com cabecalho de texto para volumes 3D;
+//   * escrita dos mapas de custo/rotulo normalizados como imagem p/ inspecao.
+// -----------------------------------------------------------------------------
+#pragma once
+#include <cstdint>
+#include <cstdio>
+#include <string>
+#include <vector>
+#include "grid.hpp"
+#include "ift.hpp"
+
+namespace ift {
+
+// Grava um canal 2D (valores 0..255) como PGM binario (P5).
+inline bool writePGM(const std::string& path, const Grid& g,
+                     const std::vector<uint8_t>& data) {
+    FILE* fp = std::fopen(path.c_str(), "wb");
+    if (!fp) return false;
+    std::fprintf(fp, "P5\n%d %d\n255\n", g.dims[0], g.dims[1]);
+    std::fwrite(data.data(), 1, data.size(), fp);
+    std::fclose(fp);
+    return true;
+}
+
+// Grava um volume 3D int32 como RAW: uma linha de cabecalho "RAW nx ny nz" + dados.
+inline bool writeRAW(const std::string& path, const Grid& g,
+                     const std::vector<int32_t>& data) {
+    FILE* fp = std::fopen(path.c_str(), "wb");
+    if (!fp) return false;
+    std::fprintf(fp, "RAW %d %d %d\n", g.dims[0], g.dims[1], g.dims[2]);
+    std::fwrite(data.data(), sizeof(int32_t), data.size(), fp);
+    std::fclose(fp);
+    return true;
+}
+
+// Le um volume RAW escrito por writeRAW.
+inline bool readRAW(const std::string& path, Grid& g, std::vector<int32_t>& data) {
+    FILE* fp = std::fopen(path.c_str(), "rb");
+    if (!fp) return false;
+    int nx, ny, nz;
+    if (std::fscanf(fp, "RAW %d %d %d\n", &nx, &ny, &nz) != 3) { std::fclose(fp); return false; }
+    g = Grid(nx, ny, nz);
+    data.resize((size_t)g.size());
+    size_t rd = std::fread(data.data(), sizeof(int32_t), data.size(), fp);
+    std::fclose(fp);
+    return rd == data.size();
+}
+
+// Normaliza um mapa de custos para 0..255 e grava como PGM (apenas para dados 2D).
+inline bool dumpCostPGM(const std::string& path, const Maps& m) {
+    if (m.g.ndim != 2) return false;
+    Cost mx = 1;
+    for (Cost c : m.C) if (c < COST_INF && c > mx) mx = c;
+    std::vector<uint8_t> img(m.C.size());
+    for (size_t i = 0; i < m.C.size(); ++i) {
+        Cost c = m.C[i];
+        img[i] = (c >= COST_INF) ? 255 : (uint8_t)(c * 255 / mx);
+    }
+    return writePGM(path, m.g, img);
+}
+
+} // namespace ift
