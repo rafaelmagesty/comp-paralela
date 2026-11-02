@@ -13,6 +13,7 @@
 #pragma once
 #include <cstdint>
 #include <vector>
+#include <algorithm>
 #include <cmath>
 #include "grid.hpp"
 #include "ift.hpp"
@@ -28,18 +29,22 @@ struct Rng {
     int range(int n) { return (int)(next() % (uint64_t)n); }
 };
 
-// Gera a imagem de gradiente GLOBAL (0..255) para o watershed.
-// Combinamos algumas ondas senoidais para criar bacias suaves; o maior valor
-// possivel e 255, o que dimensiona a fila de Dial (maxgrad = 255).
-inline std::vector<int32_t> buildGradient(const Grid& g, uint64_t rngseed) {
-    Rng rng(rngseed);
-    // frequencias/fases aleatorias porem fixas para esta semente
-    double fx = 1.0 + rng.range(3), fy = 1.0 + rng.range(3), fz = 1.0 + rng.range(3);
-    double px = rng.range(100) / 15.0, py = rng.range(100) / 15.0, pz = rng.range(100) / 15.0;
-    std::vector<int32_t> grad((size_t)g.size());
-    for (int z = 0; z < g.dims[2]; ++z)
-    for (int y = 0; y < g.dims[1]; ++y)
-    for (int x = 0; x < g.dims[0]; ++x) {
+// Campo de gradiente (0..255) como funcao FECHADA das coordenadas globais: combina
+// algumas ondas senoidais para criar bacias suaves; o maior valor possivel e 255, o
+// que dimensiona a fila de Dial (maxgrad = 255). Como cada voxel e calculado
+// sozinho, um processo MPI gera so o seu bloco, sem nunca alocar a imagem global
+// (ver buildGradientBlock).
+struct GradientField {
+    Grid g;                         // grade GLOBAL (normaliza as coordenadas)
+    double fx, fy, fz, px, py, pz;  // frequencias/fases aleatorias, fixas p/ a semente
+
+    GradientField(const Grid& grid, uint64_t rngseed) : g(grid) {
+        Rng rng(rngseed);
+        fx = 1.0 + rng.range(3); fy = 1.0 + rng.range(3); fz = 1.0 + rng.range(3);
+        px = rng.range(100) / 15.0; py = rng.range(100) / 15.0; pz = rng.range(100) / 15.0;
+    }
+
+    int at(int x, int y, int z) const {
         double nx = (double)x / std::max(1, g.dims[0]);
         double ny = (double)y / std::max(1, g.dims[1]);
         double nz = (double)z / std::max(1, g.dims[2]);
@@ -48,11 +53,27 @@ inline std::vector<int32_t> buildGradient(const Grid& g, uint64_t rngseed) {
                  + std::sin(fz * 3.14159 * nz + pz);
         // |v| forma cristas (gradiente alto) entre bacias (gradiente baixo)
         int val = (int)(std::fabs(v) / 3.0 * 255.0);
-        if (val < 0) val = 0;
-        if (val > 255) val = 255;
-        grad[g.idx(x, y, z)] = val;
+        return std::min(255, std::max(0, val));
     }
+};
+
+// Gradiente de um bloco [origin, origin + gl.dims) da grade global 'gg',
+// indexado pelo grid LOCAL 'gl'. So aloca o bloco.
+inline std::vector<int32_t> buildGradientBlock(const Grid& gg, const int origin[3],
+                                               const Grid& gl, uint64_t rngseed) {
+    GradientField gf(gg, rngseed);
+    std::vector<int32_t> grad((size_t)gl.size());
+    for (int z = 0; z < gl.dims[2]; ++z)
+    for (int y = 0; y < gl.dims[1]; ++y)
+    for (int x = 0; x < gl.dims[0]; ++x)
+        grad[gl.idx(x, y, z)] = gf.at(origin[0] + x, origin[1] + y, origin[2] + z);
     return grad;
+}
+
+// Gradiente GLOBAL (baseline sequencial e verificacao): o bloco e a grade inteira.
+inline std::vector<int32_t> buildGradient(const Grid& g, uint64_t rngseed) {
+    const int origin[3] = {0, 0, 0};
+    return buildGradientBlock(g, origin, g, rngseed);
 }
 
 // Gera 'nseeds' sementes GLOBAIS espalhadas pela grade.

@@ -115,11 +115,12 @@ PROCS="1 2 4" scripts/study.sh edt 128 128 128 32
   aproximada para essa adjacência; a corretude é definida como igualdade ao baseline,
   conforme a proposta.)
 
-- **Distribuição dos dados.** Para manter o código robusto e independente de I/O,
-  cada processo regenera a imagem global deterministicamente (mesma `rngseed`) e
-  recorta apenas o seu bloco, liberando a cópia global. Num pipeline real essa etapa
-  seria leitura paralela (ex.: cada processo lê a sua região do volume BrainWeb). A
-  memória reportada é a do estado **persistente** por processo.
+- **Distribuição dos dados.** A imagem sintética é uma função fechada das coordenadas
+  globais, então cada processo gera **só o seu bloco** e nunca aloca nada do tamanho da
+  imagem global: a memória por processo cai com 1/P. Num pipeline real isso seria
+  leitura paralela (ex.: cada processo lê a sua região do volume BrainWeb). A única
+  exceção é `--verify`, que recalcula a IFT global em cada processo (só para testes).
+  A memória reportada é a do estado **persistente** por processo.
 
 - **Limitação declarada (proposta §4).** Em um único nó, as mensagens MPI trafegam
   por memória compartilhada, o que subestima o custo real de rede. Por isso o

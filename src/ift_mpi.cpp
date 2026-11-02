@@ -20,12 +20,12 @@
 // Uso:
 //   mpirun -np <P> ./bin/ift_mpi <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed] [--verify]
 //
-// Observacao de projeto: para manter o codigo robusto e independente de I/O, cada
-// processo REGENERA deterministicamente a imagem global (mesma rngseed -> mesma
-// imagem em todos) e em seguida fatia apenas o seu bloco, liberando a copia global.
-// Num pipeline real essa etapa seria substituida por leitura paralela (ex.: cada
-// processo le so a sua regiao do volume BrainWeb). A memoria reportada e a do
-// estado PERSISTENTE por processo (mapas + gradiente local do bloco).
+// Observacao de projeto: a imagem sintetica e uma funcao fechada das coordenadas
+// globais (synth.hpp), entao cada processo gera SO o seu bloco e nunca aloca nada
+// do tamanho da imagem global (a memoria cai com 1/P). Num pipeline real isso seria
+// leitura paralela da propria regiao (ex.: volume BrainWeb). A excecao e --verify,
+// que recalcula a IFT global em cada processo e so serve para testes. A memoria
+// reportada e a do estado PERSISTENTE por processo (mapas + gradiente do bloco).
 // -----------------------------------------------------------------------------
 #include <mpi.h>
 #include <cstdio>
@@ -49,8 +49,8 @@ struct LocalBlock {
     std::vector<Seed> seeds;
 };
 
-// Monta APENAS o bloco deste processo. O gradiente global e regenerado e fatiado;
-// a copia global e liberada ao sair da funcao.
+// Monta APENAS o bloco deste processo: nenhuma estrutura do tamanho da imagem
+// global e alocada (so o gradiente do bloco e as sementes, que sao O(nseeds)).
 static LocalBlock buildLocalBlock(const Grid& gg, Operator op, int nseeds,
                                   uint64_t rngseed, const int pdim[3],
                                   const int pcoord[3]) {
@@ -59,14 +59,9 @@ static LocalBlock buildLocalBlock(const Grid& gg, Operator op, int nseeds,
     const Grid& gl = b.gl;
     const int* o = b.origin;
 
-    if (op == Operator::WATERSHED) {
-        std::vector<int32_t> globalGrad = buildGradient(gg, rngseed);
-        b.grad.resize((size_t)gl.size());
-        for (int z = 0; z < gl.dims[2]; ++z)
-        for (int y = 0; y < gl.dims[1]; ++y)
-        for (int x = 0; x < gl.dims[0]; ++x)
-            b.grad[gl.idx(x,y,z)] = globalGrad[gg.idx(o[0]+x, o[1]+y, o[2]+z)];
-    }
+    // O gradiente e uma funcao fechada das coordenadas: gera so o bloco local.
+    if (op == Operator::WATERSHED)
+        b.grad = buildGradientBlock(gg, b.origin, gl, rngseed);
 
     // Sementes locais: as globais que caem neste bloco (convertidas p/ local).
     for (const Seed& s : buildSeeds(gg, nseeds, rngseed)) {
@@ -134,9 +129,9 @@ static RoundStats boundaryRounds(MPI_Comm cart, int ndim, Maps& m,
     return st;
 }
 
-// Verificacao: cada processo roda a IFT sequencial GLOBAL (a imagem ja e
-// regenerada por todos) e compara o mapa de custos do seu bloco. As divergencias
-// sao somadas com MPI_Allreduce. Custa memoria global por processo: so p/ testes.
+// Verificacao: cada processo roda a IFT sequencial GLOBAL (aloca a imagem inteira;
+// so para testes) e compara o mapa de custos do seu bloco. As divergencias
+// sao somadas com MPI_Allreduce. 
 static long long countMismatches(const Grid& gg, Operator op, int nseeds,
                                  uint64_t rngseed, Cost maxgrad,
                                  const LocalBlock& b, const Maps& m) {
