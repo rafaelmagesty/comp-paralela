@@ -38,7 +38,6 @@ public:
     }
 
     bool empty() const { return count_ == 0; }
-    Index size() const { return count_; }
 
     // Insere o no 'node' no balde do custo 'c'.
     void push(Index node, Cost c) {

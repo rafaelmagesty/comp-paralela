@@ -29,7 +29,6 @@
 #include <mpi.h>
 #include <cstdio>
 #include <cstring>
-#include <cstdlib>
 #include <vector>
 #include "grid.hpp"
 #include "dial_queue.hpp"
