@@ -51,18 +51,16 @@ struct Maps {
 
     void alloc(const Grid& grid) {
         g = grid;
-        size_t n = (size_t)grid.size();
+        resetMaps();
+    }
+
+    // (Re)inicializa os mapas para o tamanho de 'g'.
+    void resetMaps() {
+        size_t n = (size_t)g.size();
         C.assign(n, COST_INF);
         P.assign(n, PRED_ROOT);
         L.assign(n, -1);
         R.assign(n, -1);
-    }
-
-    void resetMaps() {
-        std::fill(C.begin(), C.end(), COST_INF);
-        std::fill(P.begin(), P.end(), PRED_ROOT);
-        std::fill(L.begin(), L.end(), -1);
-        std::fill(R.begin(), R.end(), -1);
     }
 };
 

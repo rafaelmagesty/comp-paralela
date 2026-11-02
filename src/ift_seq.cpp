@@ -34,12 +34,10 @@ int main(int argc, char** argv) {
             "uso: %s <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed] [--dump pfx]\n", argv[0]);
         return 1;
     }
-    Operator op = parseOperator(argv[1]);
-    int nx = std::atoi(argv[2]);
-    int ny = std::atoi(argv[3]);
-    int nz = (argc >= 5 && argv[4][0] != '-') ? std::atoi(argv[4]) : 1;
-    int nseeds = (argc >= 6 && argv[5][0] != '-') ? std::atoi(argv[5]) : 8;
-    uint64_t rngseed = (argc >= 7 && argv[6][0] != '-') ? std::strtoull(argv[6], nullptr, 10) : 42;
+    Args a = parseArgs(argc, argv);
+    Operator op = a.op;
+    int nx = a.nx, ny = a.ny, nz = a.nz, nseeds = a.nseeds;
+    uint64_t rngseed = a.rngseed;
     std::string dump;
     for (int i = 4; i < argc; ++i)
         if (std::strcmp(argv[i], "--dump") == 0 && i + 1 < argc) dump = argv[i + 1];

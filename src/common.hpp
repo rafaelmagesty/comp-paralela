@@ -7,6 +7,7 @@
 // -----------------------------------------------------------------------------
 #pragma once
 #include <cstdint>
+#include <cstdlib>
 #include <vector>
 #include <string>
 #include "grid.hpp"
@@ -18,6 +19,26 @@ namespace ift {
 // Converte texto -> operador.
 inline Operator parseOperator(const std::string& s) {
     return (s == "edt" || s == "EDT") ? Operator::EDT : Operator::WATERSHED;
+}
+
+// Argumentos posicionais comuns aos executaveis:
+//   <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed]   (opcoes "--x" vem depois)
+struct Args {
+    Operator op = Operator::WATERSHED;
+    int nx = 0, ny = 0, nz = 1, nseeds = 8;
+    uint64_t rngseed = 42;
+};
+
+// Requer argc >= 4. Posicionais opcionais sao ignorados se comecarem com '-'.
+inline Args parseArgs(int argc, char** argv) {
+    Args a;
+    a.op = parseOperator(argv[1]);
+    a.nx = std::atoi(argv[2]);
+    a.ny = std::atoi(argv[3]);
+    if (argc >= 5 && argv[4][0] != '-') a.nz = std::atoi(argv[4]);
+    if (argc >= 6 && argv[5][0] != '-') a.nseeds = std::atoi(argv[5]);
+    if (argc >= 7 && argv[6][0] != '-') a.rngseed = std::strtoull(argv[6], nullptr, 10);
+    return a;
 }
 
 // Monta o CostModel para um dominio. No caso GLOBAL, origin={0,0,0} e grad e a

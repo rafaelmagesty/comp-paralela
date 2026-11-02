@@ -37,19 +37,6 @@ inline bool writeRAW(const std::string& path, const Grid& g,
     return true;
 }
 
-// Le um volume RAW escrito por writeRAW.
-inline bool readRAW(const std::string& path, Grid& g, std::vector<int32_t>& data) {
-    FILE* fp = std::fopen(path.c_str(), "rb");
-    if (!fp) return false;
-    int nx, ny, nz;
-    if (std::fscanf(fp, "RAW %d %d %d\n", &nx, &ny, &nz) != 3) { std::fclose(fp); return false; }
-    g = Grid(nx, ny, nz);
-    data.resize((size_t)g.size());
-    size_t rd = std::fread(data.data(), sizeof(int32_t), data.size(), fp);
-    std::fclose(fp);
-    return rd == data.size();
-}
-
 // Normaliza um mapa de custos para 0..255 e grava como PGM (apenas para dados 2D).
 inline bool dumpCostPGM(const std::string& path, const Maps& m) {
     if (m.g.ndim != 2) return false;

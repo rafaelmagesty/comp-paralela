@@ -60,12 +60,10 @@ int main(int argc, char** argv) {
     }
 
     // ----------------------------- parametros --------------------------------
-    Operator op = parseOperator(argv[1]);
-    int nx = std::atoi(argv[2]);
-    int ny = std::atoi(argv[3]);
-    int nz = (argc >= 5 && argv[4][0] != '-') ? std::atoi(argv[4]) : 1;
-    int nseeds = (argc >= 6 && argv[5][0] != '-') ? std::atoi(argv[5]) : 8;
-    uint64_t rngseed = (argc >= 7 && argv[6][0] != '-') ? std::strtoull(argv[6], nullptr, 10) : 42;
+    Args a = parseArgs(argc, argv);
+    Operator op = a.op;
+    int nx = a.nx, ny = a.ny, nz = a.nz, nseeds = a.nseeds;
+    uint64_t rngseed = a.rngseed;
     bool verify = false;
     for (int i = 1; i < argc; ++i) if (std::strcmp(argv[i], "--verify") == 0) verify = true;
 
@@ -82,7 +80,9 @@ int main(int argc, char** argv) {
 
     int periods[3] = {0, 0, 0};
     MPI_Comm cart;
-    MPI_Cart_create(MPI_COMM_WORLD, 3, pdim, periods, /*reorder=*/1, &cart);
+    // reorder=0: o rank no cart e igual ao rank no MPI_COMM_WORLD (as metricas
+    // sao reduzidas no rank 0 do cart e impressas pelo rank 0 do world).
+    MPI_Cart_create(MPI_COMM_WORLD, 3, pdim, periods, /*reorder=*/0, &cart);
     int crank;
     MPI_Comm_rank(cart, &crank);
     int pcoord[3] = {0, 0, 0};
@@ -178,7 +178,7 @@ int main(int argc, char** argv) {
             MPI_Waitall((int)reqs.size(), reqs.data(), MPI_STATUSES_IGNORE);
 
         // relaxa as bordas com os dados recebidos -> semeia a DIFT local
-        q.clear();
+        // (a fila ja esta vazia aqui: propagate sempre a esvazia)
         int improved = 0;
         for (int d = 0; d < ndim; ++d) {
             for (int side = 0; side < 2; ++side) {

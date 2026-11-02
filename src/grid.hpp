@@ -12,7 +12,6 @@
 #include <array>
 #include <cstdint>
 #include <vector>
-#include <cmath>
 
 namespace ift {
 
@@ -36,13 +35,6 @@ struct Grid {
     // Numero total de voxels.
     Index size() const {
         return (Index)dims[0] * dims[1] * dims[2];
-    }
-
-    // Passo (stride) de cada eixo no armazenamento linear (ordem: x varia mais rapido).
-    Index stride(int d) const {
-        if (d == 0) return 1;
-        if (d == 1) return dims[0];
-        return (Index)dims[0] * dims[1];
     }
 
     // Converte coordenadas (x,y,z) -> indice linear.
