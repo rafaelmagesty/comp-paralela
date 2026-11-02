@@ -13,7 +13,6 @@
 // -----------------------------------------------------------------------------
 #include <cstdio>
 #include <vector>
-#include <tuple>
 #include "grid.hpp"
 #include "dial_queue.hpp"
 #include "ift.hpp"
@@ -104,18 +103,13 @@ static SimResult simulate(const Grid& gg, Operator op,
     const int SIDE_OPP[2] = {1, 0};
     while (true) {
         // Fase A: todo mundo empacota todas as faces (snapshot do estado atual).
-        // facePack[rank][d][side] = (C,L,R) do plano de borda.
-        std::vector<std::vector<std::vector<std::tuple<std::vector<Cost>,
-            std::vector<int32_t>, std::vector<Index>>>>> pack(nproc,
-            std::vector<std::vector<std::tuple<std::vector<Cost>,
-            std::vector<int32_t>, std::vector<Index>>>>(3,
-            std::vector<std::tuple<std::vector<Cost>,
-            std::vector<int32_t>, std::vector<Index>>>(2)));
+        // pack[rank][d][side] = plano de borda (C,L,R) serializado.
+        std::vector<std::vector<std::vector<FaceBuf>>> pack(nproc,
+            std::vector<std::vector<FaceBuf>>(3, std::vector<FaceBuf>(2)));
         for (int r = 0; r < nproc; ++r)
             for (int d = 0; d < 3; ++d)
                 for (int side = 0; side < 2; ++side) {
-                    auto& t = pack[r][d][side];
-                    packFace(blk[r].m, d, side, std::get<0>(t), std::get<1>(t), std::get<2>(t));
+                    packFace(blk[r].m, d, side, pack[r][d][side]);
                 }
 
         // Fase B: cada bloco relaxa suas faces usando o snapshot dos vizinhos e
@@ -132,11 +126,8 @@ static SimResult simulate(const Grid& gg, Operator op,
                     int npc[3] = {cx, cy, cz};
                     npc[d] += (side == 0 ? -1 : +1);
                     if (npc[d] < 0 || npc[d] >= pdim[d]) continue;    // sem vizinho
-                    Block& nb = blk[rankOf(npc[0], npc[1], npc[2])];
-                    auto& t = pack[rankOf(npc[0],npc[1],npc[2])][d][SIDE_OPP[side]];
                     improved += relaxFace(b.m, b.cost, b.q, d, side,
-                                          std::get<0>(t), std::get<1>(t), std::get<2>(t));
-                    (void)nb;
+                                          pack[rankOf(npc[0],npc[1],npc[2])][d][SIDE_OPP[side]]);
                 }
             }
             res.reprocessed += propagate(b.m, b.cost, b.q);    // DIFT: so a regiao afetada

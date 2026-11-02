@@ -11,7 +11,8 @@
 //      recebem um caminho mais barato viram sementes de uma DIFT local, que
 //      reprocessa so a regiao afetada. O termino global e detectado com
 //      MPI_Allreduce(MPI_LOR).
-//   4. (Opcional) --verify: reune o mapa no rank 0 e compara com a IFT sequencial.
+//   4. (Opcional) --verify: cada processo calcula a IFT sequencial global e compara
+//      o seu bloco com ela; o numero de divergencias e somado com MPI_Allreduce.
 //
 // Metricas coletadas: tempo (max entre processos), rodadas de fronteira, voxels
 // reprocessados pela DIFT, volume de comunicacao e memoria por processo.
@@ -40,8 +41,121 @@
 
 using namespace ift;
 
-// Tags de mensagem (um por campo trocado na fronteira).
-enum { TAG_C = 10, TAG_L = 20, TAG_R = 30 };
+// Bloco local de um processo: geometria, gradiente recortado e sementes locais.
+struct LocalBlock {
+    Grid gl;
+    int origin[3];
+    std::vector<int32_t> grad;     // vazio na EDT
+    std::vector<Seed> seeds;
+};
+
+// Monta APENAS o bloco deste processo. O gradiente global e regenerado e fatiado;
+// a copia global e liberada ao sair da funcao.
+static LocalBlock buildLocalBlock(const Grid& gg, Operator op, int nseeds,
+                                  uint64_t rngseed, const int pdim[3],
+                                  const int pcoord[3]) {
+    LocalBlock b;
+    b.gl = blockGrid(gg, pdim, pcoord, b.origin);
+    const Grid& gl = b.gl;
+    const int* o = b.origin;
+
+    if (op == Operator::WATERSHED) {
+        std::vector<int32_t> globalGrad = buildGradient(gg, rngseed);
+        b.grad.resize((size_t)gl.size());
+        for (int z = 0; z < gl.dims[2]; ++z)
+        for (int y = 0; y < gl.dims[1]; ++y)
+        for (int x = 0; x < gl.dims[0]; ++x)
+            b.grad[gl.idx(x,y,z)] = globalGrad[gg.idx(o[0]+x, o[1]+y, o[2]+z)];
+    }
+
+    // Sementes locais: as globais que caem neste bloco (convertidas p/ local).
+    for (const Seed& s : buildSeeds(gg, nseeds, rngseed)) {
+        int x, y, z; gg.coord(s.at, x, y, z);
+        if (x >= o[0] && x < o[0]+gl.dims[0] &&
+            y >= o[1] && y < o[1]+gl.dims[1] &&
+            z >= o[2] && z < o[2]+gl.dims[2])
+            b.seeds.push_back(Seed{ gl.idx(x-o[0], y-o[1], z-o[2]), s.label, s.handicap });
+    }
+    return b;
+}
+
+struct RoundStats {
+    int rounds = 0;
+    Index reprocessed = 0;        // expansoes feitas pela DIFT (trabalho redundante)
+    long long commBytes = 0;      // bytes enviados por este processo
+};
+
+// Rodadas de fronteira: troca de faces + DIFT local, ate ninguem mudar.
+static RoundStats boundaryRounds(MPI_Comm cart, int ndim, Maps& m,
+                                 const CostModel& cost, DialQueue& q) {
+    // Vizinhos ao longo de cada eixo (MPI_Cart_shift): lado 0 = baixo (src),
+    // lado 1 = alto (dst). PROC_NULL quando nao ha vizinho (borda do dominio).
+    int nbr[3][2];
+    for (int d = 0; d < 3; ++d)
+        MPI_Cart_shift(cart, d, 1, &nbr[d][0], &nbr[d][1]);
+
+    RoundStats st;
+    FaceBuf sendBuf[3][2], recvBuf[3][2];   // um buffer por eixo e lado
+    std::vector<MPI_Request> reqs;
+
+    while (true) {
+        reqs.clear();
+        for (int d = 0; d < ndim; ++d) {
+            for (int side = 0; side < 2; ++side) {
+                packFace(m, d, side, sendBuf[d][side]);
+                int nb = nbr[d][side];
+                if (nb == MPI_PROC_NULL) continue;
+                int n = (int)sendBuf[d][side].size();     // 3 * tamanho da face
+                recvBuf[d][side].resize(n);
+                MPI_Request rq;
+                MPI_Irecv(recvBuf[d][side].data(), n, MPI_LONG_LONG, nb, d, cart, &rq); reqs.push_back(rq);
+                MPI_Isend(sendBuf[d][side].data(), n, MPI_LONG_LONG, nb, d, cart, &rq); reqs.push_back(rq);
+                st.commBytes += (long long)n * sizeof(int64_t);
+            }
+        }
+        if (!reqs.empty())
+            MPI_Waitall((int)reqs.size(), reqs.data(), MPI_STATUSES_IGNORE);
+
+        // relaxa as bordas com os dados recebidos -> semeia a DIFT local
+        int improved = 0;
+        for (int d = 0; d < ndim; ++d)
+            for (int side = 0; side < 2; ++side)
+                if (nbr[d][side] != MPI_PROC_NULL)
+                    improved += relaxFace(m, cost, q, d, side, recvBuf[d][side]);
+        // DIFT: propaga so a regiao afetada (a fila ja estava vazia)
+        st.reprocessed += propagate(m, cost, q);
+        ++st.rounds;
+
+        // termino global: ninguem mudou nada nesta rodada
+        int localChanged = (improved > 0), globalChanged = 0;
+        MPI_Allreduce(&localChanged, &globalChanged, 1, MPI_INT, MPI_LOR, cart);
+        if (!globalChanged) break;
+    }
+    return st;
+}
+
+// Verificacao: cada processo roda a IFT sequencial GLOBAL (a imagem ja e
+// regenerada por todos) e compara o mapa de custos do seu bloco. As divergencias
+// sao somadas com MPI_Allreduce. Custa memoria global por processo: so p/ testes.
+static long long countMismatches(const Grid& gg, Operator op, int nseeds,
+                                 uint64_t rngseed, Cost maxgrad,
+                                 const LocalBlock& b, const Maps& m) {
+    std::vector<int32_t> gGrad;
+    if (op == Operator::WATERSHED) gGrad = buildGradient(gg, rngseed);
+    CostModel gc = makeCost(op, gg, gGrad.empty() ? nullptr : gGrad.data(), maxgrad);
+    Maps ms; ms.alloc(gg);
+    DialQueue gq(gc.cmax());
+    iftRun(ms, gc, gq, buildSeeds(gg, nseeds, rngseed));
+
+    long long bad = 0;
+    const Grid& gl = b.gl;
+    for (int z = 0; z < gl.dims[2]; ++z)
+    for (int y = 0; y < gl.dims[1]; ++y)
+    for (int x = 0; x < gl.dims[0]; ++x)
+        if (m.C[gl.idx(x,y,z)] !=
+            ms.C[gg.idx(b.origin[0]+x, b.origin[1]+y, b.origin[2]+z)]) ++bad;
+    return bad;
+}
 
 int main(int argc, char** argv) {
     MPI_Init(&argc, &argv);
@@ -87,127 +201,31 @@ int main(int argc, char** argv) {
     int pcoord[3] = {0, 0, 0};
     MPI_Cart_coords(cart, crank, 3, pcoord);
 
-    // ------------------ construcao do bloco local ----------------------------
-    int origin[3];
-    Grid gl = blockGrid(gg, pdim, pcoord, origin);
+    // ------------------ bloco local e fase local -----------------------------
+    LocalBlock blk = buildLocalBlock(gg, op, nseeds, rngseed, pdim, pcoord);
+    const Grid& gl = blk.gl;
+    Cost maxgrad = (op == Operator::WATERSHED) ? 255 : 0;
 
-    // Gradiente local: regenera o global deterministicamente e recorta o bloco.
-    std::vector<int32_t> localGrad;
-    Cost maxgrad = 0;
-    if (op == Operator::WATERSHED) {
-        std::vector<int32_t> globalGrad = buildGradient(gg, rngseed);
-        maxgrad = 255;
-        localGrad.resize((size_t)gl.size());
-        for (int z = 0; z < gl.dims[2]; ++z)
-        for (int y = 0; y < gl.dims[1]; ++y)
-        for (int x = 0; x < gl.dims[0]; ++x)
-            localGrad[gl.idx(x,y,z)] =
-                globalGrad[gg.idx(origin[0]+x, origin[1]+y, origin[2]+z)];
-        // globalGrad e liberado aqui (fim do escopo): mantemos so o bloco local.
-    }
-
-    // Sementes locais: as sementes globais que caem neste bloco (convertidas p/ local).
-    std::vector<Seed> localSeeds;
-    {
-        std::vector<Seed> allSeeds = buildSeeds(gg, nseeds, rngseed);
-        for (const Seed& s : allSeeds) {
-            int x, y, z; gg.coord(s.at, x, y, z);
-            if (x >= origin[0] && x < origin[0]+gl.dims[0] &&
-                y >= origin[1] && y < origin[1]+gl.dims[1] &&
-                z >= origin[2] && z < origin[2]+gl.dims[2]) {
-                Index loc = gl.idx(x-origin[0], y-origin[1], z-origin[2]);
-                localSeeds.push_back(Seed{ loc, s.label, s.handicap });
-            }
-        }
-    }
-
-    CostModel cost = makeCost(op, gg, localGrad.empty()?nullptr:localGrad.data(),
-                              maxgrad, origin[0], origin[1], origin[2]);
+    CostModel cost = makeCost(op, gg, blk.grad.empty() ? nullptr : blk.grad.data(),
+                              maxgrad, blk.origin[0], blk.origin[1], blk.origin[2]);
     Maps m; m.alloc(gl);
     DialQueue q(cost.cmax());
 
-    // ------------------------ FASE LOCAL -------------------------------------
     MPI_Barrier(cart);
     double t0 = MPI_Wtime();
-    iftRun(m, cost, q, localSeeds);
-
-    // Vizinhos ao longo de cada eixo (MPI_Cart_shift): src = lado baixo (side 0),
-    // dst = lado alto (side 1). PROC_NULL quando nao ha vizinho (borda do dominio).
-    int nbSrc[3], nbDst[3];
-    for (int d = 0; d < 3; ++d)
-        MPI_Cart_shift(cart, d, 1, &nbSrc[d], &nbDst[d]);
-
-    // --------------------- RODADAS DE FRONTEIRA ------------------------------
-    long long commBytes = 0;
-    Index reprocessed = 0;
-    int rounds = 0;
-
-    while (true) {
-        // buffers de envio/recepcao por eixo e lado (0=baixo/src, 1=alto/dst)
-        std::vector<Cost>    sC[3][2], rC[3][2];
-        std::vector<int32_t> sL[3][2], rL[3][2];
-        std::vector<Index>   sR[3][2], rR[3][2];
-        std::vector<MPI_Request> reqs;
-
-        for (int d = 0; d < ndim; ++d) {
-            int fs = faceSize(gl, d);
-            for (int side = 0; side < 2; ++side) {
-                int nb = (side == 0) ? nbSrc[d] : nbDst[d];
-                // prepara recepcao (inicia C com INF p/ que faces de PROC_NULL sejam ignoradas)
-                rC[d][side].assign(fs, COST_INF);
-                rL[d][side].assign(fs, -1);
-                rR[d][side].assign(fs, -1);
-                // empacota o plano de borda deste lado p/ envio
-                packFace(m, d, side, sC[d][side], sL[d][side], sR[d][side]);
-                if (nb == MPI_PROC_NULL) continue;
-
-                // MPI_Irecv dos tres campos vindos do vizinho
-                MPI_Request rq;
-                MPI_Irecv(rC[d][side].data(), fs, MPI_LONG_LONG, nb, TAG_C, cart, &rq); reqs.push_back(rq);
-                MPI_Irecv(rL[d][side].data(), fs, MPI_INT,       nb, TAG_L, cart, &rq); reqs.push_back(rq);
-                MPI_Irecv(rR[d][side].data(), fs, MPI_LONG_LONG, nb, TAG_R, cart, &rq); reqs.push_back(rq);
-                // MPI_Isend dos tres campos para o vizinho
-                MPI_Isend(sC[d][side].data(), fs, MPI_LONG_LONG, nb, TAG_C, cart, &rq); reqs.push_back(rq);
-                MPI_Isend(sL[d][side].data(), fs, MPI_INT,       nb, TAG_L, cart, &rq); reqs.push_back(rq);
-                MPI_Isend(sR[d][side].data(), fs, MPI_LONG_LONG, nb, TAG_R, cart, &rq); reqs.push_back(rq);
-                commBytes += (long long)fs * (sizeof(Cost) + sizeof(int32_t) + sizeof(Index));
-            }
-        }
-        if (!reqs.empty())
-            MPI_Waitall((int)reqs.size(), reqs.data(), MPI_STATUSES_IGNORE);
-
-        // relaxa as bordas com os dados recebidos -> semeia a DIFT local
-        // (a fila ja esta vazia aqui: propagate sempre a esvazia)
-        int improved = 0;
-        for (int d = 0; d < ndim; ++d) {
-            for (int side = 0; side < 2; ++side) {
-                int nb = (side == 0) ? nbSrc[d] : nbDst[d];
-                if (nb == MPI_PROC_NULL) continue;
-                improved += relaxFace(m, cost, q, d, side,
-                                      rC[d][side], rL[d][side], rR[d][side]);
-            }
-        }
-        // DIFT: propaga so a regiao afetada
-        reprocessed += propagate(m, cost, q);
-        ++rounds;
-
-        // termino global: ninguem mudou nada nesta rodada
-        int localChanged = (improved > 0) ? 1 : 0;
-        int globalChanged = 0;
-        MPI_Allreduce(&localChanged, &globalChanged, 1, MPI_INT, MPI_LOR, cart);
-        if (!globalChanged) break;
-    }
-
-    double t1 = MPI_Wtime();
-    double localTime = t1 - t0;
+    iftRun(m, cost, q, blk.seeds);                              // fase local (sem comunicacao)
+    RoundStats st = boundaryRounds(cart, ndim, m, cost, q);     // fase de fronteira
+    double localTime = MPI_Wtime() - t0;
 
     // ----------------------------- metricas ----------------------------------
     double maxTime = 0;
     MPI_Reduce(&localTime, &maxTime, 1, MPI_DOUBLE, MPI_MAX, 0, cart);
-    long long totComm = 0;    MPI_Reduce(&commBytes, &totComm, 1, MPI_LONG_LONG, MPI_SUM, 0, cart);
-    long long totReproc = 0;  long long lr = (long long)reprocessed;
+    long long totComm = 0;
+    MPI_Reduce(&st.commBytes, &totComm, 1, MPI_LONG_LONG, MPI_SUM, 0, cart);
+    long long totReproc = 0, lr = (long long)st.reprocessed;
     MPI_Reduce(&lr, &totReproc, 1, MPI_LONG_LONG, MPI_SUM, 0, cart);
-    int maxRounds = 0;        MPI_Reduce(&rounds, &maxRounds, 1, MPI_INT, MPI_MAX, 0, cart);
+    int maxRounds = 0;
+    MPI_Reduce(&st.rounds, &maxRounds, 1, MPI_INT, MPI_MAX, 0, cart);
 
     // memoria PERSISTENTE por processo (mapas + gradiente local), em MiB
     double memMiB = (double)gl.size() *
@@ -227,51 +245,15 @@ int main(int argc, char** argv) {
     }
 
     // --------------------------- verificacao ---------------------------------
-    // Reune os blocos no rank 0 e compara o mapa de custos com a IFT sequencial.
     if (verify) {
-        // cada processo envia (origin, dims, C-local) ao rank 0
-        std::vector<Cost> globalC;
-        if (rank == 0) globalC.assign((size_t)gg.size(), COST_INF);
-
-        // serializa cabecalho do bloco
-        int hdr[6] = {origin[0],origin[1],origin[2], gl.dims[0],gl.dims[1],gl.dims[2]};
+        long long bad = countMismatches(gg, op, nseeds, rngseed, maxgrad, blk, m);
+        long long totBad = 0;
+        MPI_Allreduce(&bad, &totBad, 1, MPI_LONG_LONG, MPI_SUM, cart);
         if (rank == 0) {
-            // copia o proprio bloco
-            for (int z=0; z<gl.dims[2]; ++z)
-            for (int y=0; y<gl.dims[1]; ++y)
-            for (int x=0; x<gl.dims[0]; ++x)
-                globalC[gg.idx(origin[0]+x,origin[1]+y,origin[2]+z)] = m.C[gl.idx(x,y,z)];
-            // recebe dos demais
-            for (int src = 1; src < nproc; ++src) {
-                int h[6]; MPI_Recv(h, 6, MPI_INT, src, 100, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-                long long n = (long long)h[3]*h[4]*h[5];
-                std::vector<Cost> buf((size_t)n);
-                MPI_Recv(buf.data(), (int)n, MPI_LONG_LONG, src, 101, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-                Grid bg(h[3],h[4],h[5]);
-                for (int z=0; z<h[5]; ++z)
-                for (int y=0; y<h[4]; ++y)
-                for (int x=0; x<h[3]; ++x)
-                    globalC[gg.idx(h[0]+x,h[1]+y,h[2]+z)] = buf[bg.idx(x,y,z)];
-            }
-        } else {
-            MPI_Send(hdr, 6, MPI_INT, 0, 100, MPI_COMM_WORLD);
-            MPI_Send(m.C.data(), (int)m.C.size(), MPI_LONG_LONG, 0, 101, MPI_COMM_WORLD);
-        }
-
-        if (rank == 0) {
-            // baseline sequencial no rank 0
-            std::vector<int32_t> gGrad;
-            if (op == Operator::WATERSHED) gGrad = buildGradient(gg, rngseed);
-            std::vector<Seed> gSeeds = buildSeeds(gg, nseeds, rngseed);
-            CostModel gc = makeCost(op, gg, gGrad.empty()?nullptr:gGrad.data(), maxgrad);
-            Maps ms; ms.alloc(gg);
-            DialQueue gq(gc.cmax());
-            iftRun(ms, gc, gq, gSeeds);
-            uint64_t hseq = costChecksum(ms.C);
-            uint64_t hpar = costChecksum(globalC);
-            std::printf("[mpi] VERIFICACAO: checksum_seq=%llu checksum_mpi=%llu -> %s\n",
-                        (unsigned long long)hseq, (unsigned long long)hpar,
-                        (hseq==hpar) ? "MAPA DE CUSTOS IDENTICO" : "DIFERENTE!");
+            if (totBad == 0)
+                std::printf("[mpi] VERIFICACAO: MAPA DE CUSTOS IDENTICO\n");
+            else
+                std::printf("[mpi] VERIFICACAO: DIFERENTE! (%lld voxels divergentes)\n", totBad);
         }
     }
 

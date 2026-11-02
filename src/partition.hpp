@@ -16,6 +16,7 @@
 // correta mesmo sem o MPI instalado.
 // -----------------------------------------------------------------------------
 #pragma once
+#include <cstdint>
 #include <vector>
 #include "grid.hpp"
 #include "ift.hpp"
@@ -71,38 +72,39 @@ inline Index faceVoxel(const Grid& gl, int d, int side, int f, int c[3]) {
     return gl.idx(c[0], c[1], c[2]);
 }
 
-// Empacota o plano de borda (lado 'side' do eixo 'd') nos buffers de envio.
-// Envia-se custo, rotulo e raiz (global) de cada voxel de borda.
-inline void packFace(const Maps& m, int d, int side,
-                     std::vector<Cost>& bufC, std::vector<int32_t>& bufL,
-                     std::vector<Index>& bufR) {
+// Plano de borda serializado num unico buffer de int64: [ C(fs) | L(fs) | R(fs) ].
+// Assim cada face vira UMA mensagem MPI (custo, rotulo e raiz global lado a lado).
+using FaceBuf = std::vector<int64_t>;
+
+// Empacota o plano de borda (lado 'side' do eixo 'd') em 'buf'.
+inline void packFace(const Maps& m, int d, int side, FaceBuf& buf) {
     int fs = faceSize(m.g, d);
-    bufC.resize(fs); bufL.resize(fs); bufR.resize(fs);
+    buf.resize(3 * (size_t)fs);
     int c[3];
     for (int f = 0; f < fs; ++f) {
         Index v = faceVoxel(m.g, d, side, f, c);
-        bufC[f] = m.C[(size_t)v];
-        bufL[f] = m.L[(size_t)v];
-        bufR[f] = m.R[(size_t)v];
+        buf[f]          = m.C[(size_t)v];
+        buf[fs + f]     = m.L[(size_t)v];
+        buf[2 * fs + f] = m.R[(size_t)v];
     }
 }
 
-// Relaxa o plano de borda (lado 'side' do eixo 'd') usando os dados recebidos do
-// vizinho (gC,gL,gR), que sao o plano de borda OPOSTO dele, alinhado voxel a voxel.
+// Relaxa o plano de borda (lado 'side' do eixo 'd') usando o buffer recebido do
+// vizinho, que e o plano de borda OPOSTO dele, alinhado voxel a voxel.
 // Para cada voxel de borda t, tenta estender o caminho que vem do vizinho; se for
 // mais barato, atualiza os mapas e empilha t (vira semente da DIFT local).
 // Devolve quantos voxels de borda melhoraram nesta face.
 inline int relaxFace(Maps& m, const CostModel& cost, DialQueue& q, int d, int side,
-                    const std::vector<Cost>& gC, const std::vector<int32_t>& gL,
-                    const std::vector<Index>& gR) {
+                     const FaceBuf& buf) {
     int fs = faceSize(m.g, d);
     int improved = 0;
     int c[3];
     for (int f = 0; f < fs; ++f) {
-        if (gC[f] >= COST_INF) continue;                  // vizinho sem caminho ali
+        Cost gC = buf[f];
+        if (gC >= COST_INF) continue;                     // vizinho sem caminho ali
         Index t = faceVoxel(m.g, d, side, f, c);
-        // custo de estender ate t vindo do voxel-vizinho (custo gC[f], raiz gR[f]).
-        if (tryRelax(m, cost, q, t, c[0], c[1], c[2], gC[f], gR[f], gL[f], PRED_BORDER))
+        if (tryRelax(m, cost, q, t, c[0], c[1], c[2], gC,
+                     buf[2 * fs + f], (int32_t)buf[fs + f], PRED_BORDER))
             ++improved;
     }
     return improved;

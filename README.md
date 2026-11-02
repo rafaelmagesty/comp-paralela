@@ -80,7 +80,7 @@ mpirun --bind-to core -np 4 ./bin/ift_mpi watershed 512 512 1 8 42
 mpirun --bind-to core -np 4 ./bin/ift_mpi edt 128 128 128 16 7 --verify
 ```
 
-`--verify` reúne o mapa no processo 0 e confirma que o **mapa de custos é idêntico**
+`--verify` faz cada processo comparar o seu bloco com a IFT sequencial global e confirma que o **mapa de custos é idêntico**
 ao da IFT sequencial (critério de corretude da proposta). O programa também imprime
 tempo, número de rodadas de fronteira, voxels reprocessados pela DIFT, volume de
 comunicação e memória por processo.
@@ -103,7 +103,7 @@ PROCS="1 2 4" scripts/study.sh edt 128 128 128 32
 ## Notas de projeto e corretude
 
 - **Mesmo mapa de custos, rótulos podem diferir.** O mapa de custos `C` é único e a
-  versão paralela reproduz exatamente o do baseline (verificado por checksum). Já os
+  versão paralela reproduz exatamente o do baseline (verificado voxel a voxel). Já os
   rótulos podem divergir onde há **empates de custo** (comuns no `fmax`), que geram
   florestas diferentes mas igualmente ótimas; por isso medimos a *concordância* de
   rótulos em vez de exigir igualdade.
