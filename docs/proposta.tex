@@ -1,0 +1,202 @@
+% Proposta revisada - IFT particionada com MPI
+% Compilar: pdflatex proposta.tex  (ou Overleaf)
+% Pacotes Ubuntu: texlive-latex-extra texlive-lang-portuguese
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+
+\title{Proposta de Projeto Final (revisada):\\
+Image Foresting Transform Particionada com MPI em Cluster}
+\author{Ana Paula Pereira Theobald, Rafael Araujo Magesty\\[2pt]
+\small Programação e Arquitetura de Computadores Paralelos}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section{Problema e motivação}
+A \textbf{Image Foresting Transform} (IFT)~\cite{ift} é um arcabouço baseado em
+grafos para operadores de processamento de imagens. Ela reduz segmentação por
+\emph{watershed}, transformadas de distância, reconstrução morfológica e
+esqueletização ao cálculo de uma \textbf{floresta de caminhos ótimos} sobre um grafo
+implícito, em que os pixels ou voxels são os nós e as arestas são dadas por uma
+relação de adjacência.
+
+Para custos inteiros, a IFT roda em tempo linear, mas é sequencial. Além disso,
+suas estruturas (mapas de custo, predecessor, rótulo e raiz, e a fila de
+prioridade) ocupam várias vezes o tamanho da imagem, o que limita o processamento
+de volumes 3D grandes. Isso motiva uma versão em \textbf{memória distribuída}, em
+que a imagem é particionada entre processos de \textbf{nós diferentes}. O desafio
+central é que caminhos ótimos podem atravessar partições, o que exige comunicação e
+reprocessamento nas fronteiras.
+
+\section{Algoritmo sequencial}
+A entrada é um grafo de imagem com relação de adjacência $A$ (4-vizinhança em 2D,
+6-vizinhança em 3D), uma função de custo de caminho $f$ e um conjunto de sementes
+$S$. Usaremos $f_{\max}$ (maior gradiente ao longo do caminho), no watershed, e
+$f_{\text{euc}}$ (distância euclidiana$^2$ até a raiz), na transformada de
+distância. O algoritmo:
+\begin{enumerate}
+  \item Inicializar $C(s)=h(s)$ para as sementes e $C(t)=\infty$ para os demais
+        pixels, e inserir as sementes na fila $Q$.
+  \item Remover de $Q$ o pixel $s$ de menor custo.
+  \item Para cada vizinho $t\in A(s)$, calcular o custo do caminho estendido até
+        $t$. Se for \emph{estritamente} menor que $C(t)$, atualizar $C(t)$, o
+        predecessor $P(t)=s$, o rótulo $L(t)=L(s)$ e a raiz $R(t)=R(s)$.
+  \item Repetir até $Q$ esvaziar.
+\end{enumerate}
+A saída são os mapas $C$, $P$, $L$ e $R$. O \emph{baseline} é a IFT sequencial com
+fila de baldes (fila de Dial), linear para custos inteiros limitados. Verificamos a
+linearidade contando as expansões: no watershed, cada voxel é expandido uma única
+vez. (Uma regra de desempate que reabria voxels em empates de custo multiplicava o
+trabalho por $\approx 56$ em volumes reais e foi descartada no watershed.)
+
+\section{Estratégia de paralelização}
+A estratégia segue a \emph{Partitioned IFT} (PIFT)~\cite{pift}: calcular a IFT como
+um conjunto de IFTs independentes sobre partições da imagem e depois corrigir as
+fronteiras com a \emph{IFT diferencial} (DIFT)~\cite{dift}.
+\begin{itemize}
+  \item \textbf{Decomposição de domínio.} Um bloco por processo, em topologia
+        cartesiana (\texttt{MPI\_Cart\_create}). Duas formas: \emph{fatias} 1D (todos
+        os processos ao longo do eixo mais lento) e \emph{blocos} 2D/3D
+        (\texttt{MPI\_Dims\_create}), que trocam menos dados por processo porém têm
+        mais vizinhos.
+  \item \textbf{Distribuição.} Só o processo 0 lê ou gera a entrada; cada processo
+        recebe apenas o seu bloco (\texttt{MPI\_Type\_create\_subarray}), e as
+        sementes são difundidas com \texttt{MPI\_Bcast}. Nenhum outro processo aloca a
+        imagem inteira.
+  \item \textbf{Fase local.} Cada processo calcula a IFT do seu bloco com as
+        sementes que estão nele, sem comunicação.
+  \item \textbf{Fase de fronteira}, em rodadas:
+  \begin{enumerate}
+    \item cada processo envia a cada vizinho \emph{uma} mensagem por face, com um
+          registro (custo, raiz, rótulo) por voxel de borda (tipo derivado
+          \texttt{MPI\_Type\_create\_struct}), via \texttt{MPI\_Isend}/\texttt{MPI\_Irecv};
+    \item os voxels de borda para os quais o vizinho oferece um caminho mais barato
+          viram sementes de uma DIFT local, que reprocessa apenas a região afetada;
+    \item as rodadas se repetem até nenhuma fronteira mudar; o término é detectado
+          com \texttt{MPI\_Allreduce} (\texttt{MPI\_LOR}).
+  \end{enumerate}
+  \item \textbf{Pontos de estudo:} número de rodadas em função do número e do
+        formato das partições; trabalho redundante da DIFT; volume e número de
+        mensagens; balanceamento de carga com sementes concentradas; e o custo da
+        comunicação \emph{entre nós} versus \emph{dentro de um nó}.
+  \item \textbf{Fora do escopo:} sobreposição de comunicação e cálculo e a versão
+        híbrida MPI+OpenMP ficam como trabalhos futuros.
+\end{itemize}
+
+\section{Plataforma}
+Implementação em C++17 com MPI (OpenMPI~4.1, gcc~11). Os experimentos rodarão em
+um \textbf{cluster de 4 nós físicos do CloudLab}~\cite{cloudlab}, todos do mesmo
+tipo (a confirmar na reserva; por exemplo \texttt{m510}: Intel Xeon D-1548 com 8
+núcleos, 64~GB de RAM e Ethernet de 10~Gb/s), com Ubuntu~22.04, ligados por uma
+LAN experimental dedicada. Os processos são distribuídos entre os nós
+(\texttt{--map-by node}) e fixados em núcleos (\texttt{--bind-to core}), com até 16
+processos (4 por nó).
+
+A proposta original previa um único nó de 4 núcleos, em que as mensagens trafegam
+por memória compartilhada e o custo de rede fica subestimado. Com o cluster essa
+limitação vira um experimento: o mesmo número de processos (2 e 4) é executado
+\emph{empacotado} em um nó e \emph{espalhado} pelos 4 nós, isolando o custo da rede.
+O desenvolvimento e a verificação de corretude são feitos localmente.
+
+\section{Metodologia de avaliação}
+\paragraph{Operadores.} Watershed por marcadores ($f_{\max}$ sobre o gradiente) e
+transformada de distância euclidiana via IFT ($f_{\text{euc}}$).
+
+\paragraph{Entradas.}
+\begin{itemize}
+  \item \textbf{Sintéticas}, para escalabilidade forte e fraca. No watershed, uma
+        imagem de gradiente em células de Voronoi (gradiente baixo dentro de cada
+        célula, alto nas fronteiras) com um marcador no centro de cada célula, cuja
+        segmentação correta é conhecida. Na EDT, sementes pontuais aleatórias.
+        Forte: $256^3$ voxels. Fraca: $128\times128\times(128\,P)$ voxels.
+  \item \textbf{BrainWeb}~\cite{brainweb}: volume de RM T1 simulada
+        ($181\times217\times181$, 1~mm). Watershed sobre o gradiente morfológico com
+        marcadores em grade; EDT até a superfície da cabeça (limiar de Otsu). Como o
+        tamanho é fixo, o BrainWeb entra só na escalabilidade forte.
+  \item \textbf{Sementes concentradas}: todas num canto do volume, para estudar o
+        desbalanceamento e o número de rodadas.
+\end{itemize}
+
+\paragraph{Corretude.}
+\begin{itemize}
+  \item \textbf{Watershed:} o mapa de custos paralelo deve ser \emph{idêntico} ao
+        sequencial. O valor ótimo de $f_{\max}$ é único, independentemente da ordem
+        de processamento.
+  \item \textbf{EDT:} com adjacência de faces, a IFT-EDT é uma \emph{aproximação}
+        da EDT exata, e seu resultado depende da ordem de processamento: a versão
+        particionada difere da sequencial em poucos voxels (cerca de 0{,}003\% nos
+        testes). Por isso as duas são comparadas com a \textbf{EDT exata}
+        (algoritmo de Felzenszwalb--Huttenlocher~\cite{fh}), reportando o número de
+        voxels com erro e o erro máximo. Exige-se que menos de 0{,}1\% dos voxels
+        difiram do sequencial.
+  \item \textbf{Rótulos:} mede-se a \emph{concordância}, pois empates de custo
+        (nas linhas de divisor de águas) admitem florestas diferentes igualmente
+        ótimas.
+\end{itemize}
+A corretude é verificada para 2D e 3D, fatias e blocos, sementes uniformes e
+concentradas e $P\in\{1,2,3,4,8,16\}$ antes de qualquer medição de desempenho.
+
+\paragraph{Métricas.} Para $P\in\{1,2,4,8,16\}$, mediana de 5 repetições:
+\begin{itemize}
+  \item tempo total e por fase (IFT local, troca de fronteira, DIFT,
+        \texttt{Allreduce}); \emph{speedup} e eficiência em relação à IFT
+        \emph{sequencial}, com escalabilidade forte e fraca;
+  \item número de rodadas de fronteira;
+  \item fração de voxels reprocessados pela DIFT;
+  \item desbalanceamento de trabalho (máximo/média de expansões por processo);
+  \item volume de comunicação e número de mensagens;
+  \item memória persistente por processo.
+\end{itemize}
+
+\paragraph{Hipóteses.}
+\begin{enumerate}
+  \item O número de rodadas cresce com o número de partições que um caminho ótimo
+        precisa atravessar: em fatias, cerca de $P$; em blocos, cerca da soma das
+        dimensões da grade de processos. Portanto, blocos devem convergir em menos
+        rodadas.
+  \item No watershed com poucas sementes, ou com sementes concentradas, os caminhos
+        cruzam muitas partições: mais rodadas, mais reprocessamento e maior
+        desbalanceamento, limitando o \emph{speedup}. A EDT, com sementes bem
+        distribuídas, deve escalar melhor.
+  \item Espalhar os processos entre nós aumenta a fração do tempo gasta em troca de
+        fronteira e no \texttt{Allreduce} em relação à execução em um único nó.
+\end{enumerate}
+
+\paragraph{Estado atual.} A implementação sequencial e a MPI estão prontas e
+verificadas localmente (96 configurações: watershed sempre idêntico, EDT dentro da
+tolerância, nenhuma falha). Um ensaio preliminar em um único computador (volume
+sintético de $128^3$, 8 processos) já mostra o efeito da hipótese 2: com sementes
+uniformes o \emph{speedup} do watershed é $\approx 5{,}7$; com sementes concentradas
+cai para $\approx 1{,}9$, com mais rodadas, reprocessamento equivalente a
+$1{,}1\times$ a imagem e desbalanceamento de $1{,}48$. O mesmo ensaio mostrou
+\emph{speedup} acima do linear com 2 e 4 processos, provavelmente efeito de cache
+(blocos menores cabem melhor na cache), a ser investigado no cluster. Os números
+finais virão do cluster.
+
+\begin{thebibliography}{9}\small
+\bibitem{ift} A.~X. Falcão, J.~Stolfi, R.~A. Lotufo. The image foresting transform:
+  theory, algorithms, and applications. \emph{IEEE Trans. Pattern Analysis and Machine
+  Intelligence}, 26(1):19--29, 2004.
+\bibitem{dift} A.~X. Falcão, F.~P.~G. Bergo. Interactive volume segmentation with
+  differential image foresting transforms. \emph{IEEE Trans. Medical Imaging}, 23(9),
+  2004.
+\bibitem{pift} F.~P.~G. Bergo, A.~X. Falcão. A partitioned algorithm for the image
+  foresting transform. \emph{ISMM}, 2007.
+\bibitem{fh} P.~F. Felzenszwalb, D.~P. Huttenlocher. Distance transforms of sampled
+  functions. \emph{Theory of Computing}, 8:415--428, 2012.
+\bibitem{cloudlab} D.~Duplyakin et al. The design and operation of CloudLab.
+  \emph{USENIX Annual Technical Conference}, 2019.
+\bibitem{brainweb} BrainWeb: Simulated Brain Database.
+  \url{https://brainweb.bic.mni.mcgill.ca/}
+\end{thebibliography}
+\end{document}

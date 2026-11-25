@@ -38,8 +38,14 @@ watershed, so we **extend it instead of rewriting it**.
 - [x] Synthetic watershed input replaced by a Voronoi cell image (one marker per basin)
 
 ### Proposal
-- [ ] `docs/proposta.tex`: revised proposal (Portuguese)
-- [ ] README update
+- [x] `docs/proposta.tex`: revised proposal (Portuguese). Compile on Overleaf (no LaTeX locally)
+- [x] README update (inputs, outputs, how to check correctness)
+
+### Your part (needs you)
+- [ ] Reserve 4 CloudLab nodes (`small-lan`, Ubuntu 22.04, same node type)
+- [ ] Download BrainWeb into `data/t1_brainweb.rawb`
+- [ ] Run `scripts/cloudlab/setup.sh`, then `correctness.sh`, then `run_all.sh` (see `scripts/cloudlab/README.md`)
+- [ ] Fill in the node type in `docs/proposta.tex` §4 and compile it
 
 ## Findings during execution
 - **EDT is not order-independent (bug in the original claim).** With 6-neighborhood

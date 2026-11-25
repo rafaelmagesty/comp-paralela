@@ -171,5 +171,12 @@ design and fixed it, instead of rewriting, because of the 2-day deadline.
 - **CloudLab availability** is the biggest schedule risk; reserve 4 nodes early.
 - Node-to-node SSH on CloudLab requires connecting to `node0` with `ssh -A`
   for the first setup run (the script then installs its own cluster key).
+- **Superlinear speedup at P = 2–4** in local runs (e.g. 2.4× with 2 processes
+  on 128³). Probably cache: each process's block is smaller and fits better in
+  cache. Must be checked on the cluster before it goes in the report; one way is
+  to compare against the sequential run on a size that fits in cache.
+- **Slices vs. blocks:** with the old synthetic image, slices needed many more
+  rounds (13 vs. 6 at P = 8); with the new cell image both need the same (4, 6, 7).
+  The round count depends on the input, so the proposal no longer claims it.
 - Not done (out of time scope): sending only changed border voxels,
   communication/computation overlap, hybrid MPI+OpenMP.

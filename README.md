@@ -5,127 +5,150 @@ Ana Paula Pereira Theobald, Rafael Araujo Magesty.
 
 Implementa a **Image Foresting Transform (IFT)** sequencial (baseline com fila de
 Dial) e uma versão em **memória distribuída com MPI** no estilo *Partitioned IFT*
-(PIFT): cada processo calcula a IFT do seu bloco e as fronteiras são corrigidas por
-rodadas de IFT diferencial (DIFT). Dois operadores são avaliados: **watershed** por
-marcadores (`fmax` sobre o gradiente) e **transformada de distância euclidiana**
-(`feuc`), em grades 2D e 3D.
+(PIFT): cada processo calcula a IFT do seu bloco e as fronteiras são corrigidas em
+rodadas de IFT diferencial (DIFT). Dois operadores: **watershed** por marcadores
+(`fmax` sobre o gradiente) e **transformada de distância euclidiana** (EDT), em 2D
+e 3D. Roda em um nó ou em um cluster (CloudLab, 4 nós).
+
+Veja também: [`PLAN.md`](PLAN.md) (plano e progresso) e
+[`PROBLEMS.md`](PROBLEMS.md) (problemas encontrados e como foram resolvidos).
 
 ## Estrutura
 
 ```
 src/
-  grid.hpp        Grade N-D (2D/3D), indexação e adjacência de faces (4/6-viz.)
-  dial_queue.hpp  Fila de prioridade por baldes (fila de Dial)
-  operators.hpp   Funções de custo: fmax (watershed) e feuc (EDT)
-  ift.hpp         IFT/DIFT: primitiva de relaxação + laço de propagação
-  partition.hpp   Decomposição de blocos + empacotar/relaxar planos de fronteira
-  synth.hpp       Gerador determinístico de imagem e sementes
-  io.hpp          Leitura/escrita PGM (2D) e RAW (3D)
-  common.hpp      Checksum do mapa de custos, concordância de rótulos, CostModel
-  ift_seq.cpp     Executável SEQUENCIAL (baseline)
-  ift_mpi.cpp     Driver MPI (PIFT + DIFT, topologia cartesiana)
-tests/
-  test_core.cpp       Testes unitários (fila, vizinhança, IFT pequena)
-  test_partition.cpp  PIFT SIMULADA (sem MPI) vs sequencial: mapa deve ser idêntico
-  stub/mpi.h          Stub de 1 processo p/ compilar o driver MPI sem OpenMPI
+  grid.hpp        grade 2D/3D, indexação, vizinhança de faces (4/6-viz.)
+  dial_queue.hpp  fila de prioridade por baldes (fila de Dial)
+  operators.hpp   funções de custo: fmax (watershed) e feuc (EDT)
+  ift.hpp         IFT/DIFT: relaxação (tryRelax) + laço de propagação
+  partition.hpp   geometria dos blocos, empacotar/relaxar faces de fronteira
+  problem.hpp     opções de linha de comando + construção da entrada
+  synth.hpp       entradas sintéticas (células de Voronoi, sementes)
+  brainweb.hpp    entrada real: volume RAW (BrainWeb), gradiente, marcadores
+  common.hpp      checksum, concordância de rótulos, EDT exata (referência)
+  io.hpp          imagens de saída (PGM/PPM)
+  ift_seq.cpp     executável SEQUENCIAL (baseline)
+  ift_mpi.cpp     executável MPI (PIFT + DIFT, topologia cartesiana)
+tests/            testes de núcleo + PIFT simulada sem MPI + stub de MPI
 scripts/
-  correctness.sh  Verifica MPI == sequencial para vários P e os dois operadores
-  bench.sh        Escalabilidade forte e fraca (tempo, speedup, eficiência)
-  study.sh        Pontos de estudo: rodadas, fração reprocessada, comunicação
-Makefile
+  correctness.sh  MPI vs sequencial em muitas configurações
+  run_all.sh      todos os experimentos -> um CSV
+  plot.py         gráficos + tabela-resumo a partir do CSV
+  cloudlab/       setup do cluster (ver scripts/cloudlab/README.md)
 ```
 
-## Como compilar
+## Compilar
 
-Pré-requisitos: `g++` (C++17) e, para a versão paralela, **OpenMPI** (`mpic++`,
-`mpirun`). Na máquina do DCC: `gcc 9.4.0` + `OpenMPI 5.0.11`.
+Requer `g++` (C++17) e OpenMPI (`sudo apt install build-essential openmpi-bin libopenmpi-dev`).
 
 ```bash
-make            # compila seq + testes e, se houver mpic++, o executável MPI
-make check      # compila e roda os testes (núcleo + particionamento simulado)
-make mpi        # só o executável MPI (requer OpenMPI)
+make            # bin/ift_seq, bin/ift_mpi e testes
+make check      # testes (núcleo + particionamento simulado)
 ```
 
-Se o OpenMPI não estiver instalado:
+## Entrada
+
+Duas opções:
+
+1. **Sintética** (padrão): só dimensões e número de sementes.
+   - *watershed*: uma imagem de gradiente em **células** (padrão de Voronoi), com
+     gradiente baixo dentro de cada célula e alto nas fronteiras, e uma semente no
+     centro de cada célula. A segmentação correta são as próprias células.
+   - *edt*: pontos-semente aleatórios; a saída é a distância² de cada voxel ao
+     ponto mais próximo.
+   - `--seeds cluster` põe todas as sementes num canto (estudo de balanceamento).
+2. **Volume real** com `--input arquivo.raw` (BrainWeb, ver abaixo). As dimensões
+   passadas na linha de comando têm de bater com o arquivo.
+   - *watershed*: gradiente morfológico da RM + marcadores numa grade regular.
+   - *edt*: a cabeça é separada do fundo (limiar de Otsu); a saída é a distância
+     de cada voxel até a superfície da cabeça.
+
+### Baixar o BrainWeb
+https://brainweb.bic.mni.mcgill.ca/brainweb/ → *Simulated Brain Database* →
+*normal brain*: modality **T1**, slice thickness **1mm**, noise **3%**, INU **20%**
+→ file format **raw byte**, compression **none**. Você recebe 181×217×181 bytes
+(7.109.137 bytes). Salve como `data/t1_brainweb.rawb`.
+
+## Saída
+
+1. **Texto** com tempos e métricas:
+   ```
+   [mpi] tempo=332.5 ms  (local=316.5 troca=27.1 dift=7.2 allreduce=10.4)
+   [mpi] rodadas=6  reprocessados=55460 (0.01x da imagem)  desbalanceamento=1.01
+   [mpi] comunicacao=... KiB em ... mensagens  memoria_max/proc=... MiB
+   ```
+2. **CSV** (`--csv`): uma linha por execução, usada pelos scripts.
+3. **Imagens** (`--dump out/prefixo`), da imagem 2D inteira ou da **fatia central**
+   de um volume 3D:
+   - `prefixo_input.pgm`: gradiente de entrada (watershed);
+   - `prefixo_cost.pgm`: mapa de custos (escuro = custo baixo);
+   - `prefixo_labels.ppm`: rótulos coloridos = a **segmentação** (watershed) ou as
+     células de Voronoi das sementes (EDT).
+
+   Abra com qualquer visualizador de imagens, ou converta: `convert x.pgm x.png`.
+
+## Executar
 
 ```bash
-sudo apt install openmpi-bin libopenmpi-dev   # Ubuntu
-make mpi
+# sequencial
+./bin/ift_seq watershed 512 512 1 16 42 --dump out/ws_seq
+./bin/ift_seq edt 128 128 128 32 7
+
+# MPI (local)
+mpirun -np 4 ./bin/ift_mpi watershed 512 512 1 16 42 --verify --dump out/ws_mpi
+mpirun -np 8 ./bin/ift_mpi edt 128 128 128 32 7 --decomp slab --verify
+
+# volume real
+mpirun -np 4 ./bin/ift_mpi watershed 181 217 181 512 --input data/t1_brainweb.rawb --verify
 ```
 
-Sem OpenMPI você ainda pode validar toda a lógica:
+Opções: `--decomp block|slab`, `--seeds uniform|cluster`, `--input f.raw`,
+`--bytes 1|2`, `--verify`, `--csv`, `--hosts` (mostra em que nó está cada
+processo), `--dump prefixo`, `--tag texto`. No WSL/laptop, para mais processos
+que núcleos, use `mpirun --oversubscribe`.
+
+## Como saber se está certo
+
+1. **`make check`**: compara a versão particionada (simulada, sem MPI) com a
+   sequencial em vários casos, e a EDT exata com força bruta.
+2. **`--verify`**: o rank 0 reúne o resultado de todos os processos, roda a IFT
+   sequencial e compara:
+   - **watershed**: o mapa de custos tem de ser **IDÊNTICO** (mesmo checksum).
+     O custo ótimo do `fmax` é único, independente da ordem de processamento;
+   - **EDT**: a IFT-EDT com vizinhança de faces é *aproximada* e depende da ordem
+     de processamento, então seq e MPI podem diferir em poucos voxels. Os dois
+     são comparados com a **EDT exata** (Felzenszwalb–Huttenlocher); aceita-se se
+     < 0,1% dos voxels diferirem (`EDT APROXIMADA (dentro da tolerancia)`);
+   - **rótulos**: reporta a *concordância*. Empates de custo (nas linhas de
+     divisor de águas) admitem florestas diferentes igualmente ótimas.
+3. **`scripts/correctness.sh`**: roda (2) para 2D/3D, blocos/fatias,
+   sementes uniformes/concentradas e P = 1, 2, 3, 4, 8, 16. Esperado: `falhas=0`.
+4. **Visual**: gere `--dump` no seq e no MPI e compare as imagens de rótulos. Devem
+   ser iguais, exceto por pixels nas fronteiras entre regiões.
+5. **Linearidade do baseline**: `ift_seq` imprime `expansoes=`; no watershed deve
+   ser igual ao número de voxels (cada voxel expandido uma vez).
+
+## Experimentos
 
 ```bash
-make check      # roda o teste que simula as partições e compara com o baseline
-make mpi-stub   # compila o driver MPI contra um stub de 1 processo (smoke test)
-./bin/ift_mpi_stub watershed 128 128 1 8 42 --verify
+scripts/correctness.sh                               # local
+SIZE=96 PROCS="1 2 4 8" REPS=3 scripts/run_all.sh    # ensaio local rápido
+HOSTFILE=~/hosts scripts/run_all.sh                  # cluster (ver scripts/cloudlab/README.md)
+python3 scripts/plot.py results/all_*.csv            # gráficos em results/plots/
 ```
 
-## Como executar
+`run_all.sh` cobre escalabilidade forte e fraca, blocos vs. fatias, sementes
+uniformes vs. concentradas, processos no mesmo nó vs. espalhados (cluster) e
+BrainWeb (se o arquivo existir). Cada configuração é repetida `REPS` vezes; os
+gráficos usam a mediana.
 
-### Baseline sequencial
+## Notas de projeto
 
-```bash
-# ift_seq <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed] [--dump prefixo]
-./bin/ift_seq watershed 512 512 1 8 42
-./bin/ift_seq edt 128 128 128 16 7
-./bin/ift_seq watershed 512 512 1 8 42 --dump out/ws   # salva mapa de custo (PGM/RAW)
-```
-
-### Versão MPI (um processo por núcleo físico)
-
-```bash
-# mpirun -np <P> ./bin/ift_mpi <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed] [--verify]
-mpirun --bind-to core -np 4 ./bin/ift_mpi watershed 512 512 1 8 42
-mpirun --bind-to core -np 4 ./bin/ift_mpi edt 128 128 128 16 7 --verify
-```
-
-`--verify` reúne o mapa no processo 0 e confirma que o **mapa de custos é idêntico**
-ao da IFT sequencial (critério de corretude da proposta). O programa também imprime
-tempo, número de rodadas de fronteira, voxels reprocessados pela DIFT, volume de
-comunicação e memória por processo.
-
-### Experimentos
-
-```bash
-# Corretude para vários P e os dois operadores
-scripts/correctness.sh
-
-# Escalabilidade forte (problema fixo) e fraca (cresce com P)
-PROCS="1 2 4" scripts/bench.sh forte watershed 1024 1024 1 8
-PROCS="1 2 4" scripts/bench.sh fraca edt 64 128 128 16
-
-# Pontos de estudo em função de P (rodadas, reprocessamento, comunicação)
-PROCS="1 2 4" scripts/study.sh watershed 512 512 1 4   # poucas sementes
-PROCS="1 2 4" scripts/study.sh edt 128 128 128 32
-```
-
-## Notas de projeto e corretude
-
-- **Mesmo mapa de custos, rótulos podem diferir.** O mapa de custos `C` é único e a
-  versão paralela reproduz exatamente o do baseline (verificado por checksum). Já os
-  rótulos podem divergir onde há **empates de custo** (comuns no `fmax`), que geram
-  florestas diferentes mas igualmente ótimas; por isso medimos a *concordância* de
-  rótulos em vez de exigir igualdade.
-
-- **Propagação *label-correcting*.** A IFT usa a fila de Dial com remoção preguiçosa.
-  O resultado independe da ordem de processamento, o que garante que sequencial e
-  particionada convergem para o mesmo ponto-fixo — inclusive para a EDT por
-  distância² na adjacência de faces, que não é "suave". (A EDT aqui é a IFT-EDT,
-  aproximada para essa adjacência; a corretude é definida como igualdade ao baseline,
-  conforme a proposta.)
-
-- **Distribuição dos dados.** Para manter o código robusto e independente de I/O,
-  cada processo regenera a imagem global deterministicamente (mesma `rngseed`) e
-  recorta apenas o seu bloco, liberando a cópia global. Num pipeline real essa etapa
-  seria leitura paralela (ex.: cada processo lê a sua região do volume BrainWeb). A
-  memória reportada é a do estado **persistente** por processo.
-
-- **Limitação declarada (proposta §4).** Em um único nó, as mensagens MPI trafegam
-  por memória compartilhada, o que subestima o custo real de rede. Por isso o
-  **volume de comunicação** é reportado separadamente do tempo.
-
-- **Hipótese esperada.** No watershed com poucas sementes, os caminhos cruzam muitas
-  partições: espera-se mais rodadas de fronteira e mais reprocessamento com P maior,
-  limitando o speedup. A transformada de distância, com sementes bem distribuídas,
-  deve escalar melhor. Use `scripts/study.sh` para observar isso.
+- **Distribuição dos dados**: só o rank 0 constrói/lê a entrada; cada processo
+  recebe apenas o seu bloco (`MPI_Type_create_subarray`). As sementes vão por
+  `MPI_Bcast`. O tempo medido exclui essa preparação (reportada à parte).
+- **Fronteira**: uma mensagem por face e por rodada, com um registro
+  (custo, raiz, rótulo) por voxel (`MPI_Type_create_struct`), via
+  `MPI_Isend/MPI_Irecv`; término por `MPI_Allreduce(MPI_LOR)`.
+- **Memória reportada**: estado persistente por processo (mapas + gradiente do
+  bloco). O rank 0 também guarda a entrada global durante a preparação.
