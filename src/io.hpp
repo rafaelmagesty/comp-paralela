@@ -71,8 +71,7 @@ inline bool dumpCostPGM(const std::string& path, const Maps& m) {
 //   <prefixo>_cost.pgm    mapa de custos (escuro = barato; EDT: perto da semente)
 //   <prefixo>_labels.ppm  rotulos coloridos (watershed: as regioes segmentadas;
 //                         EDT: celulas de Voronoi das sementes)
-// Abra com qualquer visualizador (GIMP, Visual Studio Code com extensao, eog...)
-// ou converta: `convert x.pgm x.png` (ImageMagick).
+// Para ver: `python3 scripts/to_png.py` converte tudo em out/ para PNG.
 // ---------------------------------------------------------------------------
 inline bool writePPM(const std::string& path, int w, int h, const std::vector<uint8_t>& rgb) {
     FILE* fp = std::fopen(path.c_str(), "wb");

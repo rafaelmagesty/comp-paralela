@@ -85,7 +85,9 @@ https://brainweb.bic.mni.mcgill.ca/brainweb/ → *Simulated Brain Database* →
    - `prefixo_labels.ppm`: rótulos coloridos = a **segmentação** (watershed) ou as
      células de Voronoi das sementes (EDT).
 
-   Abra com qualquer visualizador de imagens, ou converta: `convert x.pgm x.png`.
+   Para ver: `python3 scripts/to_png.py` converte tudo em `out/` para `.png`
+   (só biblioteca padrão). Depois clique no `.png` no VS Code, ou abra a pasta no
+   Windows com `explorer.exe out`.
 
 ## Executar
 
