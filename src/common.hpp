@@ -9,6 +9,8 @@
 #include <cstdint>
 #include <vector>
 #include <string>
+#include <cmath>
+#include <algorithm>
 #include "grid.hpp"
 #include "ift.hpp"
 #include "operators.hpp"
@@ -57,5 +59,72 @@ inline double labelAgreement(const std::vector<int32_t>& A, const std::vector<in
     for (size_t i = 0; i < A.size(); ++i) if (A[i] == B[i]) ++eq;
     return (double)eq / (double)A.size();
 }
+
+// ---------------------------------------------------------------------------
+// EDT EXATA (Felzenszwalb & Huttenlocher, separavel, O(n)) - referencia para medir
+// o erro da IFT-EDT. Com adjacencia de faces a IFT-EDT e APROXIMADA e o ponto
+// fixo depende da ordem de processamento: a versao sequencial e a particionada
+// podem diferir em poucos voxels (ambas aproximacoes validas). Por isso a EDT e
+// avaliada contra esta referencia exata, e nao so contra o sequencial.
+// ---------------------------------------------------------------------------
+inline void edt1d(const std::vector<Cost>& f, std::vector<Cost>& d, int n,
+                  std::vector<int>& v, std::vector<double>& z) {
+    int k = -1;
+    for (int q = 0; q < n; ++q) {
+        if (f[q] >= COST_INF) continue;
+        double s = 0;
+        while (k >= 0) {
+            int p = v[k];
+            s = ((double)(f[q] + (Cost)q*q) - (double)(f[p] + (Cost)p*p)) / (2.0 * (q - p));
+            if (s <= z[k]) --k; else break;
+        }
+        if (k < 0) { k = 0; v[0] = q; z[0] = -1e300; z[1] = 1e300; continue; }
+        ++k; v[k] = q; z[k] = s; z[k+1] = 1e300;
+    }
+    if (k < 0) { for (int q = 0; q < n; ++q) d[q] = COST_INF; return; }
+    int j = 0;
+    for (int q = 0; q < n; ++q) {
+        while (z[j+1] < q) ++j;
+        Cost dq = (Cost)(q - v[j]);
+        d[q] = dq*dq + f[v[j]];
+    }
+}
+
+inline std::vector<Cost> exactSquaredEDT(const Grid& g, const std::vector<Seed>& seeds) {
+    std::vector<Cost> D((size_t)g.size(), COST_INF);
+    for (const Seed& s : seeds) D[(size_t)s.at] = 0;
+    int nmax = std::max(g.dims[0], std::max(g.dims[1], g.dims[2]));
+    std::vector<Cost> f(nmax), d(nmax);
+    std::vector<int> v(nmax);
+    std::vector<double> z(nmax + 1);
+    for (int ax = 0; ax < 3; ++ax) {
+        int n = g.dims[ax];
+        if (n == 1) continue;
+        Index st = g.stride(ax);
+        for (Index base = 0; base < g.size(); ++base) {
+            int c[3]; g.coord(base, c[0], c[1], c[2]);
+            if (c[ax] != 0) continue;                 // so o inicio de cada linha
+            for (int i = 0; i < n; ++i) f[i] = D[(size_t)(base + i*st)];
+            edt1d(f, d, n, v, z);
+            for (int i = 0; i < n; ++i) D[(size_t)(base + i*st)] = d[i];
+        }
+    }
+    return D;
+}
+
+// Quantos voxels de C diferem da referencia exata E e o maior erro em distancia.
+struct EdtError { long long wrong = 0; double maxErr = 0; };
+inline EdtError edtError(const std::vector<Cost>& C, const std::vector<Cost>& E) {
+    EdtError e;
+    for (size_t i = 0; i < C.size(); ++i)
+        if (C[i] != E[i]) {
+            ++e.wrong;
+            e.maxErr = std::max(e.maxErr, std::sqrt((double)C[i]) - std::sqrt((double)E[i]));
+        }
+    return e;
+}
+
+// Tolerancia da EDT particionada vs sequencial (fracao de voxels diferentes).
+constexpr double EDT_DIFF_TOL = 1e-3;
 
 } // namespace ift

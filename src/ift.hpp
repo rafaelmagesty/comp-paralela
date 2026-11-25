@@ -130,8 +130,9 @@ inline Index propagate(Maps& m, const CostModel& cost, DialQueue& q) {
 // ---------------------------------------------------------------------------
 // IFT sequencial completa a partir de um conjunto de sementes (baseline).
 // ---------------------------------------------------------------------------
-inline void iftRun(Maps& m, const CostModel& cost, DialQueue& q,
-                   const std::vector<Seed>& seeds) {
+// Retorna o numero de expansoes validas (trabalho da fase local).
+inline Index iftRun(Maps& m, const CostModel& cost, DialQueue& q,
+                    const std::vector<Seed>& seeds) {
     m.resetMaps();
     q.clear();
     for (const Seed& s : seeds) {
@@ -142,7 +143,7 @@ inline void iftRun(Maps& m, const CostModel& cost, DialQueue& q,
         m.P[(size_t)s.at] = PRED_ROOT;
         q.push(s.at, s.handicap);
     }
-    propagate(m, cost, q);
+    return propagate(m, cost, q);
 }
 
 } // namespace ift

@@ -1,28 +1,50 @@
 #!/usr/bin/env bash
-# correctness.sh - verifica que a IFT particionada (MPI) produz o MESMO mapa de
-# custos que a IFT sequencial, para varios numeros de processos e os dois operadores.
+# correctness.sh - a IFT particionada (MPI) resolve o mesmo problema que a IFT
+# sequencial? Varre operador x decomposicao x sementes x P.
+#   watershed: o mapa de custos tem que ser IDENTICO;
+#   edt: identico ou "approx" (IFT-EDT depende da ordem; < 0.1% dos voxels).
 #
-# Uso: scripts/correctness.sh
-# Requer: make mpi (executavel bin/ift_mpi) e mpirun.
+# Uso:
+#   scripts/correctness.sh                         # local (WSL), --oversubscribe
+#   HOSTFILE=~/hosts scripts/correctness.sh        # cluster
+#   PROCS="1 2 4" scripts/correctness.sh
 set -u
+cd "$(dirname "$0")/.."
 BIN=bin/ift_mpi
-MPIRUN=${MPIRUN:-mpirun}
-PROCS=${PROCS:-"1 2 4"}
+PROCS=${PROCS:-"1 2 3 4 8 16"}
+if [ -n "${HOSTFILE:-}" ]; then
+  MPIOPTS=${MPIOPTS:-"--hostfile $HOSTFILE --map-by node"}
+else
+  MPIOPTS=${MPIOPTS:-"--oversubscribe"}
+fi
+[ -x "$BIN" ] || { echo "compile antes: make mpi"; exit 1; }
 
-if [ ! -x "$BIN" ]; then echo "compile antes: make mpi"; exit 1; fi
+CASES=(
+  "watershed 256 200 1 8 42"
+  "watershed 40 48 36 6 5"
+  "edt 64 64 1 8 1"
+  "edt 48 40 36 16 3"
+)
+[ -f data/t1_brainweb.rawb ] && CASES+=(
+  "watershed 181 217 181 512 --input data/t1_brainweb.rawb"
+  "edt 181 217 181 --input data/t1_brainweb.rawb"
+)
 
-fail=0
-for op in watershed edt; do
-  for p in $PROCS; do
-    if [ "$op" = "edt" ]; then args="edt 48 48 48 16 3"; else args="watershed 256 256 1 8 42"; fi
-    out=$("$MPIRUN" --bind-to core -np "$p" "$BIN" $args --verify 2>/dev/null)
-    line=$(echo "$out" | grep VERIFICACAO)
-    if echo "$line" | grep -q IDENTICO; then
-      echo "OK   op=$op P=$p"
-    else
-      echo "FALHA op=$op P=$p :: $line"; fail=1
-    fi
+ok=0; approx=0; fail=0
+for c in "${CASES[@]}"; do
+  for dec in block slab; do
+    for sm in uniform cluster; do
+      for p in $PROCS; do
+        out=$(mpirun $MPIOPTS -np "$p" "$BIN" $c --decomp $dec --seeds $sm --verify --csv 2>&1)
+        st=$(echo "$out" | awk -F, '/^CSV,/{print $(NF-1)}')
+        case "$st" in
+          ok)     ok=$((ok+1)) ;;
+          approx) approx=$((approx+1)); echo "APROX P=$p $dec $sm :: $c :: $(echo "$out" | grep 'EDT vs exata')" ;;
+          *)      fail=$((fail+1)); echo "FALHA P=$p $dec $sm :: $c"; echo "$out" | grep -v '^CSV' | tail -4 ;;
+        esac
+      done
+    done
   done
 done
-[ "$fail" = 0 ] && echo "TODOS corretos." || echo "HOUVE FALHAS."
-exit $fail
+echo "identicos=$ok  edt_aproximados=$approx  falhas=$fail"
+[ "$fail" = 0 ]

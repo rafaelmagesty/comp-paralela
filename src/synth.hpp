@@ -72,4 +72,22 @@ inline std::vector<Seed> buildSeeds(const Grid& g, int nseeds, uint64_t rngseed)
     return seeds;
 }
 
+// Sementes CONCENTRADAS: todas caem numa caixa no canto (0,0,0) com 1/'frac' de
+// cada eixo. Com isso quase todas as raizes ficam no bloco de um unico processo e
+// as arvores precisam atravessar todas as particoes - cenario para estudar o
+// desbalanceamento de carga e o numero de rodadas (proposta, "pontos de estudo").
+inline std::vector<Seed> buildSeedsCluster(const Grid& g, int nseeds, uint64_t rngseed,
+                                          int frac = 8) {
+    Rng rng(rngseed ^ 0x5EED5EEDULL);
+    int box[3];
+    for (int d = 0; d < 3; ++d) box[d] = std::max(1, g.dims[d] / frac);
+    std::vector<Seed> seeds;
+    seeds.reserve(nseeds);
+    for (int i = 0; i < nseeds; ++i) {
+        int x = rng.range(box[0]), y = rng.range(box[1]), z = rng.range(box[2]);
+        seeds.push_back(Seed{ g.idx(x, y, z), (int32_t)(i + 1), (Cost)0 });
+    }
+    return seeds;
+}
+
 } // namespace ift

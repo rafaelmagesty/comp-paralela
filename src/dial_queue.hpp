@@ -31,8 +31,12 @@ public:
     }
 
     // Esvazia a fila reaproveitando a memoria dos baldes (sem realocar).
+    // Se a fila ja esta vazia (caso comum: apos propagate), os baldes ja estao
+    // vazios e basta zerar o cursor - evita varrer O(cmax) baldes a cada rodada
+    // de fronteira (importante na EDT, onde cmax ~ soma dos dims^2).
     void clear() {
-        for (auto& b : buckets_) b.clear();
+        if (count_ != 0)
+            for (auto& b : buckets_) b.clear();
         cursor_ = 0;
         count_  = 0;
     }
