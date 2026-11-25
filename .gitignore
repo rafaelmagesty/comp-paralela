@@ -1,5 +1,9 @@
 bin/
 out/
+results/
+data/
 *.o
 *.pgm
 *.raw
+*.rawb
+__pycache__/

@@ -158,9 +158,9 @@ static void runCase(Operator op, const Grid& gg, int nseeds, uint64_t seed,
                    const int pdim[3], bool cluster = false) {
     std::vector<int32_t> grad;
     Cost maxgrad = 0;
-    if (op == Operator::WATERSHED) { grad = buildGradient(gg, seed); maxgrad = 255; }
-    std::vector<Seed> seeds = cluster ? buildSeedsCluster(gg, nseeds, seed)
-                                      : buildSeeds(gg, nseeds, seed);
+    std::vector<Seed> centers = buildSeeds(gg, nseeds, seed);
+    if (op == Operator::WATERSHED) { grad = buildCellGradient(gg, centers, seed); maxgrad = 255; }
+    std::vector<Seed> seeds = cluster ? buildSeedsCluster(gg, nseeds, seed) : centers;
 
     // baseline sequencial
     CostModel cost = makeCost(op, gg, grad.empty()?nullptr:grad.data(), maxgrad);

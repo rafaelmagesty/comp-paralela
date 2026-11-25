@@ -40,6 +40,7 @@
 #include "partition.hpp"
 #include "problem.hpp"
 #include "common.hpp"
+#include "io.hpp"
 
 using namespace ift;
 
@@ -207,7 +208,7 @@ int main(int argc, char** argv) {
                 MPI_Send(prob.grad.data(), 1, t, r, TAG_GRAD, cart);
                 MPI_Type_free(&t);
             }
-            if (!o.verify) { prob.grad.clear(); prob.grad.shrink_to_fit(); }
+            if (!o.verify && o.dump.empty()) { prob.grad.clear(); prob.grad.shrink_to_fit(); }
         } else {
             MPI_Recv(localGrad.data(), (int)gl.size(), MPI_INT32_T, 0, TAG_GRAD, cart,
                      MPI_STATUS_IGNORE);
@@ -321,7 +322,7 @@ int main(int argc, char** argv) {
     std::string verifyStr = "-";
     double agree = -1;
     int exitCode = 0;
-    if (o.verify) {
+    if (o.verify || !o.dump.empty()) {
         std::vector<Cost> gC;
         std::vector<int32_t> gL;
         if (rank == 0) {
@@ -339,6 +340,13 @@ int main(int argc, char** argv) {
                 MPI_Recv(gL.data(), 1, tlb, r, TAG_GL, cart, MPI_STATUS_IGNORE);
                 MPI_Type_free(&tc); MPI_Type_free(&tlb);
             }
+            if (!o.dump.empty()) {
+                if (!dumpSlices(o.dump, gg, gC, gL, prob.grad))
+                    std::fprintf(stderr, "[mpi] ERRO ao gravar imagens em %s_*\n", o.dump.c_str());
+                else std::printf("[mpi] imagens -> %s_{cost.pgm,labels.ppm%s}\n", o.dump.c_str(),
+                            prob.grad.empty() ? "" : ",input.pgm");
+            }
+          if (o.verify) {
             CostModel gcm = makeCost(o.op, gg, prob.grad.empty() ? nullptr : prob.grad.data(), maxgrad);
             Maps ms; ms.alloc(gg);
             DialQueue gq(gcm.cmax());
@@ -363,6 +371,7 @@ int main(int argc, char** argv) {
                         (unsigned long long)hs, (unsigned long long)hp,
                         verifyStr == "ok" ? "MAPA DE CUSTOS IDENTICO" :
                         verifyStr == "approx" ? "EDT APROXIMADA (dentro da tolerancia)" : "DIFERENTE!", agree);
+          }
         } else {
             MPI_Send(m.C.data(), (int)m.C.size(), MPI_INT64_T, 0, TAG_GC, cart);
             MPI_Send(m.L.data(), (int)m.L.size(), MPI_INT32_T, 0, TAG_GL, cart);

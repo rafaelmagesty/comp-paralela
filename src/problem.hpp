@@ -15,7 +15,7 @@
 //     [--csv]                     imprime cabecalho + linha CSV com as metricas
 //     [--hosts]                   (so MPI) lista em que no cada processo rodou
 //     [--tag texto]               rotulo livre gravado na coluna 'tag' do CSV
-//     [--dump prefixo]            (so seq) grava o mapa de custos
+//     [--dump prefixo]            grava imagens: custo, rotulos, entrada (fatia central)
 // -----------------------------------------------------------------------------
 #pragma once
 #include <cstdint>
@@ -108,9 +108,14 @@ inline bool buildProblem(const Options& o, Problem& p, std::string& err) {
     bool cluster = (o.seedMode == "cluster");
     if (o.input.empty()) {
         p.source = "synth";
-        if (o.op == Operator::WATERSHED) { p.grad = buildGradient(p.g, o.rngseed); p.maxgrad = 255; }
-        p.seeds = cluster ? buildSeedsCluster(p.g, o.nseeds, o.rngseed)
-                          : buildSeeds(p.g, o.nseeds, o.rngseed);
+        // Watershed: imagem de celulas com UMA semente no centro de cada celula. No
+        // modo cluster a imagem e a mesma, mas os marcadores ficam todos no canto.
+        std::vector<Seed> centers = buildSeeds(p.g, o.nseeds, o.rngseed);
+        if (o.op == Operator::WATERSHED) {
+            p.grad = buildCellGradient(p.g, centers, o.rngseed);
+            p.maxgrad = 255;
+        }
+        p.seeds = cluster ? buildSeedsCluster(p.g, o.nseeds, o.rngseed) : centers;
         return true;
     }
     std::vector<int32_t> img;

@@ -4,9 +4,9 @@
 // pelo driver MPI e pelos testes - como todos geram exatamente a mesma imagem e as
 // mesmas sementes (dado o mesmo rngseed), podemos comparar os resultados.
 //
-//   * Watershed: produz uma imagem de gradiente (0..255) com "bacias" suaves
-//     separadas por cristas, e coloca marcadores (sementes) espalhados, um rotulo
-//     por marcador.
+//   * Watershed: imagem de gradiente (0..255) em CELULAS de Voronoi - uma bacia
+//     por semente, cristas nas fronteiras (buildCellGradient) - e um marcador
+//     (semente) no centro de cada celula, um rotulo por marcador.
 //   * EDT: nao precisa de imagem; coloca pontos-semente (custo 0) e a IFT calcula a
 //     distancia^2 ao mais proximo. Todos os voxels sao "caminhaveis".
 // -----------------------------------------------------------------------------
@@ -14,6 +14,8 @@
 #include <cstdint>
 #include <vector>
 #include <cmath>
+#include <array>
+#include <algorithm>
 #include "grid.hpp"
 #include "ift.hpp"
 #include "operators.hpp"
@@ -27,33 +29,6 @@ struct Rng {
     uint64_t next() { s ^= s << 13; s ^= s >> 7; s ^= s << 17; return s; }
     int range(int n) { return (int)(next() % (uint64_t)n); }
 };
-
-// Gera a imagem de gradiente GLOBAL (0..255) para o watershed.
-// Combinamos algumas ondas senoidais para criar bacias suaves; o maior valor
-// possivel e 255, o que dimensiona a fila de Dial (maxgrad = 255).
-inline std::vector<int32_t> buildGradient(const Grid& g, uint64_t rngseed) {
-    Rng rng(rngseed);
-    // frequencias/fases aleatorias porem fixas para esta semente
-    double fx = 1.0 + rng.range(3), fy = 1.0 + rng.range(3), fz = 1.0 + rng.range(3);
-    double px = rng.range(100) / 15.0, py = rng.range(100) / 15.0, pz = rng.range(100) / 15.0;
-    std::vector<int32_t> grad((size_t)g.size());
-    for (int z = 0; z < g.dims[2]; ++z)
-    for (int y = 0; y < g.dims[1]; ++y)
-    for (int x = 0; x < g.dims[0]; ++x) {
-        double nx = (double)x / std::max(1, g.dims[0]);
-        double ny = (double)y / std::max(1, g.dims[1]);
-        double nz = (double)z / std::max(1, g.dims[2]);
-        double v = std::sin(fx * 3.14159 * nx + px)
-                 + std::sin(fy * 3.14159 * ny + py)
-                 + std::sin(fz * 3.14159 * nz + pz);
-        // |v| forma cristas (gradiente alto) entre bacias (gradiente baixo)
-        int val = (int)(std::fabs(v) / 3.0 * 255.0);
-        if (val < 0) val = 0;
-        if (val > 255) val = 255;
-        grad[g.idx(x, y, z)] = val;
-    }
-    return grad;
-}
 
 // Gera 'nseeds' sementes GLOBAIS espalhadas pela grade.
 // Watershed: cada semente recebe um rotulo proprio (1..nseeds) e handicap 0.
@@ -88,6 +63,42 @@ inline std::vector<Seed> buildSeedsCluster(const Grid& g, int nseeds, uint64_t r
         seeds.push_back(Seed{ g.idx(x, y, z), (int32_t)(i + 1), (Cost)0 });
     }
     return seeds;
+}
+
+// Gradiente sintetico em CELULAS (padrao de Voronoi): dadas as sementes (centros),
+// cada voxel recebe um gradiente que e BAIXO perto do centro da sua celula e ALTO
+// na fronteira entre celulas (onde as distancias ao 1o e ao 2o centro mais proximo
+// se igualam), mais um ruido deterministico pequeno. E o tipo de entrada para a
+// qual o watershed por marcadores foi feito: uma bacia por marcador, e a resposta
+// certa e conhecida (a celula de Voronoi de cada semente). Os empates de custo
+// ficam restritos as linhas de fronteira.
+// (O gradiente senoidal de buildGradient forma vales conectados que atravessam a
+// imagem; varias sementes caem no mesmo vale e empatam em regioes enormes.)
+inline std::vector<int32_t> buildCellGradient(const Grid& g, const std::vector<Seed>& centers,
+                                              uint64_t rngseed) {
+    std::vector<std::array<int, 3>> c;
+    for (const Seed& s : centers) { int x, y, z; g.coord(s.at, x, y, z); c.push_back({x, y, z}); }
+    double vol = (double)g.size() / std::max<size_t>(1, c.size());
+    double R = 0.5 * std::pow(vol, 1.0 / g.ndim);          // raio tipico de uma celula
+    std::vector<int32_t> grad((size_t)g.size());
+    for (int z = 0; z < g.dims[2]; ++z)
+    for (int y = 0; y < g.dims[1]; ++y)
+    for (int x = 0; x < g.dims[0]; ++x) {
+        double d1 = 1e300, d2 = 1e300;
+        for (const auto& q : c) {
+            double dx = x - q[0], dy = y - q[1], dz = z - q[2];
+            double d = std::sqrt(dx*dx + dy*dy + dz*dz);
+            if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+        }
+        double margin = (c.size() > 1) ? (d2 - d1) : 2 * R;   // 0 na fronteira
+        double v = 235.0 * (1.0 - std::min(1.0, margin / R));
+        Index i = g.idx(x, y, z);
+        uint64_t h = ((uint64_t)i + 1) * 0x9E3779B97F4A7C15ULL ^ rngseed;
+        h ^= h >> 29; h *= 0xBF58476D1CE4E5B9ULL; h ^= h >> 32;
+        int noise = (int)(h % 21);                               // 0..20
+        grad[(size_t)i] = std::min(255, (int)v + noise);
+    }
+    return grad;
 }
 
 } // namespace ift

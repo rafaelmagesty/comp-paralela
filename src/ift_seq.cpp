@@ -66,13 +66,10 @@ int main(int argc, char** argv) {
     }
 
     if (!o.dump.empty()) {
-        if (g.ndim == 2) {
-            dumpCostPGM(o.dump + "_cost.pgm", m);
-            std::printf("[seq] mapa de custo -> %s_cost.pgm\n", o.dump.c_str());
-        } else {
-            writeRAW(o.dump + "_cost.raw", g, std::vector<int32_t>(m.C.begin(), m.C.end()));
-            std::printf("[seq] mapa de custo -> %s_cost.raw\n", o.dump.c_str());
-        }
+        if (!dumpSlices(o.dump, g, m.C, m.L, p.grad))
+            std::fprintf(stderr, "[seq] ERRO ao gravar imagens em %s_*\n", o.dump.c_str());
+        else std::printf("[seq] imagens -> %s_{cost.pgm,labels.ppm%s}%s\n", o.dump.c_str(),
+                    p.grad.empty() ? "" : ",input.pgm", g.ndim == 3 ? " (fatia central z)" : "");
     }
     return 0;
 }

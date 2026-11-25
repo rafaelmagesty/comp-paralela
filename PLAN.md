@@ -22,17 +22,20 @@ watershed, so we **extend it instead of rewriting it**.
 - [x] Shared options/problem builder (`src/problem.hpp`) so seq and MPI solve the same instance
 - [x] Metrics: per-phase time (local/exchange/DIFT/allreduce), work imbalance,
       message count, nodes used (`--hosts`), CSV line (`--csv`)
-- [ ] EDT verification against an **exact EDT** (see finding below)
-- [ ] Update tests (`tests/test_partition.cpp`, stub `tests/stub/mpi.h`)
-- [ ] Makefile (`-DOMPI_SKIP_MPICXX`, new headers, `make check`)
+- [x] EDT verification against an **exact EDT** (see finding below)
+- [x] Update tests (`tests/test_partition.cpp`, stub `tests/stub/mpi.h`)
+- [x] Makefile (`-DOMPI_SKIP_MPICXX`, new headers, `make check`)
 
 ### Cluster (CloudLab, SSH)
-- [ ] `scripts/cloudlab/setup.sh` (OpenMPI install, SSH keys, copy binaries)
-- [ ] `scripts/cloudlab/hostfile.example`
-- [ ] `scripts/run_all.sh`: correctness → strong scaling → weak scaling → study
+- [x] `scripts/cloudlab/setup.sh` (OpenMPI install, SSH keys, copy binaries)
+- [x] Hostfile generated automatically by `setup.sh` (`~/hosts`); instructions in `scripts/cloudlab/README.md`
+- [x] `scripts/run_all.sh`: correctness → strong scaling → weak scaling → study
       points, with `--map-by node` (spread over 4 nodes) and `--map-by core`
       (packed on 1 node) for intra- vs. inter-node comparison → CSV
-- [ ] `scripts/plot.py`: speedup, efficiency, rounds, reprocessed fraction, communication
+- [x] `scripts/plot.py`: speedup, efficiency, rounds, reprocessed fraction, communication
+
+- [x] `--dump`: images for visual checking (cost, labels, input; middle slice in 3D), seq and MPI
+- [x] Synthetic watershed input replaced by a Voronoi cell image (one marker per basin)
 
 ### Proposal
 - [ ] `docs/proposta.tex`: revised proposal (Portuguese)
@@ -48,6 +51,10 @@ watershed, so we **extend it instead of rewriting it**.
     every tested configuration.
   → EDT: compare seq and MPI against the exact EDT (Felzenszwalb–Huttenlocher) and
     accept MPI if < 0.1% of voxels differ from seq. The revised proposal states this.
+
+- **Watershed baseline was ~56× slower than it should be** (tie-break re-opened
+  voxels on plateaus). Fixed; see `PROBLEMS.md` §2.1.
+- **Low label agreement** came from a bad synthetic image; replaced. See `PROBLEMS.md` §2.2.
 
 ## Verification
 - `make check`, then `scripts/correctness.sh` locally (WSL, `--oversubscribe`, P = 1…16)
