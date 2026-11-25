@@ -121,7 +121,7 @@ transformada de distância euclidiana via IFT ($f_{\text{euc}}$).
         Forte: $256^3$ voxels. Fraca: $128\times128\times(128\,P)$ voxels.
   \item \textbf{BrainWeb}~\cite{brainweb}: volume de RM T1 simulada
         ($181\times217\times181$, 1~mm). Watershed sobre o gradiente morfológico com
-        marcadores em grade; EDT até a superfície da cabeça (limiar de Otsu). Como o
+        marcadores em grade; EDT até a superfície externa da cabeça. Como o
         tamanho é fixo, o BrainWeb entra só na escalabilidade forte.
   \item \textbf{Sementes concentradas}: todas num canto do volume, para estudar o
         desbalanceamento e o número de rodadas.
@@ -137,8 +137,11 @@ transformada de distância euclidiana via IFT ($f_{\text{euc}}$).
         particionada difere da sequencial em poucos voxels (cerca de 0{,}003\% nos
         testes). Por isso as duas são comparadas com a \textbf{EDT exata}
         (algoritmo de Felzenszwalb--Huttenlocher~\cite{fh}), reportando o número de
-        voxels com erro e o erro máximo. Exige-se que menos de 0{,}1\% dos voxels
-        difiram do sequencial.
+        voxels com erro e o erro máximo. Exige-se que a versão paralela seja tão
+        precisa quanto a sequencial (no máximo 0{,}1\% dos voxels a mais com erro
+        e erro máximo até 0{,}5 voxel maior). Comparar apenas paralela com
+        sequencial seria injusto: no BrainWeb com 16 fatias elas diferem em
+        0{,}11\% dos voxels, mas a paralela está \emph{mais} próxima da exata.
   \item \textbf{Rótulos:} mede-se a \emph{concordância}, pois empates de custo
         (nas linhas de divisor de águas) admitem florestas diferentes igualmente
         ótimas.
@@ -173,8 +176,8 @@ concentradas e $P\in\{1,2,3,4,8,16\}$ antes de qualquer medição de desempenho.
 \end{enumerate}
 
 \paragraph{Estado atual.} A implementação sequencial e a MPI estão prontas e
-verificadas localmente (96 configurações: watershed sempre idêntico, EDT dentro da
-tolerância, nenhuma falha). Um ensaio preliminar em um único computador (volume
+verificadas localmente (144 configurações, incluindo o BrainWeb: watershed sempre
+idêntico, EDT tão precisa quanto a sequencial, nenhuma falha). Um ensaio preliminar em um único computador (volume
 sintético de $128^3$, 8 processos) já mostra o efeito da hipótese 2: com sementes
 uniformes o \emph{speedup} do watershed é $\approx 5{,}7$; com sementes concentradas
 cai para $\approx 1{,}9$, com mais rodadas, reprocessamento equivalente a

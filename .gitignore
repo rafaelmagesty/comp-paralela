@@ -7,3 +7,5 @@ data/
 *.raw
 *.rawb
 __pycache__/
+*:Zone.Identifier
+*.gz

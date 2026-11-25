@@ -60,14 +60,16 @@ Duas opções:
 2. **Volume real** com `--input arquivo.raw` (BrainWeb, ver abaixo). As dimensões
    passadas na linha de comando têm de bater com o arquivo.
    - *watershed*: gradiente morfológico da RM + marcadores numa grade regular.
-   - *edt*: a cabeça é separada do fundo (limiar de Otsu); a saída é a distância
-     de cada voxel até a superfície da cabeça.
+   - *edt*: a cabeça é separada do fundo (limiar baixo + preenchimento a partir da
+     borda de cada fatia, já que osso e líquor são tão escuros quanto o fundo); a
+     saída é a distância de cada voxel até a superfície da cabeça.
 
 ### Baixar o BrainWeb
 https://brainweb.bic.mni.mcgill.ca/brainweb/ → *Simulated Brain Database* →
 *normal brain*: modality **T1**, slice thickness **1mm**, noise **3%**, INU **20%**
 → file format **raw byte**, compression **none**. Você recebe 181×217×181 bytes
-(7.109.137 bytes). Salve como `data/t1_brainweb.rawb`.
+(7.109.137 bytes). Salve como `data/t1_brainweb.rawb`. Se o site entregar
+`.rawb.gz`, descompacte: `gzip -dc arquivo.rawb.gz > data/t1_brainweb.rawb`.
 
 ## Saída
 
@@ -121,8 +123,10 @@ que núcleos, use `mpirun --oversubscribe`.
      O custo ótimo do `fmax` é único, independente da ordem de processamento;
    - **EDT**: a IFT-EDT com vizinhança de faces é *aproximada* e depende da ordem
      de processamento, então seq e MPI podem diferir em poucos voxels. Os dois
-     são comparados com a **EDT exata** (Felzenszwalb–Huttenlocher); aceita-se se
-     < 0,1% dos voxels diferirem (`EDT APROXIMADA (dentro da tolerancia)`);
+     são comparados com a **EDT exata** (Felzenszwalb–Huttenlocher); aceita-se a
+     versão paralela se ela for tão precisa quanto a sequencial em relação à EDT
+     exata (no máximo 0,1% dos voxels a mais errados e erro máximo até 0,5 voxel
+     maior): `EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)`;
    - **rótulos**: reporta a *concordância*. Empates de custo (nas linhas de
      divisor de águas) admitem florestas diferentes igualmente ótimas.
 3. **`scripts/correctness.sh`**: roda (2) para 2D/3D, blocos/fatias,

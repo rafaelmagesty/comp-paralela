@@ -179,8 +179,11 @@ static void runCase(Operator op, const Grid& gg, int nseeds, uint64_t seed,
     for (size_t i = 0; i < sim.C.size(); ++i) if (sim.C[i] != mseq.C[i]) ++ndiff;
     // Watershed: identico. EDT (aproximada, dependente da ordem): tolerancia.
     bool identical = (hseq == hsim);
-    bool okCost = identical ||
-        (op == Operator::EDT && (double)ndiff / (double)gg.size() < EDT_DIFF_TOL);
+    bool okCost = identical;
+    if (!identical && op == Operator::EDT) {
+        std::vector<Cost> E = exactSquaredEDT(gg, seeds);
+        okCost = edtAcceptable(edtError(mseq.C, E), edtError(sim.C, E), gg.size());
+    }
 
     std::printf("  %-9s %3dx%3dx%-3d  P=%dx%dx%d %-7s rodadas=%2d  reproc=%.2fx  "
                 "rotulos=%.3f  custo=%s\n",
@@ -206,7 +209,7 @@ static void runCase(Operator op, const Grid& gg, int nseeds, uint64_t seed,
 }
 
 int main() {
-    std::printf("[test] PIFT simulada vs IFT sequencial (watershed: identico; EDT: tolerancia)\n");
+    std::printf("[test] PIFT simulada vs IFT sequencial (watershed: identico; EDT: precisao vs EDT exata)\n");
 
     // Watershed 2D com varias decomposicoes
     { Grid g(64,64,1); int p1[3]={4,1,1}; runCase(Operator::WATERSHED,g,8,42,p1);
@@ -254,6 +257,6 @@ int main() {
     }
 
     if (failures) { std::printf("\n%d caso(s) com mapa de custo DIFERENTE do baseline!\n", failures); return 1; }
-    std::printf("\nTODOS os casos dentro do criterio (watershed identico; EDT identica ou aproximada dentro da tolerancia).\n");
+    std::printf("\nTODOS os casos dentro do criterio (watershed identico; EDT identica ou tao precisa quanto a seq. vs EDT exata).\n");
     return 0;
 }

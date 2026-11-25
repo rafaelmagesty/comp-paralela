@@ -357,20 +357,20 @@ int main(int argc, char** argv) {
             for (size_t i = 0; i < gC.size(); ++i) if (gC[i] != ms.C[i]) ++ndiff;
             double diffFrac = (double)ndiff / (double)gC.size();
             if (hs == hp) verifyStr = "ok";
-            else if (o.op == Operator::EDT && diffFrac < EDT_DIFF_TOL) verifyStr = "approx";
             else verifyStr = "FAIL";
-            if (verifyStr == "FAIL") exitCode = 2;
             if (o.op == Operator::EDT) {
                 std::vector<Cost> E = exactSquaredEDT(gg, prob.seeds);
                 EdtError es = edtError(ms.C, E), ep = edtError(gC, E);
+                if (hs != hp && edtAcceptable(es, ep, gg.size())) verifyStr = "approx";
                 std::printf("[mpi] EDT vs exata: seq erra %lld voxels (max %.3f), mpi erra %lld (max %.3f); "
                             "mpi difere do seq em %lld voxels (%.4f%%)\n",
                             es.wrong, es.maxErr, ep.wrong, ep.maxErr, ndiff, 100.0 * diffFrac);
             }
+            if (verifyStr == "FAIL") exitCode = 2;
             std::printf("[mpi] VERIFICACAO: checksum_seq=%llu checksum_mpi=%llu -> %s  rotulos_concordantes=%.4f\n",
                         (unsigned long long)hs, (unsigned long long)hp,
                         verifyStr == "ok" ? "MAPA DE CUSTOS IDENTICO" :
-                        verifyStr == "approx" ? "EDT APROXIMADA (dentro da tolerancia)" : "DIFERENTE!", agree);
+                        verifyStr == "approx" ? "EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)" : "DIFERENTE!", agree);
           }
         } else {
             MPI_Send(m.C.data(), (int)m.C.size(), MPI_INT64_T, 0, TAG_GC, cart);

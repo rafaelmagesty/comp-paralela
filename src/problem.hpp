@@ -127,7 +127,9 @@ inline bool buildProblem(const Options& o, Problem& p, std::string& err) {
         p.maxgrad = 255;
         p.seeds = latticeMarkers(p.g, img, o.nseeds, cluster);
     } else {
-        p.seeds = boundarySeeds(p.g, img, otsuThreshold(img));
+        // limiar do fundo: 1/3 do Otsu (Otsu separa tecido claro de escuro, nao
+        // fundo de cabeca; ver boundarySeeds)
+        p.seeds = boundarySeeds(p.g, img, std::max(1, otsuThreshold(img) / 3));
     }
     if (p.seeds.empty()) { err = "nenhuma semente gerada para o volume"; return false; }
     return true;

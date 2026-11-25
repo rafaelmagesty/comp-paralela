@@ -124,7 +124,16 @@ inline EdtError edtError(const std::vector<Cost>& C, const std::vector<Cost>& E)
     return e;
 }
 
-// Tolerancia da EDT particionada vs sequencial (fracao de voxels diferentes).
-constexpr double EDT_DIFF_TOL = 1e-3;
+// Criterio da EDT particionada: como a IFT-EDT sequencial tambem e aproximada, a
+// referencia e a EDT EXATA. Aceita-se a versao paralela se ela nao for
+// significativamente MENOS precisa que a sequencial: no maximo 0,1% dos voxels a
+// mais errados e erro maximo no maximo 0,5 voxel maior. Um bug de verdade (ex.:
+// fronteira nao propagada) gera erros de muitos voxels em regioes grandes.
+// (Comparar so seq x paralela falhava com 16 fatias no BrainWeb: 0,11% de
+// diferenca, mas a paralela estava MAIS proxima da exata.)
+inline bool edtAcceptable(const EdtError& seq, const EdtError& par, Index nvox) {
+    return par.wrong <= seq.wrong + (long long)(1e-3 * (double)nvox)
+        && par.maxErr <= seq.maxErr + 0.5;
+}
 
 } // namespace ift

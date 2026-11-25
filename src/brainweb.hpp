@@ -11,9 +11,9 @@
 //   * Watershed: gradiente morfologico (max - min na vizinhanca de faces),
 //     reescalado para 0..255, e marcadores numa grade regular, cada um rotulado
 //     pela faixa de intensidade (fundo/LCR/MC/MB, aproximadamente) onde cai.
-//   * EDT: a mascara da cabeca e obtida por limiar de Otsu; as sementes sao os
-//     voxels de fundo vizinhos da mascara, e a IFT calcula a distancia^2 de cada
-//     voxel ate a superficie da cabeca.
+//   * EDT: limiar de Otsu + preenchimento a partir da borda do volume separam o
+//     fundo EXTERNO da cabeca; as sementes sao a superficie externa da cabeca, e a
+//     IFT calcula a distancia^2 de cada voxel ate ela.
 // -----------------------------------------------------------------------------
 #pragma once
 #include <cstdint>
@@ -120,15 +120,44 @@ inline std::vector<Seed> latticeMarkers(const Grid& g, const std::vector<int32_t
     return seeds;
 }
 
-// Sementes da EDT: voxels de fundo (I < thr) com algum vizinho de frente.
+// Sementes da EDT: a superficie EXTERNA da cabeca.
+// "Fora" = voxels escuros (I < thr) conectados a borda da FATIA axial (busca em
+// largura 2D, fatia por fatia). Detalhes que importam no T1 do BrainWeb:
+//   * o osso do cranio e o liquor sao tao escuros quanto o fundo, so o couro
+//     cabeludo e claro; um limiar alto (Otsu = 62) abre falhas no couro cabeludo e
+//     o "fora" vaza para dentro da cabeca. Por isso thr e baixo (ver buildProblem);
+//   * em 3D o volume corta o pescoco na fatia z = 0, e uma busca 3D entraria na
+//     cabeca por baixo. Fatia a fatia, o couro cabeludo fecha um anel em cada uma.
+// Sementes = voxels de fora com algum vizinho (6-viz.) de dentro.
 inline std::vector<Seed> boundarySeeds(const Grid& g, const std::vector<int32_t>& img, int thr) {
+    std::vector<uint8_t> outside((size_t)g.size(), 0);
+    std::vector<Index> stack;
+    const int W = g.dims[0], H = g.dims[1];
+    for (int z = 0; z < g.dims[2]; ++z) {
+        auto seedPx = [&](int x, int y) {
+            Index i = g.idx(x, y, z);
+            if (!outside[(size_t)i] && img[(size_t)i] < thr) { outside[(size_t)i] = 1; stack.push_back(i); }
+        };
+        for (int x = 0; x < W; ++x) { seedPx(x, 0); seedPx(x, H - 1); }
+        for (int y = 0; y < H; ++y) { seedPx(0, y); seedPx(W - 1, y); }
+        while (!stack.empty()) {
+            Index i = stack.back(); stack.pop_back();
+            int x, y, zz; g.coord(i, x, y, zz);
+            const int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};
+            for (int k = 0; k < 4; ++k) {
+                int nx = x + dx[k], ny = y + dy[k];
+                if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+                seedPx(nx, ny);
+            }
+        }
+    }
     std::vector<Seed> seeds;
     Index nb[6]; int nc[6][3];
     for (Index i = 0; i < g.size(); ++i) {
-        if (img[(size_t)i] >= thr) continue;
+        if (!outside[(size_t)i]) continue;
         int n = neighbors(g, i, nb, nc);
         for (int k = 0; k < n; ++k)
-            if (img[(size_t)nb[k]] >= thr) { seeds.push_back(Seed{ i, 1, (Cost)0 }); break; }
+            if (!outside[(size_t)nb[k]]) { seeds.push_back(Seed{ i, 1, (Cost)0 }); break; }
     }
     return seeds;
 }

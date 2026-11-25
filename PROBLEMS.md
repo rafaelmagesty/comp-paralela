@@ -16,8 +16,10 @@ approximation whose result depends on the order voxels are processed, and
 partitioning changes the order. We measured it: the two versions differ in
 ~0.003% of voxels, and against the *exact* EDT the parallel version is often
 *more* accurate than the sequential one. We changed the criterion: watershed
-must be identical; EDT is compared with an exact EDT algorithm
-(Felzenszwalb–Huttenlocher).
+must be identical; the parallel EDT must be as accurate as the sequential one
+when both are compared with an exact EDT algorithm (Felzenszwalb–Huttenlocher).
+Our first rule ("differ from sequential in < 0.1% of voxels") failed on the
+real brain scan even though the parallel result was the more accurate one.
 
 **2. Ties (plateaus) are the central difficulty of the partitioned watershed.**
 With `fmax`, once a path crosses a ridge, whole regions get the *same* cost
@@ -67,6 +69,8 @@ design and fixed it, instead of rewriting, because of the 2-day deadline.
 
 | 6 | `--dump` printed "imagens -> …" even when every file write failed (the `out/` folder didn't exist), so a missing output looked like a success. | Listed the folder after a run: it didn't exist. | Folder is now created automatically; a failed write prints `ERRO` on stderr. |
 | 7 | Tried moving each synthetic seed downhill to a gradient minimum to raise label agreement. In 3D it made things worse (49% → 30%). | Measured. | Replaced by a better synthetic image (§2.2). |
+| 8 | **EDT seeds on the brain scan were wrong.** I chose "outside the head" as every voxel darker than the Otsu threshold. In a T1 MRI the skull bone and the fluid inside the brain are as dark as the background, so 457k seeds went on every internal fluid border instead of the skin, and the distance map was meaningless. My first fix (flood from the volume border) still leaked in: 447k seeds. | Looked at the `_cost` and `_seeds` images of the real scan; then printed the intensity profile across the head (background 4, scalp 64–134, skull 4). | Threshold = 1/3 of Otsu, and "outside" = dark voxels connected to the border of each **axial slice** (the neck is cut at the bottom of the volume, so a 3D flood enters from below). 113k seeds, all on the head surface; distance map correct. |
+| 9 | **EDT acceptance rule was wrong.** I required the parallel EDT to differ from the sequential one in < 0.1% of voxels. With 16 slices on BrainWeb it differed in 0.11% and failed, yet it was *more* accurate vs. the exact EDT (41,939 wrong voxels vs. 49,241). The sequential EDT is itself approximate, so it can't be the reference. | `correctness.sh` with the real scan. | Parallel EDT must be as accurate as the sequential one vs. the exact EDT (≤ 0.1% more wrong voxels, max error ≤ 0.5 voxel larger). |
 | 5 | Tried switching the Dial queue to FIFO order inside buckets, expecting it to raise label agreement in the watershed. It changed nothing (64–74% before and after) and made the sequential run slower (1.7 s → 2.7 s). | Measured before keeping it. | Reverted. The cause of the low agreement was elsewhere (§2.2). |
 
 ## 2. Bugs found in the code that was already on `main`
@@ -119,8 +123,10 @@ design and fixed it, instead of rewriting, because of the 2-day deadline.
   - Added the exact EDT (Felzenszwalb–Huttenlocher, `exactSquaredEDT` in
     `src/common.hpp`), tested against brute force in `tests/test_partition.cpp`.
   - `--verify` now reports, for EDT, the errors of both seq and MPI against
-    the exact EDT, and accepts MPI if < 0.1% of voxels differ from seq
+    the exact EDT, and accepts MPI if it is as accurate as seq
     (status `approx`). Watershed must still be **identical** (status `ok`).
+  - The acceptance rule was later changed (mistake 9): MPI must be as accurate as
+    seq *against the exact EDT*, not close to seq.
   - This has to be stated in the revised proposal: "identical cost map" is the
     criterion for watershed only.
 
@@ -154,8 +160,8 @@ design and fixed it, instead of rewriting, because of the 2-day deadline.
 ### 2.8 Narrow test coverage
 - The original scripts only tested sizes that pass, so they never revealed
   2.1. `scripts/correctness.sh` now tests 2D + 3D, block + slab, uniform +
-  clustered seeds, and P = 1, 2, 3, 4, 8, 16 (96 runs locally: 88 identical,
-  8 EDT `approx`, 0 failures).
+  clustered seeds, and P = 1, 2, 3, 4, 8, 16 (144 runs locally including BrainWeb:
+  116 identical, 28 EDT `approx`, 0 failures).
 
 ## 3. Environment problems
 
@@ -164,6 +170,7 @@ design and fixed it, instead of rewriting, because of the 2-day deadline.
 | WSL laptop, one machine | Can't measure real inter-node network cost locally | Correctness and debugging locally with `mpirun --oversubscribe`; performance numbers only from CloudLab. |
 | Local OpenMPI 4.1.2 vs. 5.0.11 in the original proposal | Version mismatch with the proposal text | CloudLab Ubuntu 22.04 also ships 4.1.2; the revised proposal will state 4.1.x. Every node must have the same version. |
 | No LaTeX installed locally | Can't compile the revised proposal here | Compile on Overleaf, or `sudo apt install texlive-latex-extra texlive-lang-portuguese`. |
+| BrainWeb download came gzip-compressed (`.rawb.gz`, 5.5 MB) | The reader expects the raw 7,109,137-byte file | `gzip -dc ... > data/t1_brainweb.rawb` (documented in README). |
 | No matplotlib installed locally | Can't render plots here | `setup.sh` installs `python3-matplotlib` on the cluster; locally `pip install matplotlib`. |
 | OpenMPI C++ bindings warnings | Noisy build | `-DOMPI_SKIP_MPICXX` in the Makefile. |
 

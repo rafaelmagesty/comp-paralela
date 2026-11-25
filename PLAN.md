@@ -43,7 +43,7 @@ watershed, so we **extend it instead of rewriting it**.
 
 ### Your part (needs you)
 - [ ] Reserve 4 CloudLab nodes (`small-lan`, Ubuntu 22.04, same node type)
-- [ ] Download BrainWeb into `data/t1_brainweb.rawb`
+- [x] Download BrainWeb into `data/t1_brainweb.rawb` (tested locally: 144/144 correctness runs pass)
 - [ ] Run `scripts/cloudlab/setup.sh`, then `correctness.sh`, then `run_all.sh` (see `scripts/cloudlab/README.md`)
 - [ ] Fill in the node type in `docs/proposta.tex` §4 and compile it
 
@@ -56,7 +56,7 @@ watershed, so we **extend it instead of rewriting it**.
   → Watershed (`fmax`, smooth) must be **identical** to sequential, and it is in
     every tested configuration.
   → EDT: compare seq and MPI against the exact EDT (Felzenszwalb–Huttenlocher) and
-    accept MPI if < 0.1% of voxels differ from seq. The revised proposal states this.
+    accept MPI if it is as accurate as seq. The revised proposal states this.
 
 - **Watershed baseline was ~56× slower than it should be** (tie-break re-opened
   voxels on plateaus). Fixed; see `PROBLEMS.md` §2.1.
