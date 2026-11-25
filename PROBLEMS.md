@@ -178,10 +178,27 @@ design and fixed it, instead of rewriting, because of the 2-day deadline.
 - **CloudLab availability** is the biggest schedule risk; reserve 4 nodes early.
 - Node-to-node SSH on CloudLab requires connecting to `node0` with `ssh -A`
   for the first setup run (the script then installs its own cluster key).
-- **Superlinear speedup at P = 2–4** in local runs (e.g. 2.4× with 2 processes
-  on 128³). Probably cache: each process's block is smaller and fits better in
-  cache. Must be checked on the cluster before it goes in the report; one way is
-  to compare against the sequential run on a size that fits in cache.
+- **Superlinear speedup at P = 2–4: explained (memory hierarchy), still to
+  confirm on the cluster.** BrainWeb on the laptop (Core Ultra 7 155H, 24 MB L3),
+  median of 3, speedup vs. the sequential IFT:
+
+  | P | watershed | EDT |
+  |---|---|---|
+  | 1 | 1.02 | 1.03 |
+  | 2 | 2.39 | 2.47 |
+  | 4 | 5.12 | 5.32 |
+  | 8 | 7.46 | 8.87 |
+  | 16 | 12.68 | 10.92 |
+
+  P = 1 MPI ≈ sequential, so this is not an overhead artifact. The sequential
+  cost **per voxel** grows with the volume even though the work per voxel is
+  constant: 85 ns/voxel at 48³ (3 MiB of maps) → 313 at 128³ (64 MiB) → 514 at
+  256³ (512 MiB). The IFT's memory access (queue pops jump around the image) is
+  cache- and TLB-unfriendly, so smaller blocks per process run faster per voxel.
+  For the report: present speedup over the sequential baseline *and* this
+  ns/voxel curve, so the superlinear part isn't mistaken for algorithmic gain.
+  Laptop numbers with 16 processes on 11 hybrid cores (P/E/LP-E) are not
+  reliable for scaling; use CloudLab.
 - **Slices vs. blocks:** with the old synthetic image, slices needed many more
   rounds (13 vs. 6 at P = 8); with the new cell image both need the same (4, 6, 7).
   The round count depends on the input, so the proposal no longer claims it.
