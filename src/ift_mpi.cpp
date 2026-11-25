@@ -341,9 +341,9 @@ int main(int argc, char** argv) {
                 MPI_Type_free(&tc); MPI_Type_free(&tlb);
             }
             if (!o.dump.empty()) {
-                if (!dumpSlices(o.dump, gg, gC, gL, prob.grad))
+                if (!(dumpSlices(o.dump, gg, gC, gL, prob.grad) && dumpSeeds(o.dump, gg, prob.seeds, prob.grad)))
                     std::fprintf(stderr, "[mpi] ERRO ao gravar imagens em %s_*\n", o.dump.c_str());
-                else std::printf("[mpi] imagens -> %s_{cost.pgm,labels.ppm%s}\n", o.dump.c_str(),
+                else std::printf("[mpi] imagens -> %s_{cost.pgm,labels.ppm,seeds.ppm%s}\n", o.dump.c_str(),
                             prob.grad.empty() ? "" : ",input.pgm");
             }
           if (o.verify) {

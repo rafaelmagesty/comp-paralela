@@ -82,6 +82,8 @@ https://brainweb.bic.mni.mcgill.ca/brainweb/ → *Simulated Brain Database* →
    de um volume 3D:
    - `prefixo_input.pgm`: gradiente de entrada (watershed);
    - `prefixo_cost.pgm`: mapa de custos (escuro = custo baixo);
+   - `prefixo_seeds.ppm`: a entrada com as sementes marcadas, na mesma cor da
+     região que cada uma gerou em `_labels` (na EDT, fundo preto);
    - `prefixo_labels.ppm`: rótulos coloridos = a **segmentação** (watershed) ou as
      células de Voronoi das sementes (EDT).
 

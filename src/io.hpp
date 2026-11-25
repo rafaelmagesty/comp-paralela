@@ -14,6 +14,7 @@
 #include <algorithm>
 #include "grid.hpp"
 #include "ift.hpp"
+#include <cstdlib>
 
 namespace ift {
 
@@ -69,6 +70,7 @@ inline bool dumpCostPGM(const std::string& path, const Maps& m) {
 // Imagens para INSPECAO VISUAL (2D inteiro, ou a fatia central z = nz/2 em 3D):
 //   <prefixo>_input.pgm   gradiente de entrada (watershed)
 //   <prefixo>_cost.pgm    mapa de custos (escuro = barato; EDT: perto da semente)
+//   <prefixo>_seeds.ppm   entrada com as sementes marcadas (cor = rotulo)
 //   <prefixo>_labels.ppm  rotulos coloridos (watershed: as regioes segmentadas;
 //                         EDT: celulas de Voronoi das sementes)
 // Para ver: `python3 scripts/to_png.py` converte tudo em out/ para PNG.
@@ -80,6 +82,50 @@ inline bool writePPM(const std::string& path, int w, int h, const std::vector<ui
     std::fwrite(rgb.data(), 1, rgb.size(), fp);
     std::fclose(fp);
     return true;
+}
+
+// Cor fixa de um rotulo (a mesma em _labels e _seeds, para casar semente e regiao).
+inline void labelColor(int32_t lab, uint8_t out[3]) {
+    if (lab < 0) { out[0] = out[1] = out[2] = 0; return; }
+    uint32_t x = (uint32_t)lab * 2654435761u;
+    out[0] = 60 + (x >> 8) % 180; out[1] = 60 + (x >> 16) % 180; out[2] = 60 + (x >> 24) % 180;
+}
+
+// <prefixo>_seeds.ppm: a entrada (ou fundo preto, na EDT) com as sementes da
+// fatia desenhadas na cor do seu rotulo, com contorno preto. Em 3D entram as
+// sementes a ate 'band' fatias do plano central. Com muitas sementes (ex.: a
+// superficie da cabeca na EDT do BrainWeb) cada uma vira um unico pixel.
+inline bool dumpSeeds(const std::string& prefix, const Grid& g, const std::vector<Seed>& seeds,
+                      const std::vector<int32_t>& grad) {
+    int w = g.dims[0], h = g.dims[1], zc = g.dims[2] / 2;
+    int band = (g.ndim == 3) ? std::max(2, g.dims[2] / 16) : 0;
+    size_t n = (size_t)w * h;
+    Index off = (Index)zc * w * h;
+    std::vector<uint8_t> rgb(3 * n, 0);
+    if (!grad.empty())
+        for (size_t i = 0; i < n; ++i) {
+            uint8_t v = (uint8_t)std::min(255, std::max(0, grad[off + i]) * 3 / 4);  // escurece p/ destacar
+            rgb[3*i] = rgb[3*i+1] = rgb[3*i+2] = v;
+        }
+    int r = (seeds.size() > 2000) ? 0 : std::max(2, std::min(w, h) / 64);
+    auto put = [&](int x, int y, const uint8_t c[3]) {
+        if (x < 0 || y < 0 || x >= w || y >= h) return;
+        uint8_t* p = &rgb[3 * ((size_t)y * w + x)];
+        p[0] = c[0]; p[1] = c[1]; p[2] = c[2];
+    };
+    const uint8_t black[3] = {0, 0, 0};
+    for (const Seed& sd : seeds) {
+        int x, y, z; g.coord(sd.at, x, y, z);
+        if (std::abs(z - zc) > band) continue;
+        uint8_t c[3]; labelColor(sd.label, c);
+        for (int dy = -r - 1; dy <= r + 1; ++dy)
+            for (int dx = -r - 1; dx <= r + 1; ++dx) {
+                int d2 = dx*dx + dy*dy;
+                if (d2 <= r*r) put(x + dx, y + dy, c);
+                else if (r > 0 && d2 <= (r+1)*(r+1)) put(x + dx, y + dy, black);
+            }
+    }
+    return writePPM(prefix + "_seeds.ppm", w, h, rgb);
 }
 
 inline bool dumpSlices(const std::string& prefix, const Grid& g, const std::vector<Cost>& C,
@@ -107,9 +153,7 @@ inline bool dumpSlices(const std::string& prefix, const Grid& g, const std::vect
     ok &= writePGM(prefix + "_cost.pgm", g2, img);
     std::vector<uint8_t> rgb(3 * n);
     for (size_t i = 0; i < n; ++i) {
-        uint32_t x = (uint32_t)L[off + i] * 2654435761u;      // cor pseudoaleatoria fixa por rotulo
-        rgb[3*i] = 60 + (x >> 8) % 180; rgb[3*i+1] = 60 + (x >> 16) % 180; rgb[3*i+2] = 60 + (x >> 24) % 180;
-        if (L[off + i] < 0) rgb[3*i] = rgb[3*i+1] = rgb[3*i+2] = 0;
+        labelColor(L[off + i], &rgb[3*i]);
     }
     ok &= writePPM(prefix + "_labels.ppm", w, h, rgb);
     return ok;

@@ -66,9 +66,9 @@ int main(int argc, char** argv) {
     }
 
     if (!o.dump.empty()) {
-        if (!dumpSlices(o.dump, g, m.C, m.L, p.grad))
+        if (!(dumpSlices(o.dump, g, m.C, m.L, p.grad) && dumpSeeds(o.dump, g, p.seeds, p.grad)))
             std::fprintf(stderr, "[seq] ERRO ao gravar imagens em %s_*\n", o.dump.c_str());
-        else std::printf("[seq] imagens -> %s_{cost.pgm,labels.ppm%s}%s\n", o.dump.c_str(),
+        else std::printf("[seq] imagens -> %s_{cost.pgm,labels.ppm,seeds.ppm%s}%s\n", o.dump.c_str(),
                     p.grad.empty() ? "" : ",input.pgm", g.ndim == 3 ? " (fatia central z)" : "");
     }
     return 0;
