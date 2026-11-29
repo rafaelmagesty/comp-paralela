@@ -35,6 +35,7 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "erro: %s\nuso: %s %s\n", err.c_str(), argv[0], usageText());
         return 1;
     }
+    auto ts0 = std::chrono::steady_clock::now();
     Problem p;
     if (!buildProblem(o, p, err)) { std::fprintf(stderr, "erro: %s\n", err.c_str()); return 1; }
     const Grid& g = p.g;
@@ -43,6 +44,7 @@ int main(int argc, char** argv) {
     Maps m; m.alloc(g);
     DialQueue q(cost.cmax());
 
+    double setupMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - ts0).count();
     auto t0 = std::chrono::steady_clock::now();
     Index work = iftRun(m, cost, q, p.seeds);
     auto t1 = std::chrono::steady_clock::now();
@@ -60,9 +62,9 @@ int main(int argc, char** argv) {
     if (o.csv) {
         std::printf("CSVH,%s\n", csvHeader());
         std::printf("CSV,%s,%s,%s,%d,%d,%d,%zu,%s,seq,1,1,1x1x1,"
-                    "%.3f,%.3f,0,0,0,0,0,1.000,0,0,%.2f,-,-\n",
+                    "%.3f,%.3f,0,0,0,0,0,1.000,0,0,%.2f,-,-,%.3f\n",
                     o.tag.c_str(), opName(o.op), p.source.c_str(), g.dims[0], g.dims[1], g.dims[2],
-                    p.seeds.size(), o.seedMode.c_str(), ms, ms, memMiB);
+                    p.seeds.size(), o.seedMode.c_str(), ms, ms, memMiB, setupMs);
     }
 
     if (!o.dump.empty()) {

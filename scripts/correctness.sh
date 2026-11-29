@@ -13,7 +13,9 @@ cd "$(dirname "$0")/.."
 BIN=bin/ift_mpi
 PROCS=${PROCS:-"1 2 3 4 8 16"}
 if [ -n "${HOSTFILE:-}" ]; then
-  MPIOPTS=${MPIOPTS:-"--hostfile $HOSTFILE --map-by node"}
+  # Restringe o MPI a LAN experimental: com todas as interfaces (rede de controle
+  # + LAN), mensagens grandes entre nos chegam corrompidas ou travam.
+  MPIOPTS=${MPIOPTS:-"--hostfile $HOSTFILE --map-by node $(scripts/cloudlab/mpinet.sh)"}
 else
   MPIOPTS=${MPIOPTS:-"--oversubscribe"}
 fi
@@ -36,7 +38,8 @@ for c in "${CASES[@]}"; do
     for sm in uniform cluster; do
       for p in $PROCS; do
         out=$(mpirun $MPIOPTS -np "$p" "$BIN" $c --decomp $dec --seeds $sm --verify --csv 2>&1)
-        st=$(echo "$out" | awk -F, '/^CSV,/{print $(NF-1)}')
+        # coluna 'verify' localizada pelo nome no cabecalho (CSVH e CSV tem os mesmos campos)
+        st=$(echo "$out" | awk -F, '/^CSVH,/{for(i=1;i<=NF;i++) if($i=="verify") c=i} /^CSV,/{print $c}')
         case "$st" in
           ok)     ok=$((ok+1)) ;;
           approx) approx=$((approx+1)); echo "APROX P=$p $dec $sm :: $c :: $(echo "$out" | grep 'EDT vs exata')" ;;

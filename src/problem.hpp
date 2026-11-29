@@ -139,7 +139,7 @@ inline bool buildProblem(const Options& o, Problem& p, std::string& err) {
 inline const char* csvHeader() {
     return "tag,op,source,nx,ny,nz,nseeds,seedmode,decomp,P,nodes,pdim,"
            "time_ms,local_ms,comm_ms,dift_ms,reduce_ms,rounds,reproc_frac,"
-           "work_imbalance,comm_kib,msgs,mem_mib,verify,label_agree";
+           "work_imbalance,comm_kib,msgs,mem_mib,verify,label_agree,setup_ms";
 }
 
 } // namespace ift

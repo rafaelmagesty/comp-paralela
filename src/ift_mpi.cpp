@@ -384,13 +384,13 @@ int main(int argc, char** argv) {
         else std::snprintf(agreeS, sizeof agreeS, "%.4f", agree);
         std::printf("CSVH,%s\n", csvHeader());
         std::printf("CSV,%s,%s,%s,%d,%d,%d,%lld,%s,%s,%d,%d,%dx%dx%d,"
-                    "%.3f,%.3f,%.3f,%.3f,%.3f,%d,%.4f,%.3f,%.2f,%lld,%.2f,%s,%s\n",
+                    "%.3f,%.3f,%.3f,%.3f,%.3f,%d,%.4f,%.3f,%.2f,%lld,%.2f,%s,%s,%.3f\n",
                     o.tag.c_str(), opName(o.op), prob.source.c_str(),
                     gg.dims[0], gg.dims[1], gg.dims[2], nseedsAll, o.seedMode.c_str(),
                     o.decomp.c_str(), nproc, nodes, pdim[0], pdim[1], pdim[2],
                     tmax[0]*1e3, tmax[1]*1e3, tmax[2]*1e3, tmax[3]*1e3, tmax[4]*1e3,
                     rounds, reprocFrac, imbalance, commSum / 1024.0, msgSum, memMax,
-                    verifyStr.c_str(), agreeS);
+                    verifyStr.c_str(), agreeS, setupMax*1e3);
     }
 
     MPI_Type_free(&borderT);
