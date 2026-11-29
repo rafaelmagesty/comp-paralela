@@ -1,0 +1,76 @@
+[06:41:38] mapeamento dos processos:
+[mpi] rank 0 (bloco 0,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 1 (bloco 0,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 2 (bloco 0,0,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 3 (bloco 0,0,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 4 (bloco 0,1,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 5 (bloco 0,1,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 6 (bloco 0,1,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 7 (bloco 0,1,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 8 (bloco 0,2,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 9 (bloco 0,2,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 10 (bloco 0,2,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 11 (bloco 0,2,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 12 (bloco 0,3,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 13 (bloco 0,3,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 14 (bloco 0,3,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 15 (bloco 0,3,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 16 (bloco 1,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 17 (bloco 1,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 18 (bloco 1,0,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 19 (bloco 1,0,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 20 (bloco 1,1,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 21 (bloco 1,1,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 22 (bloco 1,1,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 23 (bloco 1,1,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 24 (bloco 1,2,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 25 (bloco 1,2,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 26 (bloco 1,2,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 27 (bloco 1,2,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 28 (bloco 1,3,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 29 (bloco 1,3,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 30 (bloco 1,3,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 31 (bloco 1,3,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 32 (bloco 2,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 33 (bloco 2,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 34 (bloco 2,0,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 35 (bloco 2,0,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 36 (bloco 2,1,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 37 (bloco 2,1,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 38 (bloco 2,1,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 39 (bloco 2,1,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 40 (bloco 2,2,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 41 (bloco 2,2,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 42 (bloco 2,2,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 43 (bloco 2,2,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 44 (bloco 2,3,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 45 (bloco 2,3,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 46 (bloco 2,3,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 47 (bloco 2,3,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 48 (bloco 3,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 49 (bloco 3,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 50 (bloco 3,0,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 51 (bloco 3,0,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 52 (bloco 3,1,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 53 (bloco 3,1,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 54 (bloco 3,1,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 55 (bloco 3,1,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 56 (bloco 3,2,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 57 (bloco 3,2,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 58 (bloco 3,2,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 59 (bloco 3,2,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 60 (bloco 3,3,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 61 (bloco 3,3,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 62 (bloco 3,3,2) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 63 (bloco 3,3,3) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] op=watershed fonte=synth dims=256x256x256 proc=64 nos=4 decomp=block grade_proc=4x4x4 seeds=16 (uniform)
+[06:41:42] 1/7 baseline sequencial
+[06:43:28] 2/7 escalabilidade forte
+[06:48:08] 3/7 escalabilidade fraca (nz = 128 * P)
+[07:01:53] 4/7 decomposicao: blocos vs fatias
+[07:05:25] 5/7 sementes concentradas
+[07:07:59] 6/7 empacotado (1 no) vs espalhado (4 nos)
+[07:08:36] 6/7 empacotado (1 no) vs espalhado (4 nos)
+[07:10:02] 7/7 BrainWeb
+[07:13:15] pronto: 387 linhas em results/all_p64.csv
+[07:13:15] graficos: python3 scripts/plot.py results/all_p64.csv

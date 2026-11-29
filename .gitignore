@@ -1,6 +1,5 @@
 bin/
 out/
-results/
 data/
 *.o
 *.pgm
