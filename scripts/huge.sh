@@ -11,6 +11,8 @@ cd "$(dirname "$0")/.."
 OUT=${OUT:-results/huge.csv}
 MEM=${MEM:-results/huge_mem.txt}
 P=${P:-64}
+EDT_N=${EDT_N:-1500}   # aresta do cubo EDT (1500 para nos de 62 GB; 1700 para 125 GB)
+WS_N=${WS_N:-1400}     # aresta do cubo watershed (1400 para 62 GB; 1700 para 125 GB)
 [ -n "${HOSTFILE:-}" ] || { echo "defina HOSTFILE"; exit 1; }
 NET=$(scripts/cloudlab/mpinet.sh)
 NODES=$(awk 'NF{print $1}' "$HOSTFILE")
@@ -44,6 +46,6 @@ run() {   # descricao, args...
   fi
 }
 
-run "edt 1500^3" edt 1500 1500 1500 64 7
-run "watershed 1400^3" watershed 1400 1400 1400 16 42
+run "edt ${EDT_N}^3" edt $EDT_N $EDT_N $EDT_N 64 7
+run "watershed ${WS_N}^3" watershed $WS_N $WS_N $WS_N 16 42
 log "pronto"; cat "$MEM"

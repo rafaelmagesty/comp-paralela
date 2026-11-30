@@ -1,0 +1,99 @@
+FALHA P=64 slab uniform :: watershed 40 48 36 6 5
+
+  Process name: [[27108,1],13]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=64 slab cluster :: watershed 40 48 36 6 5
+
+  Process name: [[26681,1],29]
+  Exit code:    1
+--------------------------------------------------------------------------
+APROX P=4 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=8 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=16 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=64 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=2 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=4 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=8 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=16 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=32 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+FALHA P=64 slab uniform :: edt 48 40 36 16 3
+
+  Process name: [[28466,1],5]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=64 slab cluster :: edt 48 40 36 16 3
+
+  Process name: [[28257,1],54]
+  Exit code:    1
+--------------------------------------------------------------------------
+identicos=99  edt_aproximados=9  falhas=4
+[06:36:50] mapeamento dos processos:
+[mpi] rank 0 (bloco 0,0,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 1 (bloco 0,0,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 2 (bloco 0,0,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 3 (bloco 0,0,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 4 (bloco 0,1,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 5 (bloco 0,1,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 6 (bloco 0,1,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 7 (bloco 0,1,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 8 (bloco 0,2,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 9 (bloco 0,2,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 10 (bloco 0,2,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 11 (bloco 0,2,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 12 (bloco 0,3,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 13 (bloco 0,3,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 14 (bloco 0,3,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 15 (bloco 0,3,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 16 (bloco 1,0,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 17 (bloco 1,0,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 18 (bloco 1,0,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 19 (bloco 1,0,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 20 (bloco 1,1,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 21 (bloco 1,1,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 22 (bloco 1,1,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 23 (bloco 1,1,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 24 (bloco 1,2,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 25 (bloco 1,2,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 26 (bloco 1,2,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 27 (bloco 1,2,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 28 (bloco 1,3,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 29 (bloco 1,3,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 30 (bloco 1,3,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 31 (bloco 1,3,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 32 (bloco 2,0,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 33 (bloco 2,0,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 34 (bloco 2,0,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 35 (bloco 2,0,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 36 (bloco 2,1,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 37 (bloco 2,1,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 38 (bloco 2,1,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 39 (bloco 2,1,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 40 (bloco 2,2,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 41 (bloco 2,2,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 42 (bloco 2,2,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 43 (bloco 2,2,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 44 (bloco 2,3,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 45 (bloco 2,3,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 46 (bloco 2,3,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 47 (bloco 2,3,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 48 (bloco 3,0,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 49 (bloco 3,0,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 50 (bloco 3,0,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 51 (bloco 3,0,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 52 (bloco 3,1,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 53 (bloco 3,1,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 54 (bloco 3,1,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 55 (bloco 3,1,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 56 (bloco 3,2,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 57 (bloco 3,2,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 58 (bloco 3,2,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 59 (bloco 3,2,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 60 (bloco 3,3,0) -> node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 61 (bloco 3,3,1) -> node-1.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 62 (bloco 3,3,2) -> node-2.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] rank 63 (bloco 3,3,3) -> node-3.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us
+[mpi] op=watershed fonte=synth dims=256x256x256 proc=64 nos=4 decomp=block grade_proc=4x4x4 seeds=16 (uniform)
+[06:36:52] 1/7 baseline sequencial
+[06:38:22] 2/7 escalabilidade forte
+[06:42:02] 3/7 escalabilidade fraca (nz = 128 * P)

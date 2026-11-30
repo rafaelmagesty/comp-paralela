@@ -1,0 +1,30 @@
+FALHA P=64 slab uniform :: watershed 40 48 36 6 5
+
+  Process name: [[27108,1],13]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=64 slab cluster :: watershed 40 48 36 6 5
+
+  Process name: [[26681,1],29]
+  Exit code:    1
+--------------------------------------------------------------------------
+APROX P=4 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=8 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=16 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=64 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=2 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=4 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=8 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=16 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=32 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+FALHA P=64 slab uniform :: edt 48 40 36 16 3
+
+  Process name: [[28466,1],5]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=64 slab cluster :: edt 48 40 36 16 3
+
+  Process name: [[28257,1],54]
+  Exit code:    1
+--------------------------------------------------------------------------
+identicos=99  edt_aproximados=9  falhas=4
