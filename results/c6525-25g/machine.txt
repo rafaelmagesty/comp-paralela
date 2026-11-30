@@ -53,3 +53,26 @@ g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
 Description:	Ubuntu 22.04.2 LTS
 5.15.0-203-generic
 d69f110fede28f09354374757cba8f7e88cbf98b
+
+== topologia L3 (cpu,core,socket,,L1d,L1i,L2,L3)
+0,0,0,,0,0,0,0
+1,1,0,,1,1,1,0
+2,2,0,,4,4,4,2
+3,3,0,,5,5,5,2
+4,4,0,,8,8,8,4
+5,5,0,,9,9,9,4
+6,6,0,,12,12,12,6
+7,7,0,,13,13,13,6
+8,8,0,,16,16,16,8
+9,9,0,,17,17,17,8
+10,10,0,,20,20,20,10
+11,11,0,,21,21,21,10
+12,12,0,,24,24,24,12
+13,13,0,,25,25,25,12
+14,14,0,,28,28,28,14
+15,15,0,,29,29,29,14
+== mpirun --map-by core --bind-to core -np 4 (1 no)
+[node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us:44485] MCW rank 0 bound to socket 0[core 0[hwt 0-1]]: [BB/../../../../../../../../../../../../../../..]
+[node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us:44485] MCW rank 1 bound to socket 0[core 1[hwt 0-1]]: [../BB/../../../../../../../../../../../../../..]
+[node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us:44485] MCW rank 2 bound to socket 0[core 2[hwt 0-1]]: [../../BB/../../../../../../../../../../../../..]
+[node-0.anaptheo-329071.aos-ufmg-dcc831-pg0.utah.cloudlab.us:44485] MCW rank 3 bound to socket 0[core 3[hwt 0-1]]: [../../../BB/../../../../../../../../../../../..]
