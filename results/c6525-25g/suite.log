@@ -101,3 +101,5 @@ identicos=99  edt_aproximados=9  falhas=4
 [06:55:38] 5/7 sementes concentradas
 [06:57:30] 6/7 empacotado (1 no) vs espalhado (4 nos)
 [06:58:34] 7/7 BrainWeb
+[07:01:05] pronto: 385 linhas em results/c6525-25g/all_p64.csv
+[07:01:05] graficos: python3 scripts/plot.py results/c6525-25g/all_p64.csv

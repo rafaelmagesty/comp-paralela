@@ -1,0 +1,22 @@
+   results/c6525-25g/plots/summary.md
+[07:01:12] inicio: edt 1700^3
+[mpi] op=edt fonte=synth dims=1700x1700x1700 proc=64 nos=4 decomp=block grade_proc=4x4x4 seeds=64 (uniform)
+[mpi] tempo=108675.208 ms  (local=42089.375 troca=41696.928 dift=54145.744 allreduce=74175.725)  preparo=0.754 ms
+[mpi] rodadas=4  reprocessados=3603780362 (0.73x da imagem)  desbalanceamento=1.48
+[mpi] comunicacao=4876875.00 KiB em 1152 mensagens  memoria_max/proc=2049.86 MiB
+[07:03:05] inicio: watershed 1700^3
+[mpi] op=watershed fonte=synth dims=1700x1700x1700 proc=64 nos=4 decomp=block grade_proc=4x4x4 seeds=16 (uniform)
+[mpi] tempo=87501.034 ms  (local=24651.424 troca=24633.553 dift=32654.632 allreduce=67452.061)  preparo=270433.135 ms
+[mpi] rodadas=12  reprocessados=4586592736 (0.93x da imagem)  desbalanceamento=1.54
+[mpi] comunicacao=14630625.00 KiB em 3456 mensagens  memoria_max/proc=2342.70 MiB
+[07:09:06] pronto
+== edt 1700^3 (exit=0)
+  node-0 pico_usado=51.5 GB
+  node-1 pico_usado=50.7 GB
+  node-2 pico_usado=50.7 GB
+  node-3 pico_usado=50.4 GB
+== watershed 1700^3 (exit=0)
+  node-0 pico_usado=51.8 GB
+  node-1 pico_usado=45.4 GB
+  node-2 pico_usado=45.4 GB
+  node-3 pico_usado=45.2 GB
