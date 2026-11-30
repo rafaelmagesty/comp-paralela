@@ -97,3 +97,7 @@ identicos=99  edt_aproximados=9  falhas=4
 [06:36:52] 1/7 baseline sequencial
 [06:38:22] 2/7 escalabilidade forte
 [06:42:02] 3/7 escalabilidade fraca (nz = 128 * P)
+[06:53:02] 4/7 decomposicao: blocos vs fatias
+[06:55:38] 5/7 sementes concentradas
+[06:57:30] 6/7 empacotado (1 no) vs espalhado (4 nos)
+[06:58:34] 7/7 BrainWeb
