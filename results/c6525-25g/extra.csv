@@ -1,0 +1,12 @@
+tag,op,source,nx,ny,nz,nseeds,seedmode,decomp,P,nodes,pdim,time_ms,local_ms,comm_ms,dift_ms,reduce_ms,rounds,reproc_frac,work_imbalance,comm_kib,msgs,mem_mib,verify,label_agree,setup_ms
+nseeds-seq,watershed,synth,256,256,256,16,uniform,seq,1,1,1x1x1,5281.940,5281.940,0,0,0,0,0,1.000,0,0,512.00,-,-,1129.902
+nseeds-seq,watershed,synth,256,256,256,16,uniform,seq,1,1,1x1x1,5182.251,5182.251,0,0,0,0,0,1.000,0,0,512.00,-,-,1129.867
+nseeds-seq,watershed,synth,256,256,256,16,uniform,seq,1,1,1x1x1,5257.501,5257.501,0,0,0,0,0,1.000,0,0,512.00,-,-,1118.737
+nseeds,watershed,synth,256,256,256,16,uniform,block,16,4,4x2x2,315.018,140.222,146.169,135.372,171.702,7,0.5028,1.301,107520.00,392,32.00,-,-,946.406
+nseeds,watershed,synth,256,256,256,16,uniform,block,16,4,4x2x2,313.636,141.811,147.216,134.394,169.251,7,0.5028,1.301,107520.00,392,32.00,-,-,951.335
+nseeds,watershed,synth,256,256,256,16,uniform,block,16,4,4x2x2,313.998,141.028,147.362,133.891,171.383,7,0.5028,1.301,107520.00,392,32.00,-,-,948.924
+nseeds,watershed,synth,256,256,256,16,uniform,block,64,4,4x4x4,96.511,20.977,34.338,34.352,66.211,10,0.9062,1.559,276480.00,2880,8.00,-,-,961.576
+nseeds,watershed,synth,256,256,256,16,uniform,block,64,4,4x4x4,96.111,21.174,33.404,35.287,65.455,10,0.9062,1.559,276480.00,2880,8.00,-,-,958.499
+nseeds,watershed,synth,256,256,256,16,uniform,block,64,4,4x4x4,95.537,20.824,32.538,34.012,65.675,10,0.9062,1.559,276480.00,2880,8.00,-,-,957.588
+nseeds-seq,watershed,synth,256,256,256,64,uniform,seq,1,1,1x1x1,5643.996,5643.996,0,0,0,0,0,1.000,0,0,512.00,-,-,3356.571
+nseeds-seq,watershed,synth,256,256,256,64,uniform,seq,1,1,1x1x1,5567.911,5567.911,0,0,0,0,0,1.000,0,0,512.00,-,-,3345.839

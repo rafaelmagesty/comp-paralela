@@ -81,3 +81,11 @@ pronto: results/c6525-25g/brainweb.csv
 [07:18:19] P=4 ok
 [07:18:34] P=8 ok
 [07:19:04] P=16 ok
+[07:20:30] P=32 ok
+[07:25:43] P=64 ok
+[07:25:43] pronto: 42 linhas em results/c6525-25g/weak_true.csv
+[07:25:43] fraca com fatias (nz = 128 * P)
+[07:28:01] pronto: 42 linhas em results/c6525-25g/weak_slab.csv
+[07:28:01] 2 nos: node-0:16,node-1:16
+[07:28:53] pronto: 24 linhas em results/c6525-25g/nodes.csv
+[07:28:53] 1/3 numero de sementes (watershed 256^3)
