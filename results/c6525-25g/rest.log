@@ -20,3 +20,64 @@
   node-1 pico_usado=45.4 GB
   node-2 pico_usado=45.4 GB
   node-3 pico_usado=45.2 GB
+FALHA P=64 slab uniform :: watershed 40 48 36 6 5
+
+  Process name: [[43510,1],44]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=64 slab cluster :: watershed 40 48 36 6 5
+
+  Process name: [[43068,1],14]
+  Exit code:    1
+--------------------------------------------------------------------------
+APROX P=4 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=8 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=16 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+APROX P=64 block uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=2 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=4 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=8 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=16 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+APROX P=32 slab uniform :: edt 48 40 36 16 3 :: [mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+FALHA P=64 slab uniform :: edt 48 40 36 16 3
+
+  Process name: [[44859,1],17]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=64 slab cluster :: edt 48 40 36 16 3
+
+  Process name: [[44647,1],53]
+  Exit code:    1
+--------------------------------------------------------------------------
+APROX P=2 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48967 (max 0.334); mpi difere do seq em 318 voxels (0.0045%)
+APROX P=4 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48672 (max 0.334); mpi difere do seq em 649 voxels (0.0091%)
+APROX P=8 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48184 (max 0.334); mpi difere do seq em 1176 voxels (0.0165%)
+APROX P=16 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46935 (max 0.334); mpi difere do seq em 2617 voxels (0.0368%)
+APROX P=32 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46067 (max 0.334); mpi difere do seq em 3546 voxels (0.0499%)
+APROX P=64 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45119 (max 0.334); mpi difere do seq em 4527 voxels (0.0637%)
+APROX P=2 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48967 (max 0.334); mpi difere do seq em 318 voxels (0.0045%)
+APROX P=4 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48672 (max 0.334); mpi difere do seq em 649 voxels (0.0091%)
+APROX P=8 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48184 (max 0.334); mpi difere do seq em 1176 voxels (0.0165%)
+APROX P=16 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46935 (max 0.334); mpi difere do seq em 2617 voxels (0.0368%)
+APROX P=32 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46067 (max 0.334); mpi difere do seq em 3546 voxels (0.0499%)
+APROX P=64 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45119 (max 0.334); mpi difere do seq em 4527 voxels (0.0637%)
+APROX P=2 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48742 (max 0.334); mpi difere do seq em 540 voxels (0.0076%)
+APROX P=4 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 47587 (max 0.334); mpi difere do seq em 1777 voxels (0.0250%)
+APROX P=8 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45639 (max 0.334); mpi difere do seq em 4010 voxels (0.0564%)
+APROX P=16 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 41939 (max 0.334); mpi difere do seq em 8143 voxels (0.1145%)
+APROX P=32 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 35368 (max 0.334); mpi difere do seq em 15255 voxels (0.2146%)
+APROX P=64 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 24975 (max 0.334); mpi difere do seq em 25556 voxels (0.3595%)
+APROX P=2 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48742 (max 0.334); mpi difere do seq em 540 voxels (0.0076%)
+APROX P=4 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 47587 (max 0.334); mpi difere do seq em 1777 voxels (0.0250%)
+APROX P=8 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45639 (max 0.334); mpi difere do seq em 4010 voxels (0.0564%)
+APROX P=16 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 41939 (max 0.334); mpi difere do seq em 8143 voxels (0.1145%)
+APROX P=32 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 35368 (max 0.334); mpi difere do seq em 15255 voxels (0.2146%)
+APROX P=64 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb :: [mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 24975 (max 0.334); mpi difere do seq em 25556 voxels (0.3595%)
+identicos=131  edt_aproximados=33  falhas=4
+pronto: results/c6525-25g/brainweb.csv
+[07:17:51] fraca com densidade de sementes constante (4/16 por processo)
+[07:17:59] P=1 ok
+[07:18:08] P=2 ok
+[07:18:19] P=4 ok
+[07:18:34] P=8 ok
+[07:19:04] P=16 ok
