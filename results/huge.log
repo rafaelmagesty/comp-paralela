@@ -1,0 +1,22 @@
+[08:30:47] inicio: edt 1500^3
+[mpi] op=edt fonte=synth dims=1500x1500x1500 proc=64 nos=4 decomp=block grade_proc=4x4x4 seeds=64 (uniform)
+[mpi] tempo=120963.099 ms  (local=55773.098 troca=55788.848 dift=57537.674 allreduce=81041.108)  preparo=1.509 ms
+[mpi] rodadas=4  reprocessados=2196311740 (0.65x da imagem)  desbalanceamento=1.55
+[mpi] comunicacao=3796875.00 KiB em 1152 mensagens  memoria_max/proc=1408.16 MiB
+[08:32:50] inicio: watershed 1400^3
+[mpi] op=watershed fonte=synth dims=1400x1400x1400 proc=64 nos=4 decomp=block grade_proc=4x4x4 seeds=16 (uniform)
+[mpi] tempo=60404.996 ms  (local=14659.342 troca=15148.875 dift=22697.361 allreduce=47947.630)  preparo=257109.600 ms
+[mpi] rodadas=12  reprocessados=2684968120 (0.98x da imagem)  desbalanceamento=1.62
+[mpi] comunicacao=9922500.00 KiB em 3456 mensagens  memoria_max/proc=1308.44 MiB
+[08:38:10] pronto
+== edt 1500^3 (exit=0)
+  node-4 pico_usado=35.0 GB
+  node-5 pico_usado=34.7 GB
+  node-6 pico_usado=34.7 GB
+  node-7 pico_usado=34.9 GB
+== watershed 1400^3 (exit=0)
+  node-4 pico_usado=25.6 GB
+  node-5 pico_usado=25.7 GB
+  node-6 pico_usado=25.7 GB
+  node-7 pico_usado=25.4 GB
+huge exit=0

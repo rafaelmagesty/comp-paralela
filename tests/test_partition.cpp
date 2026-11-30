@@ -13,7 +13,6 @@
 // -----------------------------------------------------------------------------
 #include <cstdio>
 #include <vector>
-#include <tuple>
 #include "grid.hpp"
 #include "dial_queue.hpp"
 #include "ift.hpp"
@@ -104,19 +103,11 @@ static SimResult simulate(const Grid& gg, Operator op,
     const int SIDE_OPP[2] = {1, 0};
     while (true) {
         // Fase A: todo mundo empacota todas as faces (snapshot do estado atual).
-        // facePack[rank][d][side] = (C,L,R) do plano de borda.
-        std::vector<std::vector<std::vector<std::tuple<std::vector<Cost>,
-            std::vector<int32_t>, std::vector<Index>>>>> pack(nproc,
-            std::vector<std::vector<std::tuple<std::vector<Cost>,
-            std::vector<int32_t>, std::vector<Index>>>>(3,
-            std::vector<std::tuple<std::vector<Cost>,
-            std::vector<int32_t>, std::vector<Index>>>(2)));
+        std::vector<std::vector<BorderRec>> pack((size_t)nproc * 6);
         for (int r = 0; r < nproc; ++r)
             for (int d = 0; d < 3; ++d)
-                for (int side = 0; side < 2; ++side) {
-                    auto& t = pack[r][d][side];
-                    packFace(blk[r].m, d, side, std::get<0>(t), std::get<1>(t), std::get<2>(t));
-                }
+                for (int side = 0; side < 2; ++side)
+                    packFace(blk[r].m, d, side, pack[(size_t)r * 6 + d * 2 + side]);
 
         // Fase B: cada bloco relaxa suas faces usando o snapshot dos vizinhos e
         // roda a DIFT local. Soma de melhorias determina se houve mudanca.
@@ -132,11 +123,9 @@ static SimResult simulate(const Grid& gg, Operator op,
                     int npc[3] = {cx, cy, cz};
                     npc[d] += (side == 0 ? -1 : +1);
                     if (npc[d] < 0 || npc[d] >= pdim[d]) continue;    // sem vizinho
-                    Block& nb = blk[rankOf(npc[0], npc[1], npc[2])];
-                    auto& t = pack[rankOf(npc[0],npc[1],npc[2])][d][SIDE_OPP[side]];
+                    int nr = rankOf(npc[0], npc[1], npc[2]);
                     improved += relaxFace(b.m, b.cost, b.q, d, side,
-                                          std::get<0>(t), std::get<1>(t), std::get<2>(t));
-                    (void)nb;
+                                          pack[(size_t)nr * 6 + d * 2 + SIDE_OPP[side]]);
                 }
             }
             res.reprocessed += propagate(b.m, b.cost, b.q);    // DIFT: so a regiao afetada
@@ -166,11 +155,12 @@ static SimResult simulate(const Grid& gg, Operator op,
 static int failures = 0;
 
 static void runCase(Operator op, const Grid& gg, int nseeds, uint64_t seed,
-                   const int pdim[3]) {
+                   const int pdim[3], bool cluster = false) {
     std::vector<int32_t> grad;
     Cost maxgrad = 0;
-    if (op == Operator::WATERSHED) { grad = buildGradient(gg, seed); maxgrad = 255; }
-    std::vector<Seed> seeds = buildSeeds(gg, nseeds, seed);
+    std::vector<Seed> centers = buildSeeds(gg, nseeds, seed);
+    if (op == Operator::WATERSHED) { grad = buildCellGradient(gg, centers, seed); maxgrad = 255; }
+    std::vector<Seed> seeds = cluster ? buildSeedsCluster(gg, nseeds, seed) : centers;
 
     // baseline sequencial
     CostModel cost = makeCost(op, gg, grad.empty()?nullptr:grad.data(), maxgrad);
@@ -184,16 +174,24 @@ static void runCase(Operator op, const Grid& gg, int nseeds, uint64_t seed,
     uint64_t hsim = costChecksum(sim.C);
 
     double agree = labelAgreement(mseq.L, sim.L);
-    bool okCost = (hseq == hsim);
     double reprocFrac = (double)sim.reprocessed / (double)gg.size();
+    long long ndiff = 0;
+    for (size_t i = 0; i < sim.C.size(); ++i) if (sim.C[i] != mseq.C[i]) ++ndiff;
+    // Watershed: identico. EDT (aproximada, dependente da ordem): tolerancia.
+    bool identical = (hseq == hsim);
+    bool okCost = identical;
+    if (!identical && op == Operator::EDT) {
+        std::vector<Cost> E = exactSquaredEDT(gg, seeds);
+        okCost = edtAcceptable(edtError(mseq.C, E), edtError(sim.C, E), gg.size());
+    }
 
-    std::printf("  %-9s %3dx%3dx%-3d  P=%dx%dx%d  rodadas=%2d  reproc=%.2fx  "
+    std::printf("  %-9s %3dx%3dx%-3d  P=%dx%dx%d %-7s rodadas=%2d  reproc=%.2fx  "
                 "rotulos=%.3f  custo=%s\n",
                 op==Operator::EDT?"edt":"watershed",
                 gg.dims[0], gg.dims[1], gg.dims[2],
-                pdim[0], pdim[1], pdim[2],
+                pdim[0], pdim[1], pdim[2], cluster ? "cluster" : "uniform",
                 sim.rounds, reprocFrac, agree,
-                okCost ? "IDENTICO" : "DIFERENTE!");
+                identical ? "IDENTICO" : (okCost ? "APROX(EDT)" : "DIFERENTE!"));
     if (!okCost) {
         ++failures;
 #ifdef DBG
@@ -211,7 +209,7 @@ static void runCase(Operator op, const Grid& gg, int nseeds, uint64_t seed,
 }
 
 int main() {
-    std::printf("[test] PIFT simulada vs IFT sequencial (mapa de custos deve ser identico)\n");
+    std::printf("[test] PIFT simulada vs IFT sequencial (watershed: identico; EDT: precisao vs EDT exata)\n");
 
     // Watershed 2D com varias decomposicoes
     { Grid g(64,64,1); int p1[3]={4,1,1}; runCase(Operator::WATERSHED,g,8,42,p1);
@@ -231,7 +229,34 @@ int main() {
     { Grid g(70,50,1);  int p[3]={3,3,1}; runCase(Operator::WATERSHED,g,5,11,p); }
     { Grid g(17,19,13); int p[3]={2,2,2}; runCase(Operator::EDT,g,8,5,p); }
 
+    // Fatias 1D (slab) e sementes concentradas
+    { Grid g(64,64,1);  int p[3]={1,8,1}; runCase(Operator::WATERSHED,g,8,42,p);
+                         runCase(Operator::WATERSHED,g,4,9,p,true); }
+    { Grid g(24,24,24); int p[3]={1,1,6}; runCase(Operator::EDT,g,12,3,p);
+                         runCase(Operator::WATERSHED,g,6,3,p,true); }
+    { Grid g(48,40,36); int p[3]={2,2,1}; runCase(Operator::EDT,g,16,3,p); }   // caso nao-unico conhecido
+
+    // EDT exata (Felzenszwalb-Huttenlocher) vs forca bruta
+    {
+        Grid g(23,17,11);
+        std::vector<Seed> seeds = buildSeeds(g, 7, 99);
+        std::vector<Cost> E = exactSquaredEDT(g, seeds);
+        long long bad = 0;
+        for (Index i = 0; i < g.size(); ++i) {
+            int x,y,z; g.coord(i,x,y,z);
+            Cost best = COST_INF;
+            for (const Seed& s : seeds) {
+                int a,b,c; g.coord(s.at,a,b,c);
+                Cost d = (Cost)(x-a)*(x-a) + (Cost)(y-b)*(y-b) + (Cost)(z-c)*(z-c);
+                if (d < best) best = d;
+            }
+            if (best != E[(size_t)i]) ++bad;
+        }
+        std::printf("  EDT exata vs forca bruta: %s\n", bad ? "DIFERENTE!" : "OK");
+        if (bad) ++failures;
+    }
+
     if (failures) { std::printf("\n%d caso(s) com mapa de custo DIFERENTE do baseline!\n", failures); return 1; }
-    std::printf("\nTODOS os casos: mapa de custos identico ao sequencial.\n");
+    std::printf("\nTODOS os casos dentro do criterio (watershed identico; EDT identica ou tao precisa quanto a seq. vs EDT exata).\n");
     return 0;
 }

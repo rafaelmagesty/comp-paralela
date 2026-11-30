@@ -1,70 +1,75 @@
 # Makefile - IFT particionada com MPI
 # -----------------------------------------------------------------------------
 # Alvos:
-#   make            -> compila tudo que for possivel (seq, testes e, se houver
-#                      mpic++, o executavel MPI)
+#   make            -> compila seq, testes e (se houver mpic++) o executavel MPI
 #   make seq        -> so o executavel sequencial (baseline)
 #   make mpi        -> so o executavel MPI (requer mpic++/OpenMPI)
 #   make tests      -> compila os testes (nucleo + particionamento simulado)
 #   make check      -> compila e roda os testes
 #   make mpi-stub   -> compila o driver MPI contra um stub de 1 processo (sem MPI)
+#   make correctness-> roda scripts/correctness.sh (MPI real, varios P)
 #   make clean      -> remove binarios
+#
+# No cluster use a MESMA versao de OpenMPI em todos os nos e compile em cada um
+# (ou num diretorio compartilhado): ver scripts/cloudlab/README.md.
 # -----------------------------------------------------------------------------
 
 CXX      ?= g++
-CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Isrc
-MPICXX   := $(shell command -v mpic++ 2>/dev/null)
+CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
+CPPFLAGS += -Isrc
+MPICXX   := $(shell command -v mpic++ 2>/dev/null || command -v mpicxx 2>/dev/null)
+# -DOMPI_SKIP_MPICXX: nao puxa os bindings C++ obsoletos do OpenMPI (warnings)
+MPIFLAGS := -DOMPI_SKIP_MPICXX -DMPICH_SKIP_MPICXX
 
-BIN := bin
-SRC := src
+BIN  := bin
+SRC  := src
+HDRS := $(wildcard $(SRC)/*.hpp)
 
-# Alvos que sempre dao para compilar (nao precisam de MPI)
 BASE := $(BIN)/ift_seq $(BIN)/test_core $(BIN)/test_partition
 
-.PHONY: all seq mpi tests check mpi-stub clean dirs
+.PHONY: all seq mpi tests check mpi-stub correctness clean
 
-# Se mpic++ existir, 'all' inclui o executavel MPI; senao, avisa e segue sem ele.
 ifeq ($(MPICXX),)
-all: dirs $(BASE)
+all: $(BASE)
 	@echo ">> mpic++ nao encontrado: pulei o executavel MPI."
-	@echo ">> Instale o OpenMPI (ex.: sudo apt install openmpi-bin libopenmpi-dev) e rode 'make mpi'."
+	@echo ">> Instale: sudo apt install openmpi-bin libopenmpi-dev && make mpi"
 else
-all: dirs $(BASE) $(BIN)/ift_mpi
+all: $(BASE) $(BIN)/ift_mpi
 endif
 
-dirs:
+$(BIN):
 	@mkdir -p $(BIN)
 
-seq: dirs $(BIN)/ift_seq
-tests: dirs $(BIN)/test_core $(BIN)/test_partition
+seq: $(BIN)/ift_seq
+tests: $(BIN)/test_core $(BIN)/test_partition
 
-$(BIN)/ift_seq: $(SRC)/ift_seq.cpp $(SRC)/*.hpp | dirs
-	$(CXX) $(CXXFLAGS) $< -o $@
+$(BIN)/ift_seq: $(SRC)/ift_seq.cpp $(HDRS) | $(BIN)
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@
 
-$(BIN)/test_core: tests/test_core.cpp $(SRC)/*.hpp | dirs
-	$(CXX) $(CXXFLAGS) $< -o $@
+$(BIN)/test_core: tests/test_core.cpp $(HDRS) | $(BIN)
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@
 
-$(BIN)/test_partition: tests/test_partition.cpp $(SRC)/*.hpp | dirs
-	$(CXX) $(CXXFLAGS) $< -o $@
+$(BIN)/test_partition: tests/test_partition.cpp $(HDRS) | $(BIN)
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@
 
-# Executavel MPI (so com mpic++)
-mpi: dirs
+mpi: $(BIN)/ift_mpi
+
+$(BIN)/ift_mpi: $(SRC)/ift_mpi.cpp $(HDRS) | $(BIN)
 ifeq ($(MPICXX),)
 	@echo "ERRO: mpic++ nao encontrado. Instale o OpenMPI."; exit 1
 else
-	$(MPICXX) -std=c++17 -O2 -Wall -Isrc $(SRC)/ift_mpi.cpp -o $(BIN)/ift_mpi
+	$(MPICXX) $(CXXFLAGS) $(CPPFLAGS) $(MPIFLAGS) $< -o $@
 endif
 
-$(BIN)/ift_mpi: $(SRC)/ift_mpi.cpp $(SRC)/*.hpp | dirs
-	$(MPICXX) -std=c++17 -O2 -Wall -Isrc $< -o $@
-
-# Smoke test do driver MPI sem MPI instalado (1 processo, via stub)
-mpi-stub: dirs
-	$(CXX) $(CXXFLAGS) -Itests/stub $(SRC)/ift_mpi.cpp -o $(BIN)/ift_mpi_stub
+mpi-stub: $(SRC)/ift_mpi.cpp $(HDRS) tests/stub/mpi.h | $(BIN)
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -Itests/stub $(SRC)/ift_mpi.cpp -o $(BIN)/ift_mpi_stub
 
 check: tests
 	@echo "=== test_core ===";      ./$(BIN)/test_core
 	@echo "=== test_partition ==="; ./$(BIN)/test_partition
+
+correctness: $(BIN)/ift_mpi
+	scripts/correctness.sh
 
 clean:
 	rm -rf $(BIN)

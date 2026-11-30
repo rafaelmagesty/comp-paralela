@@ -1,0 +1,842 @@
+FALHA P=1 block uniform :: watershed 256 200 1 8 42
+[mpi] tempo=5.741 ms  (local=5.736 troca=0.001 dift=0.000 allreduce=0.003)  preparo=3.772 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.56 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block uniform :: watershed 256 200 1 8 42
+[mpi] tempo=3.475 ms  (local=2.832 troca=0.259 dift=0.278 allreduce=0.301)  preparo=4.055 ms
+[mpi] rodadas=4  reprocessados=4470 (0.09x da imagem)  desbalanceamento=1.02
+[mpi] comunicacao=37.50 KiB em 8 mensagens  memoria_max/proc=0.78 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9914
+FALHA P=4 block uniform :: watershed 256 200 1 8 42
+[mpi] tempo=3.831 ms  (local=2.159 troca=1.358 dift=1.007 allreduce=1.972)  preparo=4.012 ms
+[mpi] rodadas=4  reprocessados=11568 (0.23x da imagem)  desbalanceamento=1.21
+[mpi] comunicacao=85.50 KiB em 32 mensagens  memoria_max/proc=0.39 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9853
+FALHA P=8 block uniform :: watershed 256 200 1 8 42
+[mpi] tempo=4.574 ms  (local=1.436 troca=2.299 dift=1.462 allreduce=3.281)  preparo=5.671 ms
+[mpi] rodadas=5  reprocessados=21777 (0.43x da imagem)  desbalanceamento=1.25
+[mpi] comunicacao=200.62 KiB em 100 mensagens  memoria_max/proc=0.20 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9862
+FALHA P=16 block uniform :: watershed 256 200 1 8 42
+[mpi] tempo=2.592 ms  (local=0.818 troca=1.110 dift=0.956 allreduce=1.578)  preparo=7.534 ms
+[mpi] rodadas=5  reprocessados=35185 (0.69x da imagem)  desbalanceamento=1.25
+[mpi] comunicacao=320.62 KiB em 240 mensagens  memoria_max/proc=0.10 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9848
+FALHA P=32 block uniform :: watershed 256 200 1 8 42
+[mpi] tempo=3.790 ms  (local=0.472 troca=1.959 dift=0.796 allreduce=3.261)  preparo=12.972 ms
+[mpi] rodadas=5  reprocessados=43260 (0.84x da imagem)  desbalanceamento=1.71
+[mpi] comunicacao=508.12 KiB em 520 mensagens  memoria_max/proc=0.05 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9859
+FALHA P=64 block uniform :: watershed 256 200 1 8 42
+[mpi] tempo=3.529 ms  (local=0.198 troca=1.429 dift=0.430 allreduce=2.996)  preparo=23.036 ms
+[mpi] rodadas=7  reprocessados=48558 (0.95x da imagem)  desbalanceamento=1.46
+[mpi] comunicacao=1047.38 KiB em 1568 mensagens  memoria_max/proc=0.02 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9915
+FALHA P=1 block cluster :: watershed 256 200 1 8 42
+[mpi] tempo=4.737 ms  (local=4.733 troca=0.000 dift=0.000 allreduce=0.003)  preparo=3.473 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.56 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block cluster :: watershed 256 200 1 8 42
+[mpi] tempo=5.301 ms  (local=2.370 troca=2.628 dift=2.317 allreduce=2.521)  preparo=3.910 ms
+[mpi] rodadas=4  reprocessados=27959 (0.55x da imagem)  desbalanceamento=1.04
+[mpi] comunicacao=37.50 KiB em 8 mensagens  memoria_max/proc=0.78 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 block cluster :: watershed 256 200 1 8 42
+[mpi] tempo=7.127 ms  (local=1.303 troca=1.814 dift=2.277 allreduce=5.260)  preparo=4.337 ms
+[mpi] rodadas=6  reprocessados=53036 (1.04x da imagem)  desbalanceamento=1.52
+[mpi] comunicacao=128.25 KiB em 48 mensagens  memoria_max/proc=0.39 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 block cluster :: watershed 256 200 1 8 42
+[mpi] tempo=6.967 ms  (local=0.595 troca=1.320 dift=2.210 allreduce=5.713)  preparo=5.663 ms
+[mpi] rodadas=7  reprocessados=68544 (1.34x da imagem)  desbalanceamento=1.35
+[mpi] comunicacao=280.88 KiB em 140 mensagens  memoria_max/proc=0.20 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9958
+FALHA P=16 block cluster :: watershed 256 200 1 8 42
+[mpi] tempo=6.361 ms  (local=0.329 troca=1.735 dift=1.142 allreduce=5.374)  preparo=7.834 ms
+[mpi] rodadas=9  reprocessados=71843 (1.40x da imagem)  desbalanceamento=1.36
+[mpi] comunicacao=577.12 KiB em 432 mensagens  memoria_max/proc=0.10 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9957
+FALHA P=32 block cluster :: watershed 256 200 1 8 42
+[mpi] tempo=5.481 ms  (local=0.197 troca=1.738 dift=0.728 allreduce=4.407)  preparo=11.658 ms
+[mpi] rodadas=13  reprocessados=75007 (1.46x da imagem)  desbalanceamento=1.34
+[mpi] comunicacao=1321.12 KiB em 1352 mensagens  memoria_max/proc=0.05 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9956
+FALHA P=64 block cluster :: watershed 256 200 1 8 42
+[mpi] tempo=7.879 ms  (local=0.122 troca=3.095 dift=0.443 allreduce=6.696)  preparo=26.092 ms
+[mpi] rodadas=17  reprocessados=76607 (1.50x da imagem)  desbalanceamento=1.90
+[mpi] comunicacao=2543.62 KiB em 3808 mensagens  memoria_max/proc=0.02 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9955
+FALHA P=1 slab uniform :: watershed 256 200 1 8 42
+[mpi] tempo=6.598 ms  (local=6.590 troca=0.001 dift=0.000 allreduce=0.007)  preparo=5.000 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.56 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab uniform :: watershed 256 200 1 8 42
+[mpi] tempo=3.849 ms  (local=2.786 troca=0.787 dift=0.603 allreduce=0.877)  preparo=3.814 ms
+[mpi] rodadas=4  reprocessados=7074 (0.14x da imagem)  desbalanceamento=1.12
+[mpi] comunicacao=48.00 KiB em 8 mensagens  memoria_max/proc=0.78 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9926
+FALHA P=4 slab uniform :: watershed 256 200 1 8 42
+[mpi] tempo=4.510 ms  (local=1.947 troca=2.757 dift=1.504 allreduce=2.852)  preparo=4.103 ms
+[mpi] rodadas=4  reprocessados=18285 (0.36x da imagem)  desbalanceamento=1.11
+[mpi] comunicacao=144.00 KiB em 24 mensagens  memoria_max/proc=0.39 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9885
+FALHA P=8 slab uniform :: watershed 256 200 1 8 42
+[mpi] tempo=5.867 ms  (local=1.375 troca=2.332 dift=2.402 allreduce=4.305)  preparo=5.323 ms
+[mpi] rodadas=6  reprocessados=44934 (0.88x da imagem)  desbalanceamento=1.24
+[mpi] comunicacao=504.00 KiB em 84 mensagens  memoria_max/proc=0.20 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9758
+FALHA P=16 slab uniform :: watershed 256 200 1 8 42
+[mpi] tempo=5.555 ms  (local=0.671 troca=2.323 dift=2.183 allreduce=4.708)  preparo=8.001 ms
+[mpi] rodadas=8  reprocessados=61656 (1.20x da imagem)  desbalanceamento=1.34
+[mpi] comunicacao=1440.00 KiB em 240 mensagens  memoria_max/proc=0.10 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9742
+FALHA P=32 slab uniform :: watershed 256 200 1 8 42
+[mpi] tempo=8.787 ms  (local=0.486 troca=3.456 dift=1.338 allreduce=6.758)  preparo=16.965 ms
+[mpi] rodadas=15  reprocessados=79600 (1.55x da imagem)  desbalanceamento=1.64
+[mpi] comunicacao=5580.00 KiB em 930 mensagens  memoria_max/proc=0.05 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9723
+FALHA P=64 slab uniform :: watershed 256 200 1 8 42
+[mpi] tempo=14.152 ms  (local=0.249 troca=7.785 dift=1.090 allreduce=9.701)  preparo=20.323 ms
+[mpi] rodadas=29  reprocessados=101029 (1.97x da imagem)  desbalanceamento=1.80
+[mpi] comunicacao=21924.00 KiB em 3654 mensagens  memoria_max/proc=0.03 MiB
+[mpi] VERIFICACAO: checksum_seq=1568311402258784886 checksum_mpi=1568311402258784886 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9724
+FALHA P=1 slab cluster :: watershed 256 200 1 8 42
+[mpi] tempo=4.313 ms  (local=4.309 troca=0.001 dift=0.000 allreduce=0.003)  preparo=3.356 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.56 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab cluster :: watershed 256 200 1 8 42
+[mpi] tempo=6.030 ms  (local=2.239 troca=2.420 dift=2.292 allreduce=2.431)  preparo=3.752 ms
+[mpi] rodadas=3  reprocessados=40236 (0.79x da imagem)  desbalanceamento=1.22
+[mpi] comunicacao=36.00 KiB em 6 mensagens  memoria_max/proc=0.78 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 slab cluster :: watershed 256 200 1 8 42
+[mpi] tempo=8.460 ms  (local=1.197 troca=1.578 dift=2.971 allreduce=6.167)  preparo=4.069 ms
+[mpi] rodadas=5  reprocessados=53069 (1.04x da imagem)  desbalanceamento=1.25
+[mpi] comunicacao=180.00 KiB em 30 mensagens  memoria_max/proc=0.39 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9999
+FALHA P=8 slab cluster :: watershed 256 200 1 8 42
+[mpi] tempo=8.501 ms  (local=0.617 troca=1.899 dift=1.194 allreduce=6.956)  preparo=5.896 ms
+[mpi] rodadas=9  reprocessados=60270 (1.18x da imagem)  desbalanceamento=1.34
+[mpi] comunicacao=756.00 KiB em 126 mensagens  memoria_max/proc=0.20 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9998
+FALHA P=16 slab cluster :: watershed 256 200 1 8 42
+[mpi] tempo=10.968 ms  (local=0.292 troca=3.016 dift=1.103 allreduce=8.973)  preparo=7.627 ms
+[mpi] rodadas=16  reprocessados=63123 (1.23x da imagem)  desbalanceamento=1.83
+[mpi] comunicacao=2880.00 KiB em 480 mensagens  memoria_max/proc=0.10 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.0320
+FALHA P=32 slab cluster :: watershed 256 200 1 8 42
+[mpi] tempo=13.742 ms  (local=0.154 troca=5.198 dift=1.518 allreduce=10.967)  preparo=11.470 ms
+[mpi] rodadas=30  reprocessados=71162 (1.39x da imagem)  desbalanceamento=2.43
+[mpi] comunicacao=11160.00 KiB em 1860 mensagens  memoria_max/proc=0.05 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.0072
+FALHA P=64 slab cluster :: watershed 256 200 1 8 42
+[mpi] tempo=25.269 ms  (local=0.304 troca=14.202 dift=1.446 allreduce=15.401)  preparo=23.402 ms
+[mpi] rodadas=62  reprocessados=85606 (1.67x da imagem)  desbalanceamento=2.85
+[mpi] comunicacao=46872.00 KiB em 7812 mensagens  memoria_max/proc=0.03 MiB
+[mpi] VERIFICACAO: checksum_seq=9996507763203496771 checksum_mpi=9996507763203496771 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.0112
+FALHA P=1 block uniform :: watershed 40 48 36 6 5
+[mpi] tempo=8.997 ms  (local=8.993 troca=0.001 dift=0.000 allreduce=0.003)  preparo=3.858 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=2.11 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block uniform :: watershed 40 48 36 6 5
+[mpi] tempo=6.639 ms  (local=4.468 troca=0.803 dift=1.206 allreduce=1.395)  preparo=4.564 ms
+[mpi] rodadas=5  reprocessados=9970 (0.14x da imagem)  desbalanceamento=1.11
+[mpi] comunicacao=405.00 KiB em 10 mensagens  memoria_max/proc=1.05 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9623
+FALHA P=4 block uniform :: watershed 40 48 36 6 5
+[mpi] tempo=8.377 ms  (local=3.764 troca=4.885 dift=2.556 allreduce=3.482)  preparo=5.446 ms
+[mpi] rodadas=8  reprocessados=24771 (0.36x da imagem)  desbalanceamento=1.14
+[mpi] comunicacao=1188.00 KiB em 64 mensagens  memoria_max/proc=0.53 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9800
+FALHA P=8 block uniform :: watershed 40 48 36 6 5
+[mpi] tempo=7.854 ms  (local=2.368 troca=3.873 dift=2.680 allreduce=4.535)  preparo=6.078 ms
+[mpi] rodadas=9  reprocessados=44896 (0.65x da imagem)  desbalanceamento=1.28
+[mpi] comunicacao=2146.50 KiB em 216 mensagens  memoria_max/proc=0.26 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9536
+FALHA P=16 block uniform :: watershed 40 48 36 6 5
+[mpi] tempo=6.690 ms  (local=1.388 troca=2.919 dift=2.496 allreduce=5.116)  preparo=8.674 ms
+[mpi] rodadas=9  reprocessados=64990 (0.94x da imagem)  desbalanceamento=1.46
+[mpi] comunicacao=3604.50 KiB em 504 mensagens  memoria_max/proc=0.13 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9509
+FALHA P=32 block uniform :: watershed 40 48 36 6 5
+[mpi] tempo=5.620 ms  (local=0.858 troca=2.684 dift=1.180 allreduce=4.319)  preparo=13.959 ms
+[mpi] rodadas=9  reprocessados=64402 (0.93x da imagem)  desbalanceamento=1.36
+[mpi] comunicacao=4819.50 KiB em 1152 mensagens  memoria_max/proc=0.07 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9559
+FALHA P=64 block uniform :: watershed 40 48 36 6 5
+[mpi] tempo=5.826 ms  (local=0.433 troca=2.828 dift=0.702 allreduce=4.612)  preparo=28.302 ms
+[mpi] rodadas=9  reprocessados=71327 (1.03x da imagem)  desbalanceamento=1.52
+[mpi] comunicacao=6439.50 KiB em 2592 mensagens  memoria_max/proc=0.03 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9548
+FALHA P=1 block cluster :: watershed 40 48 36 6 5
+[mpi] tempo=7.301 ms  (local=7.296 troca=0.001 dift=0.000 allreduce=0.003)  preparo=3.857 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=2.11 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block cluster :: watershed 40 48 36 6 5
+[mpi] tempo=9.736 ms  (local=3.808 troca=4.218 dift=4.034 allreduce=4.077)  preparo=4.230 ms
+[mpi] rodadas=3  reprocessados=48495 (0.70x da imagem)  desbalanceamento=1.17
+[mpi] comunicacao=243.00 KiB em 6 mensagens  memoria_max/proc=1.05 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 block cluster :: watershed 40 48 36 6 5
+[mpi] tempo=8.652 ms  (local=2.117 troca=2.707 dift=3.457 allreduce=5.669)  preparo=5.277 ms
+[mpi] rodadas=5  reprocessados=65981 (0.95x da imagem)  desbalanceamento=1.37
+[mpi] comunicacao=742.50 KiB em 40 mensagens  memoria_max/proc=0.53 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 block cluster :: watershed 40 48 36 6 5
+[mpi] tempo=9.642 ms  (local=0.923 troca=1.828 dift=3.380 allreduce=7.703)  preparo=6.342 ms
+[mpi] rodadas=6  reprocessados=89922 (1.30x da imagem)  desbalanceamento=1.43
+[mpi] comunicacao=1431.00 KiB em 144 mensagens  memoria_max/proc=0.26 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=16 block cluster :: watershed 40 48 36 6 5
+[mpi] tempo=11.533 ms  (local=0.462 troca=2.037 dift=2.958 allreduce=9.811)  preparo=8.061 ms
+[mpi] rodadas=10  reprocessados=104813 (1.52x da imagem)  desbalanceamento=1.75
+[mpi] comunicacao=4005.00 KiB em 560 mensagens  memoria_max/proc=0.13 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9999
+FALHA P=32 block cluster :: watershed 40 48 36 6 5
+[mpi] tempo=11.565 ms  (local=0.505 troca=4.250 dift=1.560 allreduce=9.618)  preparo=16.860 ms
+[mpi] rodadas=13  reprocessados=120116 (1.74x da imagem)  desbalanceamento=2.13
+[mpi] comunicacao=6961.50 KiB em 1664 mensagens  memoria_max/proc=0.07 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9999
+FALHA P=64 block cluster :: watershed 40 48 36 6 5
+[mpi] tempo=8.257 ms  (local=0.156 troca=3.492 dift=1.524 allreduce=6.144)  preparo=20.803 ms
+[mpi] rodadas=15  reprocessados=131994 (1.91x da imagem)  desbalanceamento=2.28
+[mpi] comunicacao=10732.50 KiB em 4320 mensagens  memoria_max/proc=0.03 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9999
+FALHA P=1 slab uniform :: watershed 40 48 36 6 5
+[mpi] tempo=8.669 ms  (local=8.664 troca=0.001 dift=0.000 allreduce=0.003)  preparo=3.691 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=2.11 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab uniform :: watershed 40 48 36 6 5
+[mpi] tempo=10.469 ms  (local=7.418 troca=4.630 dift=1.855 allreduce=1.530)  preparo=3.843 ms
+[mpi] rodadas=5  reprocessados=19319 (0.28x da imagem)  desbalanceamento=1.16
+[mpi] comunicacao=450.00 KiB em 10 mensagens  memoria_max/proc=1.05 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9482
+FALHA P=4 slab uniform :: watershed 40 48 36 6 5
+[mpi] tempo=8.584 ms  (local=3.055 troca=2.625 dift=2.604 allreduce=2.953)  preparo=4.985 ms
+[mpi] rodadas=5  reprocessados=47038 (0.68x da imagem)  desbalanceamento=1.21
+[mpi] comunicacao=1350.00 KiB em 30 mensagens  memoria_max/proc=0.53 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9117
+FALHA P=8 slab uniform :: watershed 40 48 36 6 5
+[mpi] tempo=11.536 ms  (local=2.081 troca=4.649 dift=5.391 allreduce=7.381)  preparo=10.646 ms
+[mpi] rodadas=6  reprocessados=94767 (1.37x da imagem)  desbalanceamento=1.47
+[mpi] comunicacao=3780.00 KiB em 84 mensagens  memoria_max/proc=0.29 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9208
+FALHA P=16 slab uniform :: watershed 40 48 36 6 5
+[mpi] tempo=17.174 ms  (local=1.423 troca=8.014 dift=5.278 allreduce=12.734)  preparo=11.277 ms
+[mpi] rodadas=11  reprocessados=142006 (2.05x da imagem)  desbalanceamento=1.48
+[mpi] comunicacao=14850.00 KiB em 330 mensagens  memoria_max/proc=0.18 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9024
+FALHA P=32 slab uniform :: watershed 40 48 36 6 5
+[mpi] tempo=24.896 ms  (local=0.412 troca=15.197 dift=4.105 allreduce=17.495)  preparo=12.192 ms
+[mpi] rodadas=22  reprocessados=178159 (2.58x da imagem)  desbalanceamento=2.01
+[mpi] comunicacao=61380.00 KiB em 1364 mensagens  memoria_max/proc=0.12 MiB
+[mpi] VERIFICACAO: checksum_seq=12616144692611757234 checksum_mpi=12616144692611757234 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9016
+FALHA P=64 slab uniform :: watershed 40 48 36 6 5
+
+  Process name: [[5912,1],10]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=1 slab cluster :: watershed 40 48 36 6 5
+[mpi] tempo=15.795 ms  (local=15.786 troca=0.001 dift=0.001 allreduce=0.006)  preparo=8.228 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=2.11 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab cluster :: watershed 40 48 36 6 5
+[mpi] tempo=9.249 ms  (local=3.251 troca=3.777 dift=3.932 allreduce=3.981)  preparo=3.537 ms
+[mpi] rodadas=4  reprocessados=50766 (0.73x da imagem)  desbalanceamento=1.19
+[mpi] comunicacao=360.00 KiB em 8 mensagens  memoria_max/proc=1.05 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 slab cluster :: watershed 40 48 36 6 5
+[mpi] tempo=14.203 ms  (local=3.805 troca=5.037 dift=4.559 allreduce=10.953)  preparo=8.465 ms
+[mpi] rodadas=5  reprocessados=78948 (1.14x da imagem)  desbalanceamento=1.51
+[mpi] comunicacao=1350.00 KiB em 30 mensagens  memoria_max/proc=0.53 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 slab cluster :: watershed 40 48 36 6 5
+[mpi] tempo=15.688 ms  (local=0.957 troca=4.213 dift=3.634 allreduce=11.378)  preparo=5.957 ms
+[mpi] rodadas=9  reprocessados=108791 (1.57x da imagem)  desbalanceamento=1.88
+[mpi] comunicacao=5670.00 KiB em 126 mensagens  memoria_max/proc=0.29 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9995
+FALHA P=16 slab cluster :: watershed 40 48 36 6 5
+[mpi] tempo=20.910 ms  (local=0.689 troca=8.273 dift=3.307 allreduce=15.765)  preparo=7.902 ms
+[mpi] rodadas=18  reprocessados=115950 (1.68x da imagem)  desbalanceamento=2.17
+[mpi] comunicacao=24300.00 KiB em 540 mensagens  memoria_max/proc=0.18 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.0561
+FALHA P=32 slab cluster :: watershed 40 48 36 6 5
+[mpi] tempo=36.438 ms  (local=0.434 troca=24.553 dift=4.167 allreduce=23.708)  preparo=12.180 ms
+[mpi] rodadas=36  reprocessados=131879 (1.91x da imagem)  desbalanceamento=3.33
+[mpi] comunicacao=100440.00 KiB em 2232 mensagens  memoria_max/proc=0.12 MiB
+[mpi] VERIFICACAO: checksum_seq=13599735098734872057 checksum_mpi=13599735098734872057 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.0472
+FALHA P=64 slab cluster :: watershed 40 48 36 6 5
+
+  Process name: [[5676,1],16]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=1 block uniform :: edt 64 64 1 8 1
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=0.11 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block uniform :: edt 64 64 1 8 1
+[mpi] rodadas=2  reprocessados=358 (0.09x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=6.00 KiB em 4 mensagens  memoria_max/proc=0.05 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 block uniform :: edt 64 64 1 8 1
+[mpi] rodadas=3  reprocessados=667 (0.16x da imagem)  desbalanceamento=1.09
+[mpi] comunicacao=18.00 KiB em 24 mensagens  memoria_max/proc=0.03 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 block uniform :: edt 64 64 1 8 1
+[mpi] rodadas=3  reprocessados=1599 (0.39x da imagem)  desbalanceamento=1.45
+[mpi] comunicacao=36.00 KiB em 60 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=16 block uniform :: edt 64 64 1 8 1
+[mpi] rodadas=3  reprocessados=2750 (0.67x da imagem)  desbalanceamento=1.42
+[mpi] comunicacao=54.00 KiB em 144 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=32 block uniform :: edt 64 64 1 8 1
+[mpi] rodadas=4  reprocessados=3803 (0.93x da imagem)  desbalanceamento=1.80
+[mpi] comunicacao=120.00 KiB em 416 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=64 block uniform :: edt 64 64 1 8 1
+[mpi] rodadas=6  reprocessados=4138 (1.01x da imagem)  desbalanceamento=1.76
+[mpi] comunicacao=252.00 KiB em 1344 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=1 block cluster :: edt 64 64 1 8 1
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=0.11 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block cluster :: edt 64 64 1 8 1
+[mpi] rodadas=2  reprocessados=2048 (0.50x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=6.00 KiB em 4 mensagens  memoria_max/proc=0.05 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 block cluster :: edt 64 64 1 8 1
+[mpi] rodadas=3  reprocessados=3072 (0.75x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=18.00 KiB em 24 mensagens  memoria_max/proc=0.03 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 block cluster :: edt 64 64 1 8 1
+[mpi] rodadas=5  reprocessados=3584 (0.88x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=60.00 KiB em 100 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=16 block cluster :: edt 64 64 1 8 1
+[mpi] rodadas=7  reprocessados=3840 (0.94x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=126.00 KiB em 336 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=32 block cluster :: edt 64 64 1 8 1
+[mpi] rodadas=11  reprocessados=3968 (0.97x da imagem)  desbalanceamento=1.02
+[mpi] comunicacao=330.00 KiB em 1144 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=64 block cluster :: edt 64 64 1 8 1
+[mpi] rodadas=15  reprocessados=4032 (0.98x da imagem)  desbalanceamento=1.02
+[mpi] comunicacao=630.00 KiB em 3360 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=1 slab uniform :: edt 64 64 1 8 1
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=0.11 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab uniform :: edt 64 64 1 8 1
+[mpi] rodadas=2  reprocessados=316 (0.08x da imagem)  desbalanceamento=1.02
+[mpi] comunicacao=6.00 KiB em 4 mensagens  memoria_max/proc=0.05 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 slab uniform :: edt 64 64 1 8 1
+[mpi] rodadas=2  reprocessados=1455 (0.36x da imagem)  desbalanceamento=1.12
+[mpi] comunicacao=18.00 KiB em 12 mensagens  memoria_max/proc=0.03 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 slab uniform :: edt 64 64 1 8 1
+[mpi] rodadas=4  reprocessados=2849 (0.70x da imagem)  desbalanceamento=1.18
+[mpi] comunicacao=84.00 KiB em 56 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=16 slab uniform :: edt 64 64 1 8 1
+[mpi] rodadas=7  reprocessados=4582 (1.12x da imagem)  desbalanceamento=1.24
+[mpi] comunicacao=315.00 KiB em 210 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=32 slab uniform :: edt 64 64 1 8 1
+[mpi] rodadas=13  reprocessados=5870 (1.43x da imagem)  desbalanceamento=1.44
+[mpi] comunicacao=1209.00 KiB em 806 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=64 slab uniform :: edt 64 64 1 8 1
+[mpi] rodadas=26  reprocessados=6388 (1.56x da imagem)  desbalanceamento=1.45
+[mpi] comunicacao=4914.00 KiB em 3276 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=4478919253913421355 checksum_mpi=4478919253913421355 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=1 slab cluster :: edt 64 64 1 8 1
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=0.11 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab cluster :: edt 64 64 1 8 1
+[mpi] rodadas=2  reprocessados=2048 (0.50x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=6.00 KiB em 4 mensagens  memoria_max/proc=0.05 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 slab cluster :: edt 64 64 1 8 1
+[mpi] rodadas=4  reprocessados=3072 (0.75x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=36.00 KiB em 24 mensagens  memoria_max/proc=0.03 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 slab cluster :: edt 64 64 1 8 1
+[mpi] rodadas=8  reprocessados=3584 (0.88x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=168.00 KiB em 112 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=16 slab cluster :: edt 64 64 1 8 1
+[mpi] rodadas=15  reprocessados=3645 (0.89x da imagem)  desbalanceamento=1.22
+[mpi] comunicacao=675.00 KiB em 450 mensagens  memoria_max/proc=0.01 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=32 slab cluster :: edt 64 64 1 8 1
+[mpi] rodadas=30  reprocessados=6526 (1.59x da imagem)  desbalanceamento=1.13
+[mpi] comunicacao=2790.00 KiB em 1860 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=64 slab cluster :: edt 64 64 1 8 1
+[mpi] rodadas=59  reprocessados=6715 (1.64x da imagem)  desbalanceamento=1.13
+[mpi] comunicacao=11151.00 KiB em 7434 mensagens  memoria_max/proc=0.00 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=17434153191800035908 checksum_mpi=17434153191800035908 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=1 block uniform :: edt 48 40 36 16 3
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.85 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 3 (max 0.083); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=1596543820690300173 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block uniform :: edt 48 40 36 16 3
+[mpi] rodadas=2  reprocessados=3578 (0.05x da imagem)  desbalanceamento=1.02
+[mpi] comunicacao=135.00 KiB em 4 mensagens  memoria_max/proc=0.92 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 3 (max 0.083); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=1596543820690300173 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 block uniform :: edt 48 40 36 16 3
+[mpi] rodadas=3  reprocessados=14721 (0.21x da imagem)  desbalanceamento=1.15
+[mpi] comunicacao=445.50 KiB em 24 mensagens  memoria_max/proc=0.46 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=2037513347327928611 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=8 block uniform :: edt 48 40 36 16 3
+[mpi] rodadas=3  reprocessados=23883 (0.35x da imagem)  desbalanceamento=1.24
+[mpi] comunicacao=715.50 KiB em 72 mensagens  memoria_max/proc=0.23 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=2037513347327928611 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=16 block uniform :: edt 48 40 36 16 3
+[mpi] rodadas=4  reprocessados=43206 (0.63x da imagem)  desbalanceamento=1.52
+[mpi] comunicacao=1494.00 KiB em 224 mensagens  memoria_max/proc=0.12 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 1 (max 0.083); mpi difere do seq em 2 voxels (0.0029%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=2037513347327928611 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=32 block uniform :: edt 48 40 36 16 3
+[mpi] rodadas=5  reprocessados=59137 (0.86x da imagem)  desbalanceamento=1.67
+[mpi] comunicacao=2677.50 KiB em 640 mensagens  memoria_max/proc=0.06 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 3 (max 0.083); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=1596543820690300173 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=64 block uniform :: edt 48 40 36 16 3
+[mpi] rodadas=5  reprocessados=72625 (1.05x da imagem)  desbalanceamento=1.64
+[mpi] comunicacao=3577.50 KiB em 1440 mensagens  memoria_max/proc=0.03 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=10007100693784279383 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=1 block cluster :: edt 48 40 36 16 3
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.85 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block cluster :: edt 48 40 36 16 3
+[mpi] rodadas=2  reprocessados=35377 (0.51x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=135.00 KiB em 4 mensagens  memoria_max/proc=0.92 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 block cluster :: edt 48 40 36 16 3
+[mpi] rodadas=3  reprocessados=53051 (0.77x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=445.50 KiB em 24 mensagens  memoria_max/proc=0.46 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 block cluster :: edt 48 40 36 16 3
+[mpi] rodadas=4  reprocessados=61734 (0.89x da imagem)  desbalanceamento=1.02
+[mpi] comunicacao=954.00 KiB em 96 mensagens  memoria_max/proc=0.23 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=16 block cluster :: edt 48 40 36 16 3
+[mpi] rodadas=6  reprocessados=66220 (0.96x da imagem)  desbalanceamento=1.03
+[mpi] comunicacao=2241.00 KiB em 336 mensagens  memoria_max/proc=0.12 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=32 block cluster :: edt 48 40 36 16 3
+[mpi] rodadas=8  reprocessados=68441 (0.99x da imagem)  desbalanceamento=1.04
+[mpi] comunicacao=4284.00 KiB em 1024 mensagens  memoria_max/proc=0.06 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=64 block cluster :: edt 48 40 36 16 3
+[mpi] rodadas=10  reprocessados=69460 (1.00x da imagem)  desbalanceamento=1.06
+[mpi] comunicacao=7155.00 KiB em 2880 mensagens  memoria_max/proc=0.03 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=1 slab uniform :: edt 48 40 36 16 3
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.85 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 3 (max 0.083); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=1596543820690300173 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab uniform :: edt 48 40 36 16 3
+[mpi] rodadas=2  reprocessados=9454 (0.14x da imagem)  desbalanceamento=1.06
+[mpi] comunicacao=180.00 KiB em 4 mensagens  memoria_max/proc=0.92 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=10007100693784279383 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=4 slab uniform :: edt 48 40 36 16 3
+[mpi] rodadas=3  reprocessados=30997 (0.45x da imagem)  desbalanceamento=1.11
+[mpi] comunicacao=810.00 KiB em 18 mensagens  memoria_max/proc=0.46 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=10007100693784279383 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=8 slab uniform :: edt 48 40 36 16 3
+[mpi] rodadas=5  reprocessados=57515 (0.83x da imagem)  desbalanceamento=1.40
+[mpi] comunicacao=3150.00 KiB em 70 mensagens  memoria_max/proc=0.26 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=10007100693784279383 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=16 slab uniform :: edt 48 40 36 16 3
+[mpi] rodadas=10  reprocessados=90957 (1.32x da imagem)  desbalanceamento=1.40
+[mpi] comunicacao=13500.00 KiB em 300 mensagens  memoria_max/proc=0.15 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=10007100693784279383 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=32 slab uniform :: edt 48 40 36 16 3
+[mpi] rodadas=20  reprocessados=115790 (1.68x da imagem)  desbalanceamento=1.74
+[mpi] comunicacao=55800.00 KiB em 1240 mensagens  memoria_max/proc=0.10 MiB
+[mpi] EDT vs exata: seq erra 3 voxels (max 0.083), mpi erra 0 (max 0.000); mpi difere do seq em 3 voxels (0.0043%)
+[mpi] VERIFICACAO: checksum_seq=1596543820690300173 checksum_mpi=10007100693784279383 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=64 slab uniform :: edt 48 40 36 16 3
+
+  Process name: [[4243,1],10]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=1 slab cluster :: edt 48 40 36 16 3
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=1.85 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab cluster :: edt 48 40 36 16 3
+[mpi] rodadas=2  reprocessados=35481 (0.51x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=180.00 KiB em 4 mensagens  memoria_max/proc=0.92 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=4 slab cluster :: edt 48 40 36 16 3
+[mpi] rodadas=4  reprocessados=53088 (0.77x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=1080.00 KiB em 24 mensagens  memoria_max/proc=0.46 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=8 slab cluster :: edt 48 40 36 16 3
+[mpi] rodadas=8  reprocessados=60723 (0.88x da imagem)  desbalanceamento=1.11
+[mpi] comunicacao=5040.00 KiB em 112 mensagens  memoria_max/proc=0.26 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=16 slab cluster :: edt 48 40 36 16 3
+[mpi] rodadas=16  reprocessados=104207 (1.51x da imagem)  desbalanceamento=1.58
+[mpi] comunicacao=21600.00 KiB em 480 mensagens  memoria_max/proc=0.15 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=32 slab cluster :: edt 48 40 36 16 3
+[mpi] rodadas=31  reprocessados=65264 (0.94x da imagem)  desbalanceamento=3.34
+[mpi] comunicacao=86490.00 KiB em 1922 mensagens  memoria_max/proc=0.10 MiB
+[mpi] EDT vs exata: seq erra 0 voxels (max 0.000), mpi erra 0 (max 0.000); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=16703942604976145062 checksum_mpi=16703942604976145062 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=64 slab cluster :: edt 48 40 36 16 3
+
+  Process name: [[61362,1],1]
+  Exit code:    1
+--------------------------------------------------------------------------
+FALHA P=1 block uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1714.257 ms  (local=1714.218 troca=0.000 dift=0.000 allreduce=0.033)  preparo=526.155 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=216.95 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=796.670 ms  (local=773.619 troca=29.937 dift=12.988 allreduce=5.582)  preparo=497.374 ms
+[mpi] rodadas=4  reprocessados=97515 (0.01x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=7364.44 KiB em 8 mensagens  memoria_max/proc=109.08 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9920
+FALHA P=4 block uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=331.732 ms  (local=311.421 troca=16.043 dift=11.121 allreduce=5.298)  preparo=494.107 ms
+[mpi] rodadas=6  reprocessados=199399 (0.03x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=20260.69 KiB em 48 mensagens  memoria_max/proc=54.79 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9692
+FALHA P=8 block uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=139.550 ms  (local=124.984 troca=19.914 dift=7.156 allreduce=10.342)  preparo=486.786 ms
+[mpi] rodadas=6  reprocessados=300043 (0.04x da imagem)  desbalanceamento=1.02
+[mpi] comunicacao=31307.34 KiB em 144 mensagens  memoria_max/proc=27.55 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9512
+FALHA P=16 block uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=83.974 ms  (local=66.429 troca=18.587 dift=8.635 allreduce=15.055)  preparo=497.284 ms
+[mpi] rodadas=7  reprocessados=564847 (0.08x da imagem)  desbalanceamento=1.05
+[mpi] comunicacao=62300.77 KiB em 392 mensagens  memoria_max/proc=13.92 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9304
+FALHA P=32 block uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=59.228 ms  (local=37.415 troca=18.304 dift=9.147 allreduce=14.396)  preparo=528.858 ms
+[mpi] rodadas=8  reprocessados=837368 (0.12x da imagem)  desbalanceamento=1.14
+[mpi] comunicacao=95771.62 KiB em 1024 mensagens  memoria_max/proc=7.03 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9161
+FALHA P=64 block uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=52.931 ms  (local=26.060 troca=24.874 dift=8.852 allreduce=25.952)  preparo=573.394 ms
+[mpi] rodadas=11  reprocessados=1165493 (0.16x da imagem)  desbalanceamento=1.24
+[mpi] comunicacao=172190.39 KiB em 3168 mensagens  memoria_max/proc=3.55 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9053
+FALHA P=1 block cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1688.653 ms  (local=1688.618 troca=0.000 dift=0.000 allreduce=0.030)  preparo=507.646 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=216.95 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1511.249 ms  (local=755.920 troca=754.879 dift=733.670 allreduce=729.729)  preparo=497.290 ms
+[mpi] rodadas=6  reprocessados=3587425 (0.50x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=11046.66 KiB em 12 mensagens  memoria_max/proc=109.08 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9988
+FALHA P=4 block cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=945.061 ms  (local=310.048 troca=320.676 dift=319.948 allreduce=621.639)  preparo=491.179 ms
+[mpi] rodadas=7  reprocessados=5421123 (0.76x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=23637.47 KiB em 56 mensagens  memoria_max/proc=54.79 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9492
+FALHA P=8 block cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=501.126 ms  (local=127.887 troca=138.810 dift=135.231 allreduce=372.183)  preparo=489.301 ms
+[mpi] rodadas=9  reprocessados=6525159 (0.92x da imagem)  desbalanceamento=1.08
+[mpi] comunicacao=46961.02 KiB em 216 mensagens  memoria_max/proc=27.55 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9350
+FALHA P=16 block cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=284.729 ms  (local=55.816 troca=64.035 dift=67.039 allreduce=216.691)  preparo=499.853 ms
+[mpi] rodadas=10  reprocessados=6966392 (0.98x da imagem)  desbalanceamento=1.12
+[mpi] comunicacao=89001.09 KiB em 560 mensagens  memoria_max/proc=13.92 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9141
+FALHA P=32 block cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=213.434 ms  (local=29.771 troca=47.667 dift=52.635 allreduce=164.315)  preparo=529.559 ms
+[mpi] rodadas=13  reprocessados=8339089 (1.17x da imagem)  desbalanceamento=1.60
+[mpi] comunicacao=155628.89 KiB em 1664 mensagens  memoria_max/proc=7.03 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8776
+FALHA P=64 block cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=137.993 ms  (local=19.951 troca=38.734 dift=31.663 allreduce=105.728)  preparo=561.464 ms
+[mpi] rodadas=15  reprocessados=8794519 (1.24x da imagem)  desbalanceamento=1.83
+[mpi] comunicacao=234805.08 KiB em 4320 mensagens  memoria_max/proc=3.55 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8392
+FALHA P=1 slab uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1711.349 ms  (local=1711.312 troca=0.000 dift=0.000 allreduce=0.033)  preparo=505.895 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=216.95 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=832.904 ms  (local=814.295 troca=102.250 dift=9.449 allreduce=4.278)  preparo=497.478 ms
+[mpi] rodadas=6  reprocessados=82998 (0.01x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=11046.66 KiB em 12 mensagens  memoria_max/proc=109.08 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9811
+FALHA P=4 slab uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=360.951 ms  (local=329.259 troca=40.278 dift=15.592 allreduce=37.699)  preparo=514.558 ms
+[mpi] rodadas=6  reprocessados=243444 (0.03x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=33139.97 KiB em 36 mensagens  memoria_max/proc=55.14 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9544
+FALHA P=8 slab uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=179.255 ms  (local=125.257 troca=41.713 dift=20.909 allreduce=45.364)  preparo=487.236 ms
+[mpi] rodadas=9  reprocessados=655925 (0.09x da imagem)  desbalanceamento=1.05
+[mpi] comunicacao=115989.89 KiB em 126 mensagens  memoria_max/proc=27.57 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9136
+FALHA P=16 slab uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=242.274 ms  (local=64.621 troca=148.303 dift=77.065 allreduce=117.280)  preparo=493.564 ms
+[mpi] rodadas=14  reprocessados=4236759 (0.60x da imagem)  desbalanceamento=1.13
+[mpi] comunicacao=386632.97 KiB em 420 mensagens  memoria_max/proc=14.38 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9322
+FALHA P=32 slab uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=390.544 ms  (local=32.816 troca=293.156 dift=57.894 allreduce=183.105)  preparo=520.889 ms
+[mpi] rodadas=23  reprocessados=6579384 (0.93x da imagem)  desbalanceamento=1.18
+[mpi] comunicacao=1312710.98 KiB em 1426 mensagens  memoria_max/proc=7.19 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9187
+FALHA P=64 slab uniform :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1127.881 ms  (local=25.834 troca=1000.030 dift=67.174 allreduce=572.991)  preparo=539.315 ms
+[mpi] rodadas=43  reprocessados=8131419 (1.14x da imagem)  desbalanceamento=1.28
+[mpi] comunicacao=4987565.30 KiB em 5418 mensagens  memoria_max/proc=3.60 MiB
+[mpi] VERIFICACAO: checksum_seq=12875290111527833917 checksum_mpi=12875290111527833917 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.9089
+FALHA P=1 slab cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1681.967 ms  (local=1681.934 troca=0.001 dift=0.000 allreduce=0.029)  preparo=500.133 ms
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=216.95 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1529.548 ms  (local=788.581 troca=783.485 dift=702.950 allreduce=701.070)  preparo=495.584 ms
+[mpi] rodadas=7  reprocessados=3741543 (0.53x da imagem)  desbalanceamento=1.03
+[mpi] comunicacao=12887.77 KiB em 14 mensagens  memoria_max/proc=109.08 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8996
+FALHA P=4 slab cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=957.801 ms  (local=316.870 troca=335.033 dift=324.025 allreduce=635.251)  preparo=496.428 ms
+[mpi] rodadas=9  reprocessados=4192519 (0.59x da imagem)  desbalanceamento=1.07
+[mpi] comunicacao=49709.95 KiB em 54 mensagens  memoria_max/proc=55.14 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8840
+FALHA P=8 slab cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=630.273 ms  (local=122.873 troca=155.412 dift=143.989 allreduce=473.459)  preparo=489.386 ms
+[mpi] rodadas=13  reprocessados=4923590 (0.69x da imagem)  desbalanceamento=1.20
+[mpi] comunicacao=167540.95 KiB em 182 mensagens  memoria_max/proc=27.57 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8601
+FALHA P=16 slab cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=638.054 ms  (local=58.797 troca=172.858 dift=87.035 allreduce=433.582)  preparo=498.728 ms
+[mpi] rodadas=25  reprocessados=5939514 (0.84x da imagem)  desbalanceamento=1.31
+[mpi] comunicacao=690416.02 KiB em 750 mensagens  memoria_max/proc=14.38 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8747
+FALHA P=32 slab cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=1163.833 ms  (local=31.942 troca=670.660 dift=89.071 allreduce=666.592)  preparo=519.101 ms
+[mpi] rodadas=56  reprocessados=8311853 (1.17x da imagem)  desbalanceamento=1.44
+[mpi] comunicacao=3196165.88 KiB em 3472 mensagens  memoria_max/proc=7.19 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8602
+FALHA P=64 slab cluster :: watershed 181 217 181 512 --input data/t1_brainweb.rawb
+[mpi] tempo=2902.352 ms  (local=24.835 troca=2426.349 dift=130.972 allreduce=1730.885)  preparo=543.247 ms
+[mpi] rodadas=104  reprocessados=10903027 (1.53x da imagem)  desbalanceamento=1.65
+[mpi] comunicacao=12062948.62 KiB em 13104 mensagens  memoria_max/proc=3.60 MiB
+[mpi] VERIFICACAO: checksum_seq=8286670583835478041 checksum_mpi=8286670583835478041 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=0.8816
+FALHA P=1 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=189.83 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 49241 (max 0.334); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=10085343180058196454 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=116166 (0.02x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=5523.33 KiB em 6 mensagens  memoria_max/proc=95.44 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48967 (max 0.334); mpi difere do seq em 318 voxels (0.0045%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=14611120652348048192 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=4 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=341147 (0.05x da imagem)  desbalanceamento=1.03
+[mpi] comunicacao=10130.34 KiB em 24 mensagens  memoria_max/proc=47.94 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48672 (max 0.334); mpi difere do seq em 649 voxels (0.0091%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=11628566292965334796 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=8 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=4  reprocessados=504202 (0.07x da imagem)  desbalanceamento=1.09
+[mpi] comunicacao=20871.56 KiB em 96 mensagens  memoria_max/proc=24.10 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48184 (max 0.334); mpi difere do seq em 1176 voxels (0.0165%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=5217365014641901520 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=16 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=4  reprocessados=1546587 (0.22x da imagem)  desbalanceamento=1.36
+[mpi] comunicacao=35600.44 KiB em 224 mensagens  memoria_max/proc=12.18 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46935 (max 0.334); mpi difere do seq em 2617 voxels (0.0368%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=762976294769544138 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=32 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=5  reprocessados=2309134 (0.32x da imagem)  desbalanceamento=1.35
+[mpi] comunicacao=59857.27 KiB em 640 mensagens  memoria_max/proc=6.15 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46067 (max 0.334); mpi difere do seq em 3546 voxels (0.0499%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=12999245184612517486 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=64 block uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=5  reprocessados=3109760 (0.44x da imagem)  desbalanceamento=1.48
+[mpi] comunicacao=78268.36 KiB em 1440 mensagens  memoria_max/proc=3.11 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45119 (max 0.334); mpi difere do seq em 4527 voxels (0.0637%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=14916425429229621856 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=1 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=189.83 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 49241 (max 0.334); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=10085343180058196454 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=116166 (0.02x da imagem)  desbalanceamento=1.01
+[mpi] comunicacao=5523.33 KiB em 6 mensagens  memoria_max/proc=95.44 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48967 (max 0.334); mpi difere do seq em 318 voxels (0.0045%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=14611120652348048192 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=4 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=341147 (0.05x da imagem)  desbalanceamento=1.03
+[mpi] comunicacao=10130.34 KiB em 24 mensagens  memoria_max/proc=47.94 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48672 (max 0.334); mpi difere do seq em 649 voxels (0.0091%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=11628566292965334796 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=8 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=4  reprocessados=504202 (0.07x da imagem)  desbalanceamento=1.09
+[mpi] comunicacao=20871.56 KiB em 96 mensagens  memoria_max/proc=24.10 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48184 (max 0.334); mpi difere do seq em 1176 voxels (0.0165%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=5217365014641901520 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=16 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=4  reprocessados=1546587 (0.22x da imagem)  desbalanceamento=1.36
+[mpi] comunicacao=35600.44 KiB em 224 mensagens  memoria_max/proc=12.18 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46935 (max 0.334); mpi difere do seq em 2617 voxels (0.0368%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=762976294769544138 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=32 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=5  reprocessados=2309134 (0.32x da imagem)  desbalanceamento=1.35
+[mpi] comunicacao=59857.27 KiB em 640 mensagens  memoria_max/proc=6.15 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 46067 (max 0.334); mpi difere do seq em 3546 voxels (0.0499%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=12999245184612517486 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=64 block cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=5  reprocessados=3109760 (0.44x da imagem)  desbalanceamento=1.48
+[mpi] comunicacao=78268.36 KiB em 1440 mensagens  memoria_max/proc=3.11 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45119 (max 0.334); mpi difere do seq em 4527 voxels (0.0637%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=14916425429229621856 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=1 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=189.83 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 49241 (max 0.334); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=10085343180058196454 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=163596 (0.02x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=5523.33 KiB em 6 mensagens  memoria_max/proc=95.44 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48742 (max 0.334); mpi difere do seq em 540 voxels (0.0076%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=17271250170611237128 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=4 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=986409 (0.14x da imagem)  desbalanceamento=1.05
+[mpi] comunicacao=16569.98 KiB em 18 mensagens  memoria_max/proc=48.25 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 47587 (max 0.334); mpi difere do seq em 1777 voxels (0.0250%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=3321183268669842795 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=8 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=5  reprocessados=2341394 (0.33x da imagem)  desbalanceamento=1.13
+[mpi] comunicacao=64438.83 KiB em 70 mensagens  memoria_max/proc=24.12 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45639 (max 0.334); mpi difere do seq em 4010 voxels (0.0564%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=7403743241184376607 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=16 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=8  reprocessados=4512620 (0.63x da imagem)  desbalanceamento=1.23
+[mpi] comunicacao=220933.12 KiB em 240 mensagens  memoria_max/proc=12.59 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 41939 (max 0.334); mpi difere do seq em 8143 voxels (0.1145%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=9792742489244195922 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=32 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=15  reprocessados=8804892 (1.24x da imagem)  desbalanceamento=1.43
+[mpi] comunicacao=856115.86 KiB em 930 mensagens  memoria_max/proc=6.29 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 35368 (max 0.334); mpi difere do seq em 15255 voxels (0.2146%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=18354454317302687142 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=64 slab uniform :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=27  reprocessados=16004043 (2.25x da imagem)  desbalanceamento=1.59
+[mpi] comunicacao=3131727.05 KiB em 3402 mensagens  memoria_max/proc=3.15 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 24975 (max 0.334); mpi difere do seq em 25556 voxels (0.3595%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=1639210460418061973 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=1 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=1  reprocessados=0 (0.00x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=0.00 KiB em 0 mensagens  memoria_max/proc=189.83 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 49241 (max 0.334); mpi difere do seq em 0 voxels (0.0000%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=10085343180058196454 -> MAPA DE CUSTOS IDENTICO  rotulos_concordantes=1.0000
+FALHA P=2 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=163596 (0.02x da imagem)  desbalanceamento=1.00
+[mpi] comunicacao=5523.33 KiB em 6 mensagens  memoria_max/proc=95.44 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 48742 (max 0.334); mpi difere do seq em 540 voxels (0.0076%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=17271250170611237128 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=4 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=3  reprocessados=986409 (0.14x da imagem)  desbalanceamento=1.05
+[mpi] comunicacao=16569.98 KiB em 18 mensagens  memoria_max/proc=48.25 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 47587 (max 0.334); mpi difere do seq em 1777 voxels (0.0250%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=3321183268669842795 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=8 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=5  reprocessados=2341394 (0.33x da imagem)  desbalanceamento=1.13
+[mpi] comunicacao=64438.83 KiB em 70 mensagens  memoria_max/proc=24.12 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 45639 (max 0.334); mpi difere do seq em 4010 voxels (0.0564%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=7403743241184376607 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=16 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=8  reprocessados=4512620 (0.63x da imagem)  desbalanceamento=1.23
+[mpi] comunicacao=220933.12 KiB em 240 mensagens  memoria_max/proc=12.59 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 41939 (max 0.334); mpi difere do seq em 8143 voxels (0.1145%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=9792742489244195922 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=32 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=15  reprocessados=8804892 (1.24x da imagem)  desbalanceamento=1.43
+[mpi] comunicacao=856115.86 KiB em 930 mensagens  memoria_max/proc=6.29 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 35368 (max 0.334); mpi difere do seq em 15255 voxels (0.2146%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=18354454317302687142 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+FALHA P=64 slab cluster :: edt 181 217 181 --input data/t1_brainweb.rawb
+[mpi] rodadas=27  reprocessados=16004043 (2.25x da imagem)  desbalanceamento=1.59
+[mpi] comunicacao=3131727.05 KiB em 3402 mensagens  memoria_max/proc=3.15 MiB
+[mpi] EDT vs exata: seq erra 49241 voxels (max 0.334), mpi erra 24975 (max 0.334); mpi difere do seq em 25556 voxels (0.3595%)
+[mpi] VERIFICACAO: checksum_seq=10085343180058196454 checksum_mpi=1639210460418061973 -> EDT APROXIMADA (tao precisa quanto a seq. vs EDT exata)  rotulos_concordantes=1.0000
+identicos=0  edt_aproximados=0  falhas=168
+correctness exit=1

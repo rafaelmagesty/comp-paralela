@@ -88,7 +88,14 @@ inline bool tryRelax(Maps& m, const CostModel& cost, DialQueue& q,
     // mais adiante - fazendo a versao sequencial e a particionada divergirem. Com o
     // desempate por indice de raiz, o ponto-fixo fica unico e independente da ordem,
     // garantindo que a PIFT reproduza EXATAMENTE o mapa de custos sequencial.
-    if (ct < cur || (ct == cur && rootg < m.R[(size_t)tloc])) {
+    // ATENCAO: o desempate so e usado na EDT. No watershed (fmax) o mapa de
+    // custos otimo ja e UNICO (valor minimax), independente da ordem; e os
+    // platos de fmax sao enormes em imagens reais - reabrir voxels em cada empate
+    // fazia a IFT reprocessar cada voxel dezenas de vezes (56x num volume
+    // 181x217x181). Com desigualdade estrita cada voxel e expandido ~1 vez; os
+    // rotulos em empates podem variar, e por isso medimos concordancia.
+    bool tieWin = cost.op == Operator::EDT && ct == cur && rootg < m.R[(size_t)tloc];
+    if (ct < cur || tieWin) {
         m.C[(size_t)tloc] = ct;
         m.R[(size_t)tloc] = rootg;
         m.L[(size_t)tloc] = label;
@@ -130,8 +137,9 @@ inline Index propagate(Maps& m, const CostModel& cost, DialQueue& q) {
 // ---------------------------------------------------------------------------
 // IFT sequencial completa a partir de um conjunto de sementes (baseline).
 // ---------------------------------------------------------------------------
-inline void iftRun(Maps& m, const CostModel& cost, DialQueue& q,
-                   const std::vector<Seed>& seeds) {
+// Retorna o numero de expansoes validas (trabalho da fase local).
+inline Index iftRun(Maps& m, const CostModel& cost, DialQueue& q,
+                    const std::vector<Seed>& seeds) {
     m.resetMaps();
     q.clear();
     for (const Seed& s : seeds) {
@@ -142,7 +150,7 @@ inline void iftRun(Maps& m, const CostModel& cost, DialQueue& q,
         m.P[(size_t)s.at] = PRED_ROOT;
         q.push(s.at, s.handicap);
     }
-    propagate(m, cost, q);
+    return propagate(m, cost, q);
 }
 
 } // namespace ift

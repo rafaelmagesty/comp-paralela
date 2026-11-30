@@ -1,84 +1,77 @@
 // ift_seq.cpp
 // -----------------------------------------------------------------------------
-// Executavel da IFT SEQUENCIAL (o baseline da proposta).
+// Executavel da IFT SEQUENCIAL (o baseline da proposta). Base do speedup.
 //
-// Uso:
-//   ift_seq <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed] [--dump prefixo]
+// Uso (ver problem.hpp para todas as opcoes):
+//   ift_seq <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed] [--seeds cluster]
+//           [--input f.raw] [--csv] [--dump prefixo]
 //
 // Exemplos:
 //   ./bin/ift_seq watershed 512 512 1 8 42
-//   ./bin/ift_seq edt 128 128 128 16 7
-//   ./bin/ift_seq watershed 512 512 1 8 42 --dump out/ws
+//   ./bin/ift_seq edt 128 128 128 16 7 --csv
+//   ./bin/ift_seq watershed 181 217 181 512 --input data/t1_icbm_normal_1mm_pn3_rf20.rawb
 //
-// Imprime: dimensoes, operador, numero de sementes, tempo, numero de expansoes e o
-// checksum do mapa de custos (que deve coincidir com o da versao MPI).
+// Imprime tempo (so a IFT, sem a construcao da entrada) e o checksum do mapa de
+// custos, que deve coincidir com o da versao MPI.
 // -----------------------------------------------------------------------------
 #include <chrono>
 #include <cstdio>
-#include <cstring>
 #include <string>
 #include <vector>
 #include "grid.hpp"
 #include "dial_queue.hpp"
 #include "ift.hpp"
 #include "operators.hpp"
-#include "synth.hpp"
+#include "problem.hpp"
 #include "io.hpp"
 #include "common.hpp"
 
 using namespace ift;
 
 int main(int argc, char** argv) {
-    if (argc < 4) {
-        std::fprintf(stderr,
-            "uso: %s <watershed|edt> <nx> <ny> [nz] [nseeds] [rngseed] [--dump pfx]\n", argv[0]);
+    Options o;
+    std::string err;
+    if (!parseOptions(argc, argv, o, err)) {
+        std::fprintf(stderr, "erro: %s\nuso: %s %s\n", err.c_str(), argv[0], usageText());
         return 1;
     }
-    Operator op = parseOperator(argv[1]);
-    int nx = std::atoi(argv[2]);
-    int ny = std::atoi(argv[3]);
-    int nz = (argc >= 5 && argv[4][0] != '-') ? std::atoi(argv[4]) : 1;
-    int nseeds = (argc >= 6 && argv[5][0] != '-') ? std::atoi(argv[5]) : 8;
-    uint64_t rngseed = (argc >= 7 && argv[6][0] != '-') ? std::strtoull(argv[6], nullptr, 10) : 42;
-    std::string dump;
-    for (int i = 4; i < argc; ++i)
-        if (std::strcmp(argv[i], "--dump") == 0 && i + 1 < argc) dump = argv[i + 1];
+    auto ts0 = std::chrono::steady_clock::now();
+    Problem p;
+    if (!buildProblem(o, p, err)) { std::fprintf(stderr, "erro: %s\n", err.c_str()); return 1; }
+    const Grid& g = p.g;
 
-    Grid g(nx, ny, nz);
-
-    // Monta a imagem de gradiente (so para watershed) e as sementes.
-    std::vector<int32_t> grad;
-    Cost maxgrad = 0;
-    if (op == Operator::WATERSHED) {
-        grad = buildGradient(g, rngseed);
-        maxgrad = 255;
-    }
-    std::vector<Seed> seeds = buildSeeds(g, nseeds, rngseed);
-
-    CostModel cost = makeCost(op, g, grad.empty() ? nullptr : grad.data(), maxgrad);
-
+    CostModel cost = makeCost(o.op, g, p.grad.empty() ? nullptr : p.grad.data(), p.maxgrad);
     Maps m; m.alloc(g);
     DialQueue q(cost.cmax());
 
-    auto t0 = std::chrono::high_resolution_clock::now();
-    iftRun(m, cost, q, seeds);
-    auto t1 = std::chrono::high_resolution_clock::now();
+    double setupMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - ts0).count();
+    auto t0 = std::chrono::steady_clock::now();
+    Index work = iftRun(m, cost, q, p.seeds);
+    auto t1 = std::chrono::steady_clock::now();
     double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
 
-    std::printf("[seq] op=%s dims=%dx%dx%d seeds=%d cmax=%lld\n",
-                op == Operator::EDT ? "edt" : "watershed",
-                nx, ny, nz, nseeds, (long long)cost.cmax());
-    std::printf("[seq] tempo=%.3f ms  checksum=%llu\n",
-                ms, (unsigned long long)costChecksum(m.C));
+    double memMiB = (double)g.size() *
+        (sizeof(Cost) + 2 * sizeof(Index) + sizeof(int32_t) + (p.grad.empty() ? 0 : sizeof(int32_t)))
+        / (1024.0 * 1024.0);
 
-    if (!dump.empty()) {
-        if (g.ndim == 2) {
-            dumpCostPGM(dump + "_cost.pgm", m);
-            std::printf("[seq] mapa de custo -> %s_cost.pgm\n", dump.c_str());
-        } else {
-            writeRAW(dump + "_cost.raw", g, std::vector<int32_t>(m.C.begin(), m.C.end()));
-            std::printf("[seq] mapa de custo -> %s_cost.raw\n", dump.c_str());
-        }
+    std::printf("[seq] op=%s fonte=%s dims=%dx%dx%d seeds=%zu (%s) cmax=%lld\n",
+                opName(o.op), p.source.c_str(), g.dims[0], g.dims[1], g.dims[2],
+                p.seeds.size(), o.seedMode.c_str(), (long long)cost.cmax());
+    std::printf("[seq] tempo=%.3f ms  expansoes=%lld  checksum=%llu  memoria=%.2f MiB\n",
+                ms, (long long)work, (unsigned long long)costChecksum(m.C), memMiB);
+    if (o.csv) {
+        std::printf("CSVH,%s\n", csvHeader());
+        std::printf("CSV,%s,%s,%s,%d,%d,%d,%zu,%s,seq,1,1,1x1x1,"
+                    "%.3f,%.3f,0,0,0,0,0,1.000,0,0,%.2f,-,-,%.3f\n",
+                    o.tag.c_str(), opName(o.op), p.source.c_str(), g.dims[0], g.dims[1], g.dims[2],
+                    p.seeds.size(), o.seedMode.c_str(), ms, ms, memMiB, setupMs);
+    }
+
+    if (!o.dump.empty()) {
+        if (!(dumpSlices(o.dump, g, m.C, m.L, p.grad) && dumpSeeds(o.dump, g, p.seeds, p.grad)))
+            std::fprintf(stderr, "[seq] ERRO ao gravar imagens em %s_*\n", o.dump.c_str());
+        else std::printf("[seq] imagens -> %s_{cost.pgm,labels.ppm,seeds.ppm%s}%s\n", o.dump.c_str(),
+                    p.grad.empty() ? "" : ",input.pgm", g.ndim == 3 ? " (fatia central z)" : "");
     }
     return 0;
 }

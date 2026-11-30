@@ -1,0 +1,3 @@
+tag,op,source,nx,ny,nz,nseeds,seedmode,decomp,P,nodes,pdim,time_ms,local_ms,comm_ms,dift_ms,reduce_ms,rounds,reproc_frac,work_imbalance,comm_kib,msgs,mem_mib,verify,label_agree,setup_ms
+huge,edt,synth,1500,1500,1500,64,uniform,block,64,4,4x4x4,120963.099,55773.098,55788.848,57537.674,81041.108,4,0.6508,1.547,3796875.00,1152,1408.16,-,-,1.509
+huge,watershed,synth,1400,1400,1400,16,uniform,block,64,4,4x4x4,60404.996,14659.342,15148.875,22697.361,47947.630,12,0.9785,1.624,9922500.00,3456,1308.44,-,-,257109.600

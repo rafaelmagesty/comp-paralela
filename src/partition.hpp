@@ -71,41 +71,58 @@ inline Index faceVoxel(const Grid& gl, int d, int side, int f, int c[3]) {
     return gl.idx(c[0], c[1], c[2]);
 }
 
-// Empacota o plano de borda (lado 'side' do eixo 'd') nos buffers de envio.
-// Envia-se custo, rotulo e raiz (global) de cada voxel de borda.
-inline void packFace(const Maps& m, int d, int side,
-                     std::vector<Cost>& bufC, std::vector<int32_t>& bufL,
-                     std::vector<Index>& bufR) {
+// Registro trocado na fronteira: custo, raiz (global) e rotulo de um voxel de
+// borda. Enviar os tres campos num unico registro reduz as mensagens por face de
+// 3 para 1 (importante em rede real, onde a latencia por mensagem domina para
+// faces pequenas). No MPI ele vira um tipo derivado (MPI_Type_create_struct).
+struct BorderRec {
+    Cost    c;
+    Index   r;
+    int32_t l;
+    int32_t pad_;   // alinhamento explicito (sizeof == 24)
+};
+
+// Empacota o plano de borda (lado 'side' do eixo 'd') no buffer de envio.
+inline void packFace(const Maps& m, int d, int side, std::vector<BorderRec>& buf) {
     int fs = faceSize(m.g, d);
-    bufC.resize(fs); bufL.resize(fs); bufR.resize(fs);
+    buf.resize(fs);
     int c[3];
     for (int f = 0; f < fs; ++f) {
         Index v = faceVoxel(m.g, d, side, f, c);
-        bufC[f] = m.C[(size_t)v];
-        bufL[f] = m.L[(size_t)v];
-        bufR[f] = m.R[(size_t)v];
+        buf[f] = BorderRec{ m.C[(size_t)v], m.R[(size_t)v], m.L[(size_t)v], 0 };
     }
 }
 
-// Relaxa o plano de borda (lado 'side' do eixo 'd') usando os dados recebidos do
-// vizinho (gC,gL,gR), que sao o plano de borda OPOSTO dele, alinhado voxel a voxel.
-// Para cada voxel de borda t, tenta estender o caminho que vem do vizinho; se for
-// mais barato, atualiza os mapas e empilha t (vira semente da DIFT local).
+// Relaxa o plano de borda (lado 'side' do eixo 'd') usando o plano OPOSTO recebido
+// do vizinho, alinhado voxel a voxel. Cada voxel de borda que recebe um caminho
+// mais barato e atualizado e empilhado (vira semente da DIFT local).
 // Devolve quantos voxels de borda melhoraram nesta face.
 inline int relaxFace(Maps& m, const CostModel& cost, DialQueue& q, int d, int side,
-                    const std::vector<Cost>& gC, const std::vector<int32_t>& gL,
-                    const std::vector<Index>& gR) {
+                     const std::vector<BorderRec>& in) {
     int fs = faceSize(m.g, d);
     int improved = 0;
     int c[3];
     for (int f = 0; f < fs; ++f) {
-        if (gC[f] >= COST_INF) continue;                  // vizinho sem caminho ali
+        if (in[f].c >= COST_INF) continue;                // vizinho sem caminho ali
         Index t = faceVoxel(m.g, d, side, f, c);
-        // custo de estender ate t vindo do voxel-vizinho (custo gC[f], raiz gR[f]).
-        if (tryRelax(m, cost, q, t, c[0], c[1], c[2], gC[f], gR[f], gL[f], PRED_BORDER))
+        if (tryRelax(m, cost, q, t, c[0], c[1], c[2], in[f].c, in[f].r, in[f].l, PRED_BORDER))
             ++improved;
     }
     return improved;
+}
+
+// Grade de processos para decomposicao em FATIAS (1D): todos os processos ao longo
+// do eixo mais lento (z em 3D, y em 2D). As faces trocadas sao planos contiguos na
+// memoria, mas cada uma e do tamanho de um corte inteiro da imagem.
+inline void slabProcGrid(int nproc, int ndim, int pdim[3]) {
+    pdim[0] = pdim[1] = pdim[2] = 1;
+    pdim[ndim - 1] = nproc;
+}
+
+// Confere se a grade de processos cabe na imagem (nenhum bloco vazio).
+inline bool procGridFits(const Grid& gg, const int pdim[3]) {
+    for (int d = 0; d < 3; ++d) if (pdim[d] > gg.dims[d]) return false;
+    return true;
 }
 
 } // namespace ift

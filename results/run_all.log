@@ -1,0 +1,27 @@
+[05:35:45] mapeamento dos processos:
+[mpi] rank 0 (bloco 0,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 1 (bloco 0,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 2 (bloco 0,1,0) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 3 (bloco 0,1,1) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 4 (bloco 1,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 5 (bloco 1,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 6 (bloco 1,1,0) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 7 (bloco 1,1,1) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 8 (bloco 2,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 9 (bloco 2,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 10 (bloco 2,1,0) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 11 (bloco 2,1,1) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 12 (bloco 3,0,0) -> node-4.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 13 (bloco 3,0,1) -> node-5.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 14 (bloco 3,1,0) -> node-6.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] rank 15 (bloco 3,1,1) -> node-7.anaptheo-328694.aos-ufmg-dcc831-pg0.apt.emulab.net
+[mpi] op=watershed fonte=synth dims=256x256x256 proc=16 nos=4 decomp=block grade_proc=4x2x2 seeds=16 (uniform)
+[05:35:48] 1/7 baseline sequencial
+[05:37:34] 2/7 escalabilidade forte
+[05:41:30] 3/7 escalabilidade fraca (nz = 128 * P)
+[05:45:51] 4/7 decomposicao: blocos vs fatias
+[05:48:16] 5/7 sementes concentradas
+[05:50:15] 6/7 empacotado (1 no) vs espalhado (4 nos)
+[05:51:40] 7/7 BrainWeb
+[05:54:14] pronto: 285 linhas em results/all_20261129_053545.csv
+[05:54:14] graficos: python3 scripts/plot.py results/all_20261129_053545.csv
